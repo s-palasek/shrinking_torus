@@ -1,0 +1,242 @@
+{
+ "readme": "Bound eps >= |V_* - V_0|_1 (paper lem:second, lem:neumann, prop:eps; index/s3_eps.py). All values are exact rationals (stored in the pickle) computed from rigorous bounds, printed as decimal upper bounds (lower bound for sigma_minus). r = upper bound of r_min of the existence certificate, tau >= sigma_bar^(-1/2), vartheta exact or a lower bound; eps_Delta bounds |xi_xx|_1 + sigma_*|xi_tt|_1 and 2 sigma_*^(1/2)|xi_xt|_1 for xi = X_* - Xbar; rho = rho_bar + 2 gamma1 r + gamma0 r^2 < 1, rho_prime = rho/(1-rho); eps = eps1 + eps2 + eps3 + eps4 + t_V; eta = varpi = r/(vartheta sigma_bar). existence_certificate records which file and key each input came from, the sha256 of every file of the existence certificate that was read and of its MANIFEST.json (manifest_sha256). 'checks' lists every verified inequality. Provenance: input_files gives path, sha256 and size of every file read; output_files the same for binary files written; code_sha256 the sha256 of every code file of the package index and of rigorous/exact.py, rigorous/common.py, hashed at run time; flint_versions the versions of FLINT and python-flint, required to be exactly 3.6.0 and 0.9.0.",
+ "ubar_sha256": "2d18bb2ec3276ef0db121a767498e854869f0b49e472d03f210860a31dce04f5",
+ "existence_certificate": {
+  "dir": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence",
+  "format": "exact",
+  "source_keys": {
+   "ubar_sha256": [
+    "ex_radii.json:ubar_sha256"
+   ],
+   "r": [
+    "ex_radii.json:r_min"
+   ],
+   "tau": [
+    "ex_radii.json:tau"
+   ],
+   "vartheta": [
+    "ex_alpha.json:vartheta_hex",
+    "ex_radii.json:vartheta_hex"
+   ],
+   "b0": [
+    "ex_radii.json:b0",
+    "ex_s2.json:b0"
+   ],
+   "b1": [
+    "ex_radii.json:b1",
+    "ex_s2.json:b1"
+   ],
+   "b2": [
+    "ex_radii.json:b2",
+    "ex_s2.json:b2"
+   ],
+   "M0": [
+    "z1prep_prep.json:M_norm.0"
+   ],
+   "M1": [
+    "z1prep_prep.json:M_norm.1"
+   ],
+   "M2": [
+    "z1prep_prep.json:M_norm.2"
+   ],
+   "sqrt_sigma": [
+    "ex_radii.json:sqrt_sigma"
+   ],
+   "verified": [
+    [
+     "ex_radii.json:Z0_plus_Z1_lt_1",
+     true
+    ],
+    [
+     "ex_radii.json:verified",
+     true
+    ]
+   ],
+   "provisional": [
+    [
+     "ex_radii.json:Z1_provisional",
+     false
+    ],
+    [
+     "z1_z1.json:provisional",
+     false
+    ]
+   ]
+  },
+  "manifest_sha256": "aa61423c4a7e745775d34977605e554407755571d20a0caaad1ad24b73c5c052",
+  "files": {
+   "MANIFEST.json": "aa61423c4a7e745775d34977605e554407755571d20a0caaad1ad24b73c5c052",
+   "ex_alpha.json": "f092ba2dbf769a7af9669db78c52ddcf93ee0d82b225b8e1e377f98435888dad",
+   "ex_radii.json": "e7fa3fc3dc7d0bf7f51bee10414c5ddb4b71a51d0caf6cdc2a64475f574051c8",
+   "ex_s2.json": "911a1143352b46bfb1dd2c2fa12c48b5b1b5eaec8c8e9ffeba651c3fc54b90a7",
+   "ex_z0.json": "de6429e23011a68d6d629dc7d38c6d8fdf7a7f57964a1caa12fe47408601a065",
+   "z1_z1.json": "49f735a3f589919c8a7850f2bf11c748a9150888b97ad732c2d52909050ae6f2",
+   "z1prep_prep.json": "1c8175c8883f4a84a57c1344acd8bfbb2e14010d79d8a600b2914317b5eab4d0"
+  }
+ },
+ "values": {
+  "r": "8.1948870190792571E-9",
+  "tau": "0.93006727551938003514",
+  "vartheta": "42.730763029677774512",
+  "sigma_bar": "1.1560357696393732674",
+  "sigma_plus": "1.1560357698311528295",
+  "sigma_minus": "1.1560357694475937053",
+  "m_D": "226.63437064804701240",
+  "c_R": "109.51404369934121665",
+  "Gamma2_r": "1327.0089118361090627",
+  "eps_Delta": "0.0000031620019070930026211",
+  "rho": "4.4541053753877636743E-8",
+  "rho_prime": "4.4541055737783194614E-8",
+  "eps1": "0.000055807022817243305635",
+  "eps2": "0.000056699870741062424197",
+  "Delta1": "0.0000085954255538944835133",
+  "Delta2": "0.0000040067782580434903206",
+  "eps3": "0.00062766521398735985252",
+  "G_plus": "329.64131708036120880",
+  "eps4": "0.000041018341970793767465",
+  "t_V": "1.3192775505970518351E-9",
+  "eps": "0.00078119176879400994687",
+  "eta": "1.6589414191808311960E-10",
+  "Vtrig_l1": "106.45076594066221610",
+  "b0": "11.323986835030528",
+  "b1": "26.386846065403567",
+  "b2": "32.83000721547594",
+  "btt": "326.62451386858816019",
+  "M0": "116.33058021051114",
+  "M1": "43.734979238911584",
+  "M2": "71.574189255771937"
+ },
+ "checks": [
+  {
+   "name": "existence_verified",
+   "paper_ref": "prop:existence",
+   "statement": "the existence certificate states that the radii-polynomial test passed and no provisional flag is set",
+   "value": "[('ex_radii.json:Z0_plus_Z1_lt_1', True), ('ex_radii.json:verified', True)]",
+   "pass": true
+  },
+  {
+   "name": "tau",
+   "paper_ref": "lem:second",
+   "statement": "tau^2 sigma_bar >= 1",
+   "value": "1.0000000000000000000",
+   "pass": true
+  },
+  {
+   "name": "b0_dominates_exact",
+   "paper_ref": "tab:bounds",
+   "statement": "certified b0 >= exact Wiener norm computed in s2",
+   "value": "8.0431468606144547010E-16",
+   "pass": true
+  },
+  {
+   "name": "b1_dominates_exact",
+   "paper_ref": "tab:bounds",
+   "statement": "certified b1 >= exact Wiener norm computed in s2",
+   "value": "9.1789152657561586383E-16",
+   "pass": true
+  },
+  {
+   "name": "b2_dominates_exact",
+   "paper_ref": "tab:bounds",
+   "statement": "certified b2 >= exact Wiener norm computed in s2",
+   "value": "6.7207181650852801699E-16",
+   "pass": true
+  },
+  {
+   "name": "sqrt_sigma_cert",
+   "paper_ref": "tab:bounds",
+   "statement": "stated bound of sigma_bar^(1/2) squares to >= sigma_bar (not used)",
+   "value": "1.0751910386714415262",
+   "pass": true
+  },
+  {
+   "name": "rho_lt_1",
+   "paper_ref": "lem:neumann",
+   "statement": "rho < 1",
+   "value": "4.4541053753877636743E-8",
+   "pass": true
+  },
+  {
+   "name": "varpi_lt_1",
+   "paper_ref": "eq:varpi",
+   "statement": "varpi = r/(vartheta sigma_bar) < 1",
+   "value": "1.6589414191808311960E-10",
+   "pass": true
+  }
+ ],
+ "output_files": {
+  "s3_eps.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/s3_eps.pkl",
+   "sha256": "687713101a22f460c0f173768d8028cfd88e18f2c5a1a8434f36eda5e14429a4",
+   "bytes": 6555
+  }
+ },
+ "input_files": {
+  "ubar_T250.json": {
+   "path": "/u/spalasek/shrinking_torus_release2/data/existence/ubar_T250.json",
+   "sha256": "2d18bb2ec3276ef0db121a767498e854869f0b49e472d03f210860a31dce04f5",
+   "bytes": 1666990
+  },
+  "s2_exact.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/s2_exact.pkl",
+   "sha256": "c504ce60184ca3edf8fd6433b67eb2ff5b06d2ff51afe2454743b3723f9df27a",
+   "bytes": 19298459
+  },
+  "MANIFEST.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence/MANIFEST.json",
+   "sha256": "aa61423c4a7e745775d34977605e554407755571d20a0caaad1ad24b73c5c052",
+   "bytes": 18161
+  },
+  "ex_alpha.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence/ex_alpha.json",
+   "sha256": "f092ba2dbf769a7af9669db78c52ddcf93ee0d82b225b8e1e377f98435888dad",
+   "bytes": 6486
+  },
+  "ex_radii.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence/ex_radii.json",
+   "sha256": "e7fa3fc3dc7d0bf7f51bee10414c5ddb4b71a51d0caf6cdc2a64475f574051c8",
+   "bytes": 7381
+  },
+  "ex_s2.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence/ex_s2.json",
+   "sha256": "911a1143352b46bfb1dd2c2fa12c48b5b1b5eaec8c8e9ffeba651c3fc54b90a7",
+   "bytes": 4216
+  },
+  "ex_z0.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence/ex_z0.json",
+   "sha256": "de6429e23011a68d6d629dc7d38c6d8fdf7a7f57964a1caa12fe47408601a065",
+   "bytes": 9315
+  },
+  "z1_z1.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence/z1_z1.json",
+   "sha256": "49f735a3f589919c8a7850f2bf11c748a9150888b97ad732c2d52909050ae6f2",
+   "bytes": 8625
+  },
+  "z1prep_prep.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence/z1prep_prep.json",
+   "sha256": "1c8175c8883f4a84a57c1344acd8bfbb2e14010d79d8a600b2914317b5eab4d0",
+   "bytes": 4534
+  }
+ },
+ "code_sha256": {
+  "common_idx.py": "ed624bd440067c4a80deb724cbf915a5d44efdf9b0c49b9690bc71b367e17788",
+  "compare_old.py": "ca9fb347ac982f037df739231061d0665d2346cb55b171e5f938fb1908a23ddc",
+  "envinfo.py": "28337d37c8e92189942d1c433f83cf8aff63ce25e71953ef13e07c0ca22e787d",
+  "existence_cert.py": "1f2ebe175e8a8dc03c62962cee8f2ae06ded9137c56e371d90236a2a866841bb",
+  "fgeom.py": "2a14f0acdd7b9411114afedb92804dfe0d0ae38caced5d39aa4e44f5d3561186",
+  "s1_g.py": "2cb9ad5371415e82e75bbaeb2ea586474c2dc83d28ed74be0b8bf30598720e88",
+  "s2_exact.py": "4acf63bde5b19851b8a58c57414c451d67d9f71afcddc25e17706f9cfb020464",
+  "s3_eps.py": "addfd56f7bbd85c2656a3668d2e7e20fda2748aaa04d3d705ddcf1b4de1972b7",
+  "s4_sectors.py": "ab061ca0dc14e786e38e3b376fb9b28c66b642a2bb1133ed0d987e93e87c7529",
+  "s5_float_checks.py": "0d8cf069d3e81099afe68fbb2d2c675b195f5ea500f0e7aead55612ed2b85eaa",
+  "s6_final.py": "62b9d5f16b81d46ab9d4d1a7a3d7b7636f7eb9f8adb01b7f9004b6ae73662527",
+  "run.slurm": "f1861f7f416ba505c260eb27d258afa94367f15284aba023616094ea9b3ba335",
+  "submit_chain.sh": "ac393489f717e108ec826138ac2421e7faeb1a123f2a76e4cc13c8f492e6726c",
+  "../rigorous/exact.py": "1710e7934bcaf4620af3a79ff76906508f0ed1b144ce9d1ae1513e3fff2e970e",
+  "../rigorous/common.py": "421ed8f3f9bf5f63ede07255024c8a1f1e1400dc4935b1459573ae2f8e569efe"
+ },
+ "flint_versions": {
+  "flint": "3.6.0",
+  "python_flint": "0.9.0"
+ }
+}

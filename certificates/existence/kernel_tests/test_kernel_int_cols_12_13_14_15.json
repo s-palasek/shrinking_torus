@@ -1,0 +1,147 @@
+{
+ "G": 40,
+ "checks": [
+  {
+   "name": "int_helpers",
+   "paper_ref": "eq:columns",
+   "statement": "mul128, absceil, round_grid exact on 40000+ random/extreme inputs",
+   "value": "ok",
+   "pass": true
+  },
+  {
+   "name": "grid_rounding",
+   "paper_ref": "eq:M",
+   "statement": "|As - (hi 2^G + lo) 2^-2G| <= E 2^-(2G+1) for all coefficients",
+   "value": "0 violations",
+   "pass": true
+  },
+  {
+   "name": "multipliers_independent",
+   "paper_ref": "eq:M",
+   "statement": "As_num/2^S == independently recomputed coefficients",
+   "value": "0 mismatches",
+   "pass": true
+  },
+  {
+   "name": "kernel_exact_columns",
+   "paper_ref": "eq:columns",
+   "statement": "|D_exact - Dnum 2^-(2G+4)| <= W 2^-(2G+5) on all band rows of the test columns",
+   "value": "4 columns, 0 failures",
+   "pass": true
+  }
+ ],
+ "readme": "test_kernel_int.py: exact verification of the grid (a), of the exact multipliers (b), of kernel_int against exact convolutions on test columns (c), of the integer helpers (d) and of the index sets (e); float_kernel_dev_over_radius is a NON-rigorous comparison with the old binary64 kernel: max |D_int - mid| / (cR*S + W 2^-(2G+5) + 2^-1000), should be <= 1 (the integer grid has absolute resolution 2^-(2G+4), the float kernel relative accuracy). Provenance: input_files gives path, sha256 and size of every file read; output_files the same for binary files written; code_sha256 the sha256 of every code file of the existence code directory, taken when the step started; flint_versions the versions of FLINT and python-flint (required exactly: 3.6.0, 0.9.0).",
+ "columns": [
+  {
+   "col": [
+    0,
+    449,
+    0
+   ],
+   "theta2": "201601",
+   "rows_band": 420392,
+   "nonzero_rows": 358190,
+   "nonzero_coefficients_all_components": 597132,
+   "max_abs_entry": 818.165090399376,
+   "exact_failures": 0,
+   "max_err_over_bound": 0.9999747166499392,
+   "float_kernel_dev_over_radius": null,
+   "ok": true
+  },
+  {
+   "col": [
+    1,
+    0,
+    418
+   ],
+   "theta2": "113708681349557324063/562949953421312",
+   "rows_band": 421310,
+   "nonzero_rows": 358535,
+   "nonzero_coefficients_all_components": 597281,
+   "max_abs_entry": 319.4377770272387,
+   "exact_failures": 0,
+   "max_err_over_bound": 0.9999211164459079,
+   "float_kernel_dev_over_radius": null,
+   "ok": true
+  },
+  {
+   "col": [
+    1,
+    3,
+    233
+   ],
+   "theta2": "141343280822212674479/2251799813685248",
+   "rows_band": 351624,
+   "nonzero_rows": 296367,
+   "nonzero_coefficients_all_components": 493782,
+   "max_abs_entry": 140.6992778544053,
+   "exact_failures": 0,
+   "max_err_over_bound": 0.9926178661460647,
+   "float_kernel_dev_over_radius": null,
+   "ok": true
+  },
+  {
+   "col": [
+    0,
+    445,
+    50
+   ],
+   "theta2": "113105140232934948175/562949953421312",
+   "rows_band": 459701,
+   "nonzero_rows": 404552,
+   "nonzero_coefficients_all_components": 674381,
+   "max_abs_entry": 539.7792538980332,
+   "exact_failures": 0,
+   "max_err_over_bound": 0.9999747166499392,
+   "float_kernel_dev_over_radius": null,
+   "ok": true
+  }
+ ],
+ "all_ok": true,
+ "seconds": 562.3110418319702,
+ "input_files": {
+  "ubar_T250.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/ubar_T250.json",
+   "sha256": "2d18bb2ec3276ef0db121a767498e854869f0b49e472d03f210860a31dce04f5",
+   "bytes": 1666990
+  },
+  "z1prep_As.npz": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z1prep_As.npz",
+   "sha256": "37bb380d5f61679049cc0c86d481d9c91da480c87be5575064224246e60d9ffa",
+   "bytes": 106937217
+  },
+  "z1prep_exact.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z1prep_exact.pkl",
+   "sha256": "6d81fd12ca9a98ea457a9907a28c460f8740f36bad2fd1f711ef7055fb8f5cee",
+   "bytes": 139181761
+  }
+ },
+ "code_sha256": {
+  "ex_alpha.py": "5f75cf92d6bcfce156018baaaf7a80fd4e0212fbedfa74144e9962a1c8a518d9",
+  "ex_radii.py": "e823ee9cb5f2e56453f9ee4f03169b246f924e8355816d6c66ddab708d7fb7c0",
+  "ex_step2.py": "0bae93a1b385739cc8fa398632ff1a22caa362a28590088a998ef7453a5f8cd5",
+  "ex_z0_reduce.py": "42c129459d0c77c9756b51a53649d365677e02fdf8a3fbf5eaf098a91b845242",
+  "ex_z0_tile.py": "6b845c5ec387829489b10f64d9afae5174902b42dfced89482c544c1367e083d",
+  "exdf.py": "c39754e3c6c2721e19e941dba9d4ec2708ea543ba5f7aed1cc0d4391615c5c9d",
+  "exlin.py": "41e7440c89b633abebda9e867cb453239ec909d979039ba6482913e71e4ef3a7",
+  "flintmat.py": "6d6e6ed4ebe74596e4f7a838dc69ace0ede74f419b0e9f3c6e2822705c503e7c",
+  "kernel_int.py": "8a2831280afff276c53e8df0d6de03c675d4569aee0a90c89d13786567632cb0",
+  "make_ak_float.py": "9a68769c1a20316401f89e1a64b1349e18f5cfdd35a7fdd2479c231859ff4c7b",
+  "make_aprime.py": "bb8ef264fa0700bfffa9e292cd63053b0f6e3b7b82d909feb4bc0790b53d5bd1",
+  "make_manifest_exact.py": "d62404e66da103548c7e7e9268548aae07d78d08c3b23dbac40fa4c7e4937f18",
+  "prep_as.py": "061b9b5d1b7053dc193e55f5f5e1f5d18cea727b8043cc4a0694e9031e100a90",
+  "slurm/py.slurm": "bcde6d802e2b739ca7213b19fe87cee194f0bcb5bd7a844e9092f0500c16b890",
+  "slurm/z0_tile.sh": "30b7de410208eb6deef868291f225a9a90a6d29faea10025f7bb30397c3837e5",
+  "test_kernel_cols.py": "c20d5796c5b05857d16910081f7d52eaa04486f5b0e4937da53c827d64e821cf",
+  "test_kernel_int.py": "f7134cfc9084a6b5ba93005d342142f6f6375861d5872f171f13d11331577117",
+  "z1_cols.py": "dee05616f811623a9fcfddae1fa93ef35a313881108641b126a13c8eba1174b3",
+  "z1_final.py": "9e526f18509fbbeda1ae838678ed717f80ef0d0512231089a7b31dad31488a65",
+  "z1_lib.py": "93cf9b203b7d442bb42b87d77dfb5516a02e640f805d973dbeb46500b900335b",
+  "z1_run.slurm": "020059845add31a1cb0f34984bb00e50b9948587336f32e6e31e1beada16c7f6",
+  "z1_trigexact.py": "ec18669762496b6be22bf57759d116793ae39bdbcc92ba2dcf8329f6f43cb7a4"
+ },
+ "flint_versions": {
+  "flint": "3.6.0",
+  "python_flint": "0.9.0"
+ }
+}

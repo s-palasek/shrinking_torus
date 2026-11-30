@@ -1,0 +1,11 @@
+node polar03.math.princeton.edu.private start Mon Nov 30 07:03:23 AM EST 2026 cols 0,1,2,3
+(d) integer helpers ok 7.6
+(a) grid verified for all coefficients 18.4
+multipliers recomputed 147.0
+(b) exact multiplier arrays agree with an independent recomputation 234.9
+{'col': [0, 1, 0], 'theta2': '1', 'rows_band': 233262, 'nonzero_rows': 183226, 'nonzero_coefficients_all_components': 305336, 'max_abs_entry': 2.3779709703666994, 'exact_failures': 0, 'max_err_over_bound': 0.9748179842923427, 'float_kernel_dev_over_radius': None, 'ok': True} 283.5
+{'col': [0, 2, 5], 'theta2': '74086227521926567/2251799813685248', 'rows_band': 236242, 'nonzero_rows': 186214, 'nonzero_coefficients_all_components': 310312, 'max_abs_entry': 4.973277008594515, 'exact_failures': 0, 'max_err_over_bound': 0.9991974783135635, 'float_kernel_dev_over_radius': None, 'ok': True} 339.5
+{'col': [0, 5, 0], 'theta2': '25', 'rows_band': 235121, 'nonzero_rows': 185098, 'nonzero_coefficients_all_components': 308456, 'max_abs_entry': 8.699646738725871, 'exact_failures': 0, 'max_err_over_bound': 0.9992579714076122, 'float_kernel_dev_over_radius': None, 'ok': True} 384.7
+{'col': [1, 3, 1], 'theta2': '22869359453854655/2251799813685248', 'rows_band': 234696, 'nonzero_rows': 184687, 'nonzero_coefficients_all_components': 307749, 'max_abs_entry': 1.6556208570646411, 'exact_failures': 0, 'max_err_over_bound': 0.756549317398976, 'float_kernel_dev_over_radius': None, 'ok': True} 418.9
+done all_ok=True 418.9
+end Mon Nov 30 07:10:23 AM EST 2026

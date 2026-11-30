@@ -1,0 +1,76 @@
+{
+ "readme": "Exact comparison (rot/step7_compare.py) of the certified entropy enclosures. F_rot = enclosure of E(U_rot) (rotational torus, step 6 certificate), F_Sigma_D3 = enclosure of E(U_*) for the D3 x Z2 torus (its step 6 certificate). certified_gap_lower = F_Sigma_lo - F_rot_hi rounded down, certified_gap_upper = F_Sigma_hi - F_rot_lo rounded up. Provenance: input_files gives path, sha256 and size of every file this step read; output_files the same for the binary files it wrote before this JSON; code_sha256 the sha256 of every code file (*.py, *.sh, *.slurm) of the package rot at run time; flint_versions the versions of FLINT and python-flint, which are required to be exactly 3.6.0 and 0.9.0 (checked at import). checks: list of {name, paper_ref (LaTeX label), statement, value (outward-rounded decimal), pass}.",
+ "F_rot": [
+  "1.8512166716771601",
+  "1.8512166716872252"
+ ],
+ "F_Sigma_D3": [
+  "1.8525673197710970",
+  "1.8525795253307534"
+ ],
+ "F_rot_hi_lt_F_Sigma_lo": true,
+ "certified_gap_lower": "0.0013506480838718",
+ "certified_gap_upper": "0.0013628536535933",
+ "rot_ubar_sha256": "530118ccac83597594b23345a97aeff9d6314a3b495ca8853c612fb5b4144cfe",
+ "d3_ubar_sha256": "2d18bb2ec3276ef0db121a767498e854869f0b49e472d03f210860a31dce04f5",
+ "checks": [
+  {
+   "name": "rot_entropy_lt_D3",
+   "paper_ref": "thm:rot",
+   "statement": "E(U_rot) upper bound < E(U_*) lower bound (lambda(Sigma_rot) < lambda(Sigma))",
+   "value": "0.0013506480838718",
+   "pass": true
+  },
+  {
+   "name": "rot_entropy_lt_2",
+   "paper_ref": "lem:embedded",
+   "statement": "E(U_rot) < 2",
+   "value": "1.8512166716872252",
+   "pass": true
+  },
+  {
+   "name": "gap_lower_display",
+   "paper_ref": "sec:rot",
+   "statement": "lambda(Sigma) - lambda(Sigma_rot) > 1.35064e-3",
+   "value": "0.0013506480838718",
+   "pass": true
+  },
+  {
+   "name": "gap_upper_display",
+   "paper_ref": "sec:rot",
+   "statement": "lambda(Sigma) - lambda(Sigma_rot) <= 1.36287e-3",
+   "value": "0.0013628536535933",
+   "pass": true
+  }
+ ],
+ "input_files": {
+  "step6_postprocessing.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/rot/step6_postprocessing.json",
+   "sha256": "a17f46d61b828428695437194b673eea141c24134c2f1fe203b9768b4d6b16bb",
+   "bytes": 7528
+  },
+  "d3_step6_postprocessing.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/post/d3_step6_postprocessing.json",
+   "sha256": "fc64e2c71b64fc8ee4e68fedb2073d82c2533962267334aa1d30ab8178bcf3b9",
+   "bytes": 6148
+  }
+ },
+ "code_sha256": {
+  "check_all.py": "b7bf98e3098261625c47b41d8492ab449b2fabbd919e04be79995a7acd354a8f",
+  "columns.py": "623c4b6ffc9afa924e90def148fe60c9bcdd2d4e4e17da66d0e7a2289f74e1ba",
+  "exactlib.py": "5200cf1b075395fe027103ddcae2b583b47a128c6112d1d020b1402a3b1c261c",
+  "make_manifest.py": "306b4af229c8c3c2deb3aec52f802f5bc390347550acb8e5bbd0995435b8050f",
+  "rotlib.py": "37630e69c7ada0435b6e4fc9fc08ec0e5c7f6ab6761d938d2792795fcc49edab",
+  "step2_exact.py": "f6a89ed49cf370d51b3049eff6cdeaa58a4441a633234c0ea47fce543fb36431",
+  "step3_linear.py": "5faa812b2e5fa3017d4f5ed355fb178eec8b7995ecf0260323bac0eb641bcdab",
+  "step4_z1.py": "0d3d4aa3a97aea4e677ddb745bc22cd66dc170af560d300e52a008ccbc0c8aec",
+  "step5_radii.py": "9b120713827567510e2968aa557091f6c1deba21e924531b08aa17e94ae88aaa",
+  "step7_compare.py": "3d99c920c9c4ebf187f23649db2986838dedf48efad39ff5311ffefe0d5d48ae",
+  "run_chain.sh": "bd03b6649caa895056152bff8f159aa3f00b6cbbbfc341ba4ae70fce7a41efb5",
+  "run_rot.slurm": "27e42c74313f09a1c0f56b8e7b3c61f3ffce42d4ef5c5062bccdc7f9fb8af678"
+ },
+ "flint_versions": {
+  "flint": "3.6.0",
+  "python_flint": "0.9.0"
+ }
+}

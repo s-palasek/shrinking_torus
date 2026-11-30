@@ -1,0 +1,85 @@
+columns in K done 2.4
+DF_K assembled, S = 391 9.1
+A_K converted exactly, qA = 156 10.1
+exact product A_K DF_K 14.7
+alphas 15.6
+Z0 = 6.38882E-14 16.8
+{
+ "Theta": 500,
+ "unknowns": 924,
+ "AK_file": "/u/spalasek/shrinking_torus_release2/data/rot/s3_AK.npy",
+ "AK_sha256": "64ab50a2866cb11d688a0902b911050c89203caf9a8ec0a282ddd9c8336769eb",
+ "AK_exact_denominator_log2": 156,
+ "DF_denominator_log2": 391,
+ "vartheta_hex": "0x1.a7408c011a023p+3",
+ "vartheta": "13.22662925925403",
+ "Z0": "6.3888173943321908E-14",
+ "Z0_argmax": [
+  "w",
+  0,
+  4
+ ],
+ "Y0": "5.3198473316316916E-14",
+ "Y0_block": "5.3198466947912411E-14",
+ "Y0_tail": "6.3684045045764711E-21",
+ "alpha_max": "42.021173130661944",
+ "alpha_max_K": "42.021173130661944",
+ "alpha_argmax": [
+  "z",
+  1,
+  0
+ ],
+ "alpha_eta": "10.420044481349940",
+ "alpha_tt": "21.516167618049256",
+ "Theta_plus_lower": "500.63226391709320",
+ "Theta_plus_attained_at": [
+  "w",
+  0,
+  462
+ ],
+ "Z1_block_max": "0.014288735520967978",
+ "Z1_block_argmax": [
+  "w",
+  0,
+  461
+ ],
+ "max_nonzero_rows_per_column": 2767,
+ "float_check_nonrigorous": {
+  "max_abs_AK_DF_minus_I": 1.8762769116165146e-14
+ },
+ "seconds": 17.3,
+ "checks": [
+  {
+   "name": "Z0_lt_1",
+   "paper_ref": "lem:A",
+   "statement": "Z0 = ||I - A_K DF_K|| < 1 (so A_rot is injective)",
+   "value": "6.3888173943321908E-14",
+   "pass": true
+  },
+  {
+   "name": "sigma_bar_ge_1",
+   "paper_ref": "sec:functional",
+   "statement": "sigma_bar_rot >= 1",
+   "value": "1.1742314783959917",
+   "pass": true
+  },
+  {
+   "name": "Theta_plus",
+   "paper_ref": "tab:rot-bounds",
+   "statement": "Theta_+ >= 500.632",
+   "value": "500.63226391709320",
+   "pass": true
+  },
+  {
+   "name": "unknowns",
+   "paper_ref": "sec:rot-computation",
+   "statement": "|K_rot| + 1 = 924",
+   "value": "924",
+   "pass": true
+  }
+ ],
+ "flint_versions": {
+  "flint": "3.6.0",
+  "python_flint": "0.9.0"
+ }
+}

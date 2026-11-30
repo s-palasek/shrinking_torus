@@ -1,0 +1,218 @@
+{
+ "readme": "Floating-point (NOT rigorous) conventions check (index/s5_float_checks.py): for phi = w^(1/2) f with f = H, n_a, <e_a x X, n> at Xbar on an Ng x Ng grid, the fraction of the flat L^2 mass in each sector (keys as in s4: A_ee cos cos, A_oe sin cos, A_eo cos sin, A_oo sin sin with 3|n; E_e cos cos, E_o cos sin, E_e_sin sin cos, E_o_sin sin sin with 3 not dividing n), the relative pointwise residual of (-d_x^2 - sigma_bar d_t^2 + V_trig - kappa lam^2) phi with the code's own V_trig, and the quotient q_0(phi)/int lam^2 phi^2. Provenance: input_files gives path, sha256 and size of every file read; output_files the same for binary files written; code_sha256 the sha256 of every code file of the package index and of rigorous/exact.py, rigorous/common.py, hashed at run time; flint_versions the versions of FLINT and python-flint, required to be exactly 3.6.0 and 0.9.0.",
+ "ubar_sha256": "2d18bb2ec3276ef0db121a767498e854869f0b49e472d03f210860a31dce04f5",
+ "Ng": 1024,
+ "functions": {
+  "H": {
+   "kappa": -1.0,
+   "sector_mass_fraction": {
+    "A_ee": 0.9999999999999998,
+    "A_oe": 6.551309215678713e-33,
+    "A_eo": 9.274030738685575e-32,
+    "A_oo": 2.2164591381538734e-33,
+    "E_e": 7.595684363643782e-32,
+    "E_o": 7.35708208585553e-33,
+    "E_e_sin": 1.6459967850022354e-32,
+    "E_o_sin": 4.44223285674183e-33
+   },
+   "dominant_sector": "A_ee",
+   "dominant_mulliken": "A1'",
+   "residual_rel": 8.618256588946482e-08,
+   "rayleigh_q0_over_lam2": -0.9999999999999988
+  },
+  "n_1": {
+   "kappa": -0.5,
+   "sector_mass_fraction": {
+    "A_ee": 3.138328125211629e-32,
+    "A_oe": 2.4401069482697904e-33,
+    "A_eo": 1.956874591388805e-33,
+    "A_oo": 9.512941359849821e-34,
+    "E_e": 1.0,
+    "E_o": 4.1416577523121845e-32,
+    "E_e_sin": 4.709816566300988e-33,
+    "E_o_sin": 1.956904597541598e-33
+   },
+   "dominant_sector": "E_e",
+   "dominant_mulliken": "E'_c",
+   "residual_rel": 1.8981467317720577e-07,
+   "rayleigh_q0_over_lam2": -0.5000000000000007
+  },
+  "rot_e1": {
+   "kappa": 0.0,
+   "sector_mass_fraction": {
+    "A_ee": 1.0295955531787693e-33,
+    "A_oe": 1.737523600446438e-33,
+    "A_eo": 2.61324509948145e-33,
+    "A_oo": 3.495835058644543e-32,
+    "E_e": 2.067966322391461e-33,
+    "E_o": 5.0872558626264954e-33,
+    "E_e_sin": 1.2646260788833776e-32,
+    "E_o_sin": 1.0
+   },
+   "dominant_sector": "E_o_sin",
+   "dominant_mulliken": "E''_s",
+   "residual_rel": 1.5509816338869642e-07,
+   "rayleigh_q0_over_lam2": -8.024655601023141e-16
+  },
+  "n_2": {
+   "kappa": -0.5,
+   "sector_mass_fraction": {
+    "A_ee": 2.3667734845016946e-33,
+    "A_oe": 2.768964227604314e-32,
+    "A_eo": 9.493720024260449e-34,
+    "A_oo": 1.9215345675164438e-33,
+    "E_e": 4.5141837223039925e-33,
+    "E_o": 1.944555289898169e-33,
+    "E_e_sin": 1.0,
+    "E_o_sin": 4.1482378149513427e-32
+   },
+   "dominant_sector": "E_e_sin",
+   "dominant_mulliken": "E'_s",
+   "residual_rel": 1.7917511443236106e-07,
+   "rayleigh_q0_over_lam2": -0.4999999999999986
+  },
+  "rot_e2": {
+   "kappa": 0.0,
+   "sector_mass_fraction": {
+    "A_ee": 1.7412549250773057e-33,
+    "A_oe": 1.0219506022014766e-33,
+    "A_eo": 3.3534181074648735e-32,
+    "A_oo": 2.672107835908395e-33,
+    "E_e": 1.2602251388824503e-32,
+    "E_o": 1.0,
+    "E_e_sin": 2.062905130273739e-33,
+    "E_o_sin": 5.242162403232744e-33
+   },
+   "dominant_sector": "E_o",
+   "dominant_mulliken": "E''_c",
+   "residual_rel": 1.5636532796584206e-07,
+   "rayleigh_q0_over_lam2": -9.362098201193668e-16
+  },
+  "n_3": {
+   "kappa": -0.5,
+   "sector_mass_fraction": {
+    "A_ee": 6.959217055170972e-32,
+    "A_oe": 6.993035241009593e-34,
+    "A_eo": 1.0,
+    "A_oo": 1.5644214289951684e-33,
+    "E_e": 3.0296359867792845e-33,
+    "E_o": 4.0190120157048147e-32,
+    "E_e_sin": 1.4156999097646038e-33,
+    "E_o_sin": 3.835731818108141e-33
+   },
+   "dominant_sector": "A_eo",
+   "dominant_mulliken": "A2''",
+   "residual_rel": 4.5554443353461104e-07,
+   "rayleigh_q0_over_lam2": -0.5000000000000009
+  },
+  "rot_e3": {
+   "kappa": 0.0,
+   "sector_mass_fraction": {
+    "A_ee": 3.5363492335462566e-32,
+    "A_oe": 1.0,
+    "A_eo": 1.0519404775548385e-32,
+    "A_oo": 9.332382732793279e-32,
+    "E_e": 8.104781670365836e-32,
+    "E_o": 2.096879300800471e-32,
+    "E_e_sin": 1.5333652859378724e-31,
+    "E_o_sin": 2.6553164812640324e-32
+   },
+   "dominant_sector": "A_oe",
+   "dominant_mulliken": "A2'",
+   "residual_rel": 3.742344826181734e-08,
+   "rayleigh_q0_over_lam2": 7.962736927354522e-16
+  }
+ },
+ "checks": [
+  {
+   "name": "sector_of_H",
+   "paper_ref": "lem:sectors",
+   "statement": "(NOT rigorous) H lies in sector A_ee",
+   "value": "A_ee",
+   "rigorous": false,
+   "pass": true
+  },
+  {
+   "name": "sector_of_n_1",
+   "paper_ref": "lem:sectors",
+   "statement": "(NOT rigorous) n_1 lies in sector E_e",
+   "value": "E_e",
+   "rigorous": false,
+   "pass": true
+  },
+  {
+   "name": "sector_of_n_2",
+   "paper_ref": "lem:sectors",
+   "statement": "(NOT rigorous) n_2 lies in sector E_e_sin",
+   "value": "E_e_sin",
+   "rigorous": false,
+   "pass": true
+  },
+  {
+   "name": "sector_of_n_3",
+   "paper_ref": "lem:sectors",
+   "statement": "(NOT rigorous) n_3 lies in sector A_eo",
+   "value": "A_eo",
+   "rigorous": false,
+   "pass": true
+  },
+  {
+   "name": "sector_of_rot_e1",
+   "paper_ref": "lem:rotfields",
+   "statement": "(NOT rigorous) rot_e1 lies in sector E_o_sin",
+   "value": "E_o_sin",
+   "rigorous": false,
+   "pass": true
+  },
+  {
+   "name": "sector_of_rot_e2",
+   "paper_ref": "lem:rotfields",
+   "statement": "(NOT rigorous) rot_e2 lies in sector E_o",
+   "value": "E_o",
+   "rigorous": false,
+   "pass": true
+  },
+  {
+   "name": "sector_of_rot_e3",
+   "paper_ref": "lem:rotfields",
+   "statement": "(NOT rigorous) rot_e3 lies in sector A_oe",
+   "value": "A_oe",
+   "rigorous": false,
+   "pass": true
+  }
+ ],
+ "seconds": 5.8898351192474365,
+ "input_files": {
+  "ubar_T250.json": {
+   "path": "/u/spalasek/shrinking_torus_release2/data/existence/ubar_T250.json",
+   "sha256": "2d18bb2ec3276ef0db121a767498e854869f0b49e472d03f210860a31dce04f5",
+   "bytes": 1666990
+  },
+  "s2_exact.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/s2_exact.pkl",
+   "sha256": "c504ce60184ca3edf8fd6433b67eb2ff5b06d2ff51afe2454743b3723f9df27a",
+   "bytes": 19298459
+  }
+ },
+ "code_sha256": {
+  "common_idx.py": "ed624bd440067c4a80deb724cbf915a5d44efdf9b0c49b9690bc71b367e17788",
+  "compare_old.py": "ca9fb347ac982f037df739231061d0665d2346cb55b171e5f938fb1908a23ddc",
+  "envinfo.py": "28337d37c8e92189942d1c433f83cf8aff63ce25e71953ef13e07c0ca22e787d",
+  "existence_cert.py": "1f2ebe175e8a8dc03c62962cee8f2ae06ded9137c56e371d90236a2a866841bb",
+  "fgeom.py": "2a14f0acdd7b9411114afedb92804dfe0d0ae38caced5d39aa4e44f5d3561186",
+  "s1_g.py": "2cb9ad5371415e82e75bbaeb2ea586474c2dc83d28ed74be0b8bf30598720e88",
+  "s2_exact.py": "4acf63bde5b19851b8a58c57414c451d67d9f71afcddc25e17706f9cfb020464",
+  "s3_eps.py": "addfd56f7bbd85c2656a3668d2e7e20fda2748aaa04d3d705ddcf1b4de1972b7",
+  "s4_sectors.py": "ab061ca0dc14e786e38e3b376fb9b28c66b642a2bb1133ed0d987e93e87c7529",
+  "s5_float_checks.py": "0d8cf069d3e81099afe68fbb2d2c675b195f5ea500f0e7aead55612ed2b85eaa",
+  "s6_final.py": "62b9d5f16b81d46ab9d4d1a7a3d7b7636f7eb9f8adb01b7f9004b6ae73662527",
+  "run.slurm": "f1861f7f416ba505c260eb27d258afa94367f15284aba023616094ea9b3ba335",
+  "submit_chain.sh": "ac393489f717e108ec826138ac2421e7faeb1a123f2a76e4cc13c8f492e6726c",
+  "../rigorous/exact.py": "1710e7934bcaf4620af3a79ff76906508f0ed1b144ce9d1ae1513e3fff2e970e",
+  "../rigorous/common.py": "421ed8f3f9bf5f63ede07255024c8a1f1e1400dc4935b1459573ae2f8e569efe"
+ },
+ "flint_versions": {
+  "flint": "3.6.0",
+  "python_flint": "0.9.0"
+ }
+}

@@ -1,0 +1,3937 @@
+{
+ "readme": "Assembled certificate of the computer-assisted proofs of 'A shrinking torus without rotational symmetry' (shrinking_torus.assemble). theorems: for each statement of the paper (by LaTeX label) the checks that prove it; each check has name, paper_ref (LaTeX label of the inequality or table), statement, value (the certified bound, an outward-rounded decimal or exact integer), pass, and source (the step JSON). Checks with derived = true are computed by this module in exact rational arithmetic from certified decimals. quantities: the named certified bounds (kind upper/lower/enclosure/exact/string, value, source), used by scripts/check_paper_numbers.py. required_checks: the checks and flags that must be present and pass for each statement (assemble.REQUIRED, REQUIRED_FLAGS), with status pass/FAIL/missing. consistency: cross-checks between the step certificates, and the comparison of the sha256 of the step files with the MANIFEST.json of each part (manifest_*, required). nonrigorous_crosschecks: floating-point cross-checks that the proof does not use. inputs, certificate_files, code: sha256 checksums; code_hash_consistency: comparison of the code hashes recorded in the step JSONs with the files of this package. verdict: one line.",
+ "created": "2026-11-30 07:07:25 EST",
+ "source_dir": "certificates",
+ "claims": {
+  "entropy_center": "1.8525734",
+  "entropy_radius": "6.2e-6",
+  "c_center": "0.93006727552",
+  "c_radius": "8e-11",
+  "gap": "1.07e-3",
+  "rot_entropy": [
+   "1.85121667167",
+   "1.85121667169"
+  ],
+  "entropy_gap": "1.35064e-3",
+  "index": 10,
+  "nullity": 3
+ },
+ "theorems": [
+  {
+   "label": "prop:existence",
+   "title": "Existence and local uniqueness of the zero U_* (D3 x Z2 torus)",
+   "statement": "The map F has a zero U_* in the closed ball of radius r_min about Ubar in X; it is the only zero in the ball of radius r_max, and DF(U_*) is injective. Checked: the radii-polynomial inequalities p(r_min) < 0, p(r_max) < 0 at the published decimal radii, Z0 + Z1 < 1, and the exactness conditions of the bounds Y0, Z0, Z1, Z2.",
+   "checks": [
+    {
+     "name": "residual_support",
+     "paper_ref": "eq:Y0-def",
+     "statement": "N(Ubar) vanishes outside theta <= 3 Theta",
+     "value": "verified exactly",
+     "pass": true,
+     "source": "existence/ex_s2.json"
+    },
+    {
+     "name": "residual_in_CG",
+     "paper_ref": "eq:Y0-def",
+     "statement": "N(Ubar) lies in C_G (parity and component relations)",
+     "value": "verified exactly",
+     "pass": true,
+     "source": "existence/ex_s2.json"
+    },
+    {
+     "name": "K_inside_R3",
+     "paper_ref": "eq:Y0-def",
+     "statement": "K is contained in R3",
+     "value": "45812",
+     "pass": true,
+     "source": "existence/ex_s2.json"
+    },
+    {
+     "name": "multiplier_support",
+     "paper_ref": "eq:M",
+     "statement": "all coefficients of M_p vanish for theta_l > 2 Theta",
+     "value": "verified exactly",
+     "pass": true,
+     "source": "existence/z1prep_prep.json"
+    },
+    {
+     "name": "grid_overflow",
+     "paper_ref": "eq:M",
+     "statement": "48*16*512*(max|As_hi|+1) <= 2^61",
+     "value": "788227441605476352",
+     "pass": true,
+     "source": "existence/z1prep_prep.json"
+    },
+    {
+     "name": "Ahat_small_fmpz",
+     "paper_ref": "eq:A",
+     "statement": "max |Ahat| <= 2^60 (int64, small fmpz)",
+     "value": "1152894342728654336",
+     "pass": true,
+     "source": "existence/aprime_aprime.json"
+    },
+    {
+     "name": "alpha_eta",
+     "paper_ref": "eq:constants",
+     "statement": "alpha_eta <= value",
+     "value": "86.927559215249963",
+     "pass": true,
+     "source": "existence/ex_alpha.json"
+    },
+    {
+     "name": "alpha_max",
+     "paper_ref": "eq:constants",
+     "statement": "alpha_max = max(max_K alpha_i, 1/Theta_+) <= value",
+     "value": "1010.2807485900955",
+     "pass": true,
+     "source": "existence/ex_alpha.json"
+    },
+    {
+     "name": "alpha_tt",
+     "paper_ref": "eq:constants",
+     "statement": "alpha_tt <= value",
+     "value": "696.15905495289899",
+     "pass": true,
+     "source": "existence/ex_alpha.json"
+    },
+    {
+     "name": "Theta_plus",
+     "paper_ref": "eq:constants",
+     "statement": "Theta_+ >= value",
+     "value": "250.00126309215715",
+     "pass": true,
+     "source": "existence/ex_alpha.json"
+    },
+    {
+     "name": "Y0",
+     "paper_ref": "eq:Y0-def",
+     "statement": "Y0 <= value",
+     "value": "4.5426689898930351E-9",
+     "pass": true,
+     "source": "existence/ex_alpha.json"
+    },
+    {
+     "name": "Z0",
+     "paper_ref": "eq:Z0-def",
+     "statement": "Z0 = ||I - A' DF_K|| <= value",
+     "value": "3.3597686412899341E-11",
+     "pass": true,
+     "source": "existence/ex_z0.json"
+    },
+    {
+     "name": "Z0_lt_1",
+     "paper_ref": "lem:A",
+     "statement": "Z0 < 1 (A injective)",
+     "value": "3.3597686412899341E-11",
+     "pass": true,
+     "source": "existence/ex_z0.json"
+    },
+    {
+     "name": "tiles_consistent",
+     "paper_ref": "eq:Z0-enclosure",
+     "statement": "all row tiles used identical Dhat, Wk, T_c; rows covered exactly once",
+     "value": "12",
+     "pass": true,
+     "source": "existence/ex_z0.json"
+    },
+    {
+     "name": "V_matches_alpha",
+     "paper_ref": "eq:constants",
+     "statement": "column norms of A' in the tiles equal those of ex_alpha exactly",
+     "value": "equal",
+     "pass": true,
+     "source": "existence/ex_z0.json"
+    },
+    {
+     "name": "tiles_provenance",
+     "paper_ref": "eq:A",
+     "statement": "every tile used the same vartheta, S, grid, ex_s2, Ubar, and the rows of the Ahat read by ex_alpha and written by make_aprime (sha256)",
+     "value": "equal",
+     "pass": true,
+     "source": "existence/ex_z0.json"
+    },
+    {
+     "name": "c_sigma",
+     "paper_ref": "eq:columns",
+     "statement": "c_sigma <= 8.73537E-11",
+     "value": "8.73537E-11",
+     "pass": true,
+     "source": "existence/z1_z1.json"
+    },
+    {
+     "name": "Z1_block",
+     "paper_ref": "eq:columns",
+     "statement": "max_{i in K} c_i <= 0.126576",
+     "value": "0.126576",
+     "pass": true,
+     "source": "existence/z1_z1.json"
+    },
+    {
+     "name": "Z1_shell",
+     "paper_ref": "eq:columns",
+     "statement": "max_{Theta<theta_i<=Theta+Theta_0} c_i <= 0.285778",
+     "value": "0.285778",
+     "pass": true,
+     "source": "existence/z1_z1.json"
+    },
+    {
+     "name": "Z1_far",
+     "paper_ref": "eq:Z1-def",
+     "statement": "Z1_far <= 0.443505",
+     "value": "0.443505",
+     "pass": true,
+     "source": "existence/z1_z1.json"
+    },
+    {
+     "name": "Z1",
+     "paper_ref": "lem:Z1",
+     "statement": "Z1 <= 0.443505",
+     "value": "0.443505",
+     "pass": true,
+     "source": "existence/z1_z1.json"
+    },
+    {
+     "name": "Z1_vs_table",
+     "paper_ref": "tab:bounds",
+     "statement": "Z1 <= 0.443505 (value of the old Table)",
+     "value": "0.443505",
+     "pass": true,
+     "source": "existence/z1_z1.json"
+    },
+    {
+     "name": "tau",
+     "paper_ref": "eq:Z1-def",
+     "statement": "tau_up^2 sigma_bar >= 1",
+     "value": "0.93006727551938003514",
+     "pass": true,
+     "source": "existence/z1_z1.json"
+    },
+    {
+     "name": "row_weights",
+     "paper_ref": "eq:columns",
+     "statement": "the row weights of every slice (B_sha256) equal those recomputed from the alpha used here",
+     "value": "equal",
+     "pass": true,
+     "source": "existence/z1_z1.json"
+    },
+    {
+     "name": "slices_inputs",
+     "paper_ref": "eq:columns",
+     "statement": "every slice read the Ubar, multiplier grid and alpha read here, and wrote the slice file read here (sha256)",
+     "value": "equal",
+     "pass": true,
+     "source": "existence/z1_z1.json"
+    },
+    {
+     "name": "Z0_plus_Z1",
+     "paper_ref": "eq:radii",
+     "statement": "Z0 + Z1 < 1",
+     "value": "0.44350498304402572",
+     "pass": true,
+     "source": "existence/ex_radii.json"
+    },
+    {
+     "name": "tau",
+     "paper_ref": "eq:Z2-def",
+     "statement": "tau_up^2 sigma_bar >= 1",
+     "value": "0.93006727551938003514",
+     "pass": true,
+     "source": "existence/ex_radii.json"
+    },
+    {
+     "name": "sqrt_sigma",
+     "paper_ref": "eq:Z2-def",
+     "statement": "sqrt_up^2 >= sigma_bar",
+     "value": "1.0751910386714415262",
+     "pass": true,
+     "source": "existence/ex_radii.json"
+    },
+    {
+     "name": "Z1_not_provisional",
+     "paper_ref": "lem:Z1",
+     "statement": "Z1 is an exact bound (not marked provisional by z1_final.py)",
+     "value": "False",
+     "pass": true,
+     "source": "existence/ex_radii.json"
+    },
+    {
+     "name": "sigma_bar_ge_1",
+     "paper_ref": "sec:functional",
+     "statement": "sigma_bar >= 1",
+     "value": "1.1560357696393732673",
+     "pass": true,
+     "source": "existence/ex_radii.json"
+    },
+    {
+     "name": "Z1_alpha_consistent",
+     "paper_ref": "eq:Z1-def",
+     "statement": "alpha_max used in Z1 >= alpha_max of ex_alpha",
+     "value": "1010.2807485900955",
+     "pass": true,
+     "source": "existence/ex_radii.json"
+    },
+    {
+     "name": "p_at_r_min",
+     "paper_ref": "eq:radii",
+     "statement": "p(r_min) < 0 at the published decimal r_min",
+     "value": "-7.4472035210294494E-13",
+     "pass": true,
+     "source": "existence/ex_radii.json"
+    },
+    {
+     "name": "p_at_r_max",
+     "paper_ref": "eq:radii",
+     "statement": "p(r_max) < 0 at the published decimal r_max",
+     "value": "-2.3663418896893618E-10",
+     "pass": true,
+     "source": "existence/ex_radii.json"
+    },
+    {
+     "name": "values_Z0_plus_Z1",
+     "paper_ref": "eq:radii",
+     "statement": "Z0 + Z1 < 1, with Z0 and Z1 the largest of the upper bounds reported by the step JSONs, and the value of the stored check < 1",
+     "value": "4.4350498304402573E-1",
+     "pass": true,
+     "derived": true
+    },
+    {
+     "name": "values_p_r_min",
+     "paper_ref": "eq:radii",
+     "statement": "p(r_min) < 0: the reported upper bounds p_at_r_min and the values of the stored checks p_at_r_min are negative",
+     "value": "-7.4472035210294494E-13",
+     "pass": true,
+     "derived": true
+    },
+    {
+     "name": "recomputed_p_r_min",
+     "paper_ref": "eq:radii",
+     "statement": "p(r_min) = Z2(r_min) r_min^2 - (1 - Z0 - Z1) r_min + Y0 < 0, recomputed exactly at the exact radius r_min_exact from the reported upper bounds Y0, Z0, Z1 (largest over the step JSONs) and Z2_at_r_min",
+     "value": "-7.4472035210279318E-13",
+     "pass": true,
+     "derived": true
+    },
+    {
+     "name": "values_p_r_max",
+     "paper_ref": "eq:radii",
+     "statement": "p(r_max) < 0: the reported upper bounds p_at_r_max and the values of the stored checks p_at_r_max are negative",
+     "value": "-2.3663418896893618E-10",
+     "pass": true,
+     "derived": true
+    },
+    {
+     "name": "recomputed_p_r_max",
+     "paper_ref": "eq:radii",
+     "statement": "p(r_max) = Z2(r_max) r_max^2 - (1 - Z0 - Z1) r_max + Y0 < 0, recomputed exactly at the exact radius r_max_exact from the reported upper bounds Y0, Z0, Z1 (largest over the step JSONs) and Z2_at_r_max",
+     "value": "-2.3663418896887726E-10",
+     "pass": true,
+     "derived": true
+    }
+   ],
+   "all_pass": true
+  },
+  {
+   "label": "thm:main (1)",
+   "title": "Sigma is a closed embedded shrinking torus with symmetry group G",
+   "statement": "X_* is an immersion (min |X_*,x| > 0), its Gaussian area is < 2 (so it is an embedding, lem:embedded), and J3(U_*) != 0 (excludes rotations about the X3-axis, hence the symmetry group is exactly G).",
+   "checks": [
+    {
+     "name": "delta_lt_sigma_bar",
+     "paper_ref": "lem:perturbation",
+     "statement": "delta = r0/vartheta < sigma_bar (hypothesis of the lemma; then sigma_* > 0)",
+     "value": "1.9177956203093464E-10",
+     "pass": true,
+     "source": "post/d3_step6_postprocessing.json"
+    },
+    {
+     "name": "immersion",
+     "paper_ref": "tab:post",
+     "statement": "min |X*_x| >= min|Xbar_x| - r0 > 0",
+     "value": "0.10936270818244953",
+     "pass": true,
+     "source": "post/d3_step6_postprocessing.json"
+    },
+    {
+     "name": "entropy_lt_2",
+     "paper_ref": "eq:ball-enclosures",
+     "statement": "E(U*) < 2",
+     "value": [
+      "1.8525673197710970",
+      "1.8525795253307534"
+     ],
+     "pass": true,
+     "source": "post/d3_step6_postprocessing.json"
+    },
+    {
+     "name": "J3_nonzero",
+     "paper_ref": "eq:ball-enclosures",
+     "statement": "J3(U*) != 0",
+     "value": [
+      "-21.232931496368250",
+      "-21.213740626702959"
+     ],
+     "pass": true,
+     "source": "post/d3_step6_postprocessing.json"
+    },
+    {
+     "name": "values_delta_lt_sigma_bar",
+     "paper_ref": "lem:perturbation",
+     "statement": "delta = r0_exact/vartheta_lower < sigma_bar_exact, and the value of the stored check delta_lt_sigma_bar < sigma_bar_exact",
+     "value": "1.9177956203093464E-10",
+     "pass": true,
+     "derived": true
+    },
+    {
+     "name": "values_immersion",
+     "paper_ref": "lem:embedded",
+     "statement": "min|X_*,x| >= min|Xbar_x| - r0 > 0, recomputed from immersion.min_Xbar_x_lower and r0_exact; the stored lower bounds of min|X_*,x| are > 0",
+     "value": "1.0936270818244953E-1",
+     "pass": true,
+     "derived": true
+    },
+    {
+     "name": "values_entropy_lt_2",
+     "paper_ref": "lem:embedded",
+     "statement": "E(U_*) < 2 (hence Sigma is embedded): the upper ends of the enclosure entropy.F_Sigma and of the stored check entropy_lt_2 are < 2",
+     "value": "1.8525795253307534",
+     "pass": true,
+     "derived": true
+    },
+    {
+     "name": "values_J3_nonzero",
+     "paper_ref": "eq:ball-enclosures",
+     "statement": "J3(U_*) != 0: the enclosure I3.I3_Sigma and the value of the stored check J3_nonzero do not contain 0",
+     "value": [
+      "-21.232931496368250",
+      "-21.213740626702959"
+     ],
+     "pass": true,
+     "derived": true
+    }
+   ],
+   "all_pass": true
+  },
+  {
+   "label": "thm:main (2)",
+   "title": "Entropy of Sigma",
+   "statement": "lambda(Sigma) = E(U_*) satisfies |lambda(Sigma) - 1.8525734| <= 6.2e-6.",
+   "checks": [
+    {
+     "name": "entropy_display",
+     "paper_ref": "thm:main, eq:FI",
+     "statement": "lambda(Sigma) = E(U_*) in [1.8525673197710970, 1.8525795253307534] (step 6), and this interval lies in 1.8525734 +- 6.2e-6",
+     "value": "max deviation 6.12533e-06",
+     "pass": true,
+     "derived": true
+    },
+    {
+     "name": "entropy_lt_2",
+     "paper_ref": "lem:embedded",
+     "statement": "E(U_*) < 2 (Gaussian area < 2, so lambda(Sigma) = E(U_*))",
+     "value": "1.8525795253307534",
+     "pass": true,
+     "derived": true
+    }
+   ],
+   "all_pass": true
+  },
+  {
+   "label": "thm:main (3)",
+   "title": "Conformal type of Sigma",
+   "statement": "Sigma is conformal to R^2/(2 pi Z x 2 pi c Z) with |c - 0.93006727552| <= 8e-11, c = sigma_*^(-1/2).",
+   "checks": [
+    {
+     "name": "c_display",
+     "paper_ref": "thm:main",
+     "statement": "c = sigma_*^(-1/2) in [0.93006727544223367, 0.93006727559652640] (step 6), contained in 0.93006727552 +- 8e-11",
+     "value": "max deviation 7.77663e-11",
+     "pass": true,
+     "derived": true
+    }
+   ],
+   "all_pass": true
+  },
+  {
+   "label": "thm:index",
+   "title": "Morse index and nullity of Sigma",
+   "statement": "The Jacobi operator L has exactly 10 negative eigenvalues and a three-dimensional kernel spanned by the rotation fields <e_a x X, n>; on G-invariant functions it has 3 negative eigenvalues and trivial kernel (sector A1').",
+   "checks": [
+    {
+     "name": "Vpoly_even_and_3_divides_a",
+     "paper_ref": "eq:V0",
+     "statement": "V_pol is even in x and t and its Fourier coefficients vanish unless 3 | k_1 (exact; the step aborts otherwise)",
+     "value": true,
+     "pass": true,
+     "source": "index/s2_exact.json"
+    },
+    {
+     "name": "g_symmetric",
+     "paper_ref": "sec:index-computation",
+     "statement": "g is even in x and t (exact)",
+     "value": true,
+     "pass": true,
+     "source": "index/s2_exact.json"
+    },
+    {
+     "name": "Vtrig_window",
+     "paper_ref": "eq:V0",
+     "statement": "the cropped window contains every mode with theta_k <= Theta_V (exact)",
+     "value": [
+      300,
+      280
+     ],
+     "pass": true,
+     "source": "index/s2_exact.json"
+    },
+    {
+     "name": "existence_verified",
+     "paper_ref": "prop:existence",
+     "statement": "the existence certificate states that the radii-polynomial test passed and no provisional flag is set",
+     "value": "[('ex_radii.json:Z0_plus_Z1_lt_1', True), ('ex_radii.json:verified', True)]",
+     "pass": true,
+     "source": "index/s3_eps.json"
+    },
+    {
+     "name": "tau",
+     "paper_ref": "lem:second",
+     "statement": "tau^2 sigma_bar >= 1",
+     "value": "1.0000000000000000000",
+     "pass": true,
+     "source": "index/s3_eps.json"
+    },
+    {
+     "name": "b0_dominates_exact",
+     "paper_ref": "tab:bounds",
+     "statement": "certified b0 >= exact Wiener norm computed in s2",
+     "value": "8.0431468606144547010E-16",
+     "pass": true,
+     "source": "index/s3_eps.json"
+    },
+    {
+     "name": "b1_dominates_exact",
+     "paper_ref": "tab:bounds",
+     "statement": "certified b1 >= exact Wiener norm computed in s2",
+     "value": "9.1789152657561586383E-16",
+     "pass": true,
+     "source": "index/s3_eps.json"
+    },
+    {
+     "name": "b2_dominates_exact",
+     "paper_ref": "tab:bounds",
+     "statement": "certified b2 >= exact Wiener norm computed in s2",
+     "value": "6.7207181650852801699E-16",
+     "pass": true,
+     "source": "index/s3_eps.json"
+    },
+    {
+     "name": "sqrt_sigma_cert",
+     "paper_ref": "tab:bounds",
+     "statement": "stated bound of sigma_bar^(1/2) squares to >= sigma_bar (not used)",
+     "value": "1.0751910386714415262",
+     "pass": true,
+     "source": "index/s3_eps.json"
+    },
+    {
+     "name": "rho_lt_1",
+     "paper_ref": "lem:neumann",
+     "statement": "rho < 1",
+     "value": "4.4541053753877636743E-8",
+     "pass": true,
+     "source": "index/s3_eps.json"
+    },
+    {
+     "name": "varpi_lt_1",
+     "paper_ref": "eq:varpi",
+     "statement": "varpi = r/(vartheta sigma_bar) < 1",
+     "value": "1.6589414191808311960E-10",
+     "pass": true,
+     "source": "index/s3_eps.json"
+    },
+    {
+     "name": "nu_positive",
+     "paper_ref": "sec:index-computation",
+     "statement": "nu_s = 33/64 > 0 (dyadic)",
+     "value": "33/64",
+     "pass": true,
+     "source": "index/sector_A_ee.json"
+    },
+    {
+     "name": "delta_positive",
+     "paper_ref": "sec:index-computation",
+     "statement": "delta_s = (1-varpi) nu_s - eps_V - varpi |V_0|_1 > 0 (exact)",
+     "value": "0.51484379048610835",
+     "pass": true,
+     "source": "index/sector_A_ee.json"
+    },
+    {
+     "name": "eps_hat_identity",
+     "paper_ref": "eq:epshat",
+     "statement": "nu_s = delta_s + eps_hat(delta_s), eps_hat = (eps_V + varpi(|V_0|_1+delta))/(1-varpi)",
+     "value": "0.00078120951389164913",
+     "pass": true,
+     "source": "index/sector_A_ee.json"
+    },
+    {
+     "name": "d_condition",
+     "paper_ref": "prop:updown",
+     "statement": "0 < d = 2048 <= Omega^2 - |V_0|_1 - nu_s",
+     "value": "2197.0336090593377",
+     "pass": true,
+     "source": "index/sector_A_ee.json"
+    },
+    {
+     "name": "dominance_upper",
+     "paper_ref": "eq:dominance",
+     "statement": "Y^T A^+(-nu_s) Y strictly diagonally dominant in Arb (A1')",
+     "value": "0.519437777627",
+     "pass": true,
+     "source": "index/sector_A_ee.json"
+    },
+    {
+     "name": "count_upper",
+     "paper_ref": "eq:tests",
+     "statement": "n_-(A^+(-nu_s)) = 3 >= m_s = 3 in A1'",
+     "value": 3,
+     "pass": true,
+     "source": "index/sector_A_ee.json"
+    },
+    {
+     "name": "dominance_lower",
+     "paper_ref": "eq:dominance",
+     "statement": "Y^T A^-(nu_s) Y strictly diagonally dominant in Arb (A1')",
+     "value": "1.40465552183",
+     "pass": true,
+     "source": "index/sector_A_ee.json"
+    },
+    {
+     "name": "count_lower",
+     "paper_ref": "eq:tests",
+     "statement": "n_-(A^-(nu_s)) = 3 <= m_s + z_s = 3 in A1'",
+     "value": 3,
+     "pass": true,
+     "source": "index/sector_A_ee.json"
+    },
+    {
+     "name": "nu_positive",
+     "paper_ref": "sec:index-computation",
+     "statement": "nu_s = 31/8 > 0 (dyadic)",
+     "value": "31/8",
+     "pass": true,
+     "source": "index/sector_A_oe.json"
+    },
+    {
+     "name": "delta_positive",
+     "paper_ref": "sec:index-computation",
+     "statement": "delta_s = (1-varpi) nu_s - eps_V - varpi |V_0|_1 > 0 (exact)",
+     "value": "3.8742187899288077",
+     "pass": true,
+     "source": "index/sector_A_oe.json"
+    },
+    {
+     "name": "eps_hat_identity",
+     "paper_ref": "eq:epshat",
+     "statement": "nu_s = delta_s + eps_hat(delta_s), eps_hat = (eps_V + varpi(|V_0|_1+delta))/(1-varpi)",
+     "value": "0.00078121007119228213",
+     "pass": true,
+     "source": "index/sector_A_oe.json"
+    },
+    {
+     "name": "d_condition",
+     "paper_ref": "prop:updown",
+     "statement": "0 < d = 2048 <= Omega^2 - |V_0|_1 - nu_s",
+     "value": "2193.6742340593377",
+     "pass": true,
+     "source": "index/sector_A_oe.json"
+    },
+    {
+     "name": "dominance_upper",
+     "paper_ref": "eq:dominance",
+     "statement": "Y^T A^+(-nu_s) Y strictly diagonally dominant in Arb (A2')",
+     "value": "3.87501363655",
+     "pass": true,
+     "source": "index/sector_A_oe.json"
+    },
+    {
+     "name": "count_upper",
+     "paper_ref": "eq:tests",
+     "statement": "n_-(A^+(-nu_s)) = 0 >= m_s = 0 in A2'",
+     "value": 0,
+     "pass": true,
+     "source": "index/sector_A_oe.json"
+    },
+    {
+     "name": "dominance_lower",
+     "paper_ref": "eq:dominance",
+     "statement": "Y^T A^-(nu_s) Y strictly diagonally dominant in Arb (A2')",
+     "value": "3.87500504451",
+     "pass": true,
+     "source": "index/sector_A_oe.json"
+    },
+    {
+     "name": "count_lower",
+     "paper_ref": "eq:tests",
+     "statement": "n_-(A^-(nu_s)) = 1 <= m_s + z_s = 1 in A2'",
+     "value": 1,
+     "pass": true,
+     "source": "index/sector_A_oe.json"
+    },
+    {
+     "name": "nu_positive",
+     "paper_ref": "sec:index-computation",
+     "statement": "nu_s = 31/64 > 0 (dyadic)",
+     "value": "31/64",
+     "pass": true,
+     "source": "index/sector_A_eo.json"
+    },
+    {
+     "name": "delta_positive",
+     "paper_ref": "sec:index-computation",
+     "statement": "delta_s = (1-varpi) nu_s - eps_V - varpi |V_0|_1 > 0 (exact)",
+     "value": "0.48359379049129254",
+     "pass": true,
+     "source": "index/sector_A_eo.json"
+    },
+    {
+     "name": "eps_hat_identity",
+     "paper_ref": "eq:epshat",
+     "statement": "nu_s = delta_s + eps_hat(delta_s), eps_hat = (eps_V + varpi(|V_0|_1+delta))/(1-varpi)",
+     "value": "0.00078120950870745719",
+     "pass": true,
+     "source": "index/sector_A_eo.json"
+    },
+    {
+     "name": "d_condition",
+     "paper_ref": "prop:updown",
+     "statement": "0 < d = 2048 <= Omega^2 - |V_0|_1 - nu_s",
+     "value": "2197.0648590593377",
+     "pass": true,
+     "source": "index/sector_A_eo.json"
+    },
+    {
+     "name": "dominance_upper",
+     "paper_ref": "eq:dominance",
+     "statement": "Y^T A^+(-nu_s) Y strictly diagonally dominant in Arb (A2'')",
+     "value": "0.514474076460",
+     "pass": true,
+     "source": "index/sector_A_eo.json"
+    },
+    {
+     "name": "count_upper",
+     "paper_ref": "eq:tests",
+     "statement": "n_-(A^+(-nu_s)) = 1 >= m_s = 1 in A2''",
+     "value": 1,
+     "pass": true,
+     "source": "index/sector_A_eo.json"
+    },
+    {
+     "name": "dominance_lower",
+     "paper_ref": "eq:dominance",
+     "statement": "Y^T A^-(nu_s) Y strictly diagonally dominant in Arb (A2'')",
+     "value": "1.48096097858",
+     "pass": true,
+     "source": "index/sector_A_eo.json"
+    },
+    {
+     "name": "count_lower",
+     "paper_ref": "eq:tests",
+     "statement": "n_-(A^-(nu_s)) = 1 <= m_s + z_s = 1 in A2''",
+     "value": 1,
+     "pass": true,
+     "source": "index/sector_A_eo.json"
+    },
+    {
+     "name": "nu_positive",
+     "paper_ref": "sec:index-computation",
+     "statement": "nu_s = 4 > 0 (dyadic)",
+     "value": "4",
+     "pass": true,
+     "source": "index/sector_A_oo.json"
+    },
+    {
+     "name": "delta_positive",
+     "paper_ref": "sec:index-computation",
+     "statement": "delta_s = (1-varpi) nu_s - eps_V - varpi |V_0|_1 > 0 (exact)",
+     "value": "3.9992187899080709",
+     "pass": true,
+     "source": "index/sector_A_oo.json"
+    },
+    {
+     "name": "eps_hat_identity",
+     "paper_ref": "eq:epshat",
+     "statement": "nu_s = delta_s + eps_hat(delta_s), eps_hat = (eps_V + varpi(|V_0|_1+delta))/(1-varpi)",
+     "value": "0.00078121009192904987",
+     "pass": true,
+     "source": "index/sector_A_oo.json"
+    },
+    {
+     "name": "d_condition",
+     "paper_ref": "prop:updown",
+     "statement": "0 < d = 2048 <= Omega^2 - |V_0|_1 - nu_s",
+     "value": "2193.5492340593377",
+     "pass": true,
+     "source": "index/sector_A_oo.json"
+    },
+    {
+     "name": "dominance_upper",
+     "paper_ref": "eq:dominance",
+     "statement": "Y^T A^+(-nu_s) Y strictly diagonally dominant in Arb (A1'')",
+     "value": "12.0092747071",
+     "pass": true,
+     "source": "index/sector_A_oo.json"
+    },
+    {
+     "name": "count_upper",
+     "paper_ref": "eq:tests",
+     "statement": "n_-(A^+(-nu_s)) = 0 >= m_s = 0 in A1''",
+     "value": 0,
+     "pass": true,
+     "source": "index/sector_A_oo.json"
+    },
+    {
+     "name": "dominance_lower",
+     "paper_ref": "eq:dominance",
+     "statement": "Y^T A^-(nu_s) Y strictly diagonally dominant in Arb (A1'')",
+     "value": "4.00927462077",
+     "pass": true,
+     "source": "index/sector_A_oo.json"
+    },
+    {
+     "name": "count_lower",
+     "paper_ref": "eq:tests",
+     "statement": "n_-(A^-(nu_s)) = 0 <= m_s + z_s = 0 in A1''",
+     "value": 0,
+     "pass": true,
+     "source": "index/sector_A_oo.json"
+    },
+    {
+     "name": "nu_positive",
+     "paper_ref": "sec:index-computation",
+     "statement": "nu_s = 7/64 > 0 (dyadic)",
+     "value": "7/64",
+     "pass": true,
+     "source": "index/sector_E_e.json"
+    },
+    {
+     "name": "delta_positive",
+     "paper_ref": "sec:index-computation",
+     "statement": "delta_s = (1-varpi) nu_s - eps_V - varpi |V_0|_1 > 0 (exact)",
+     "value": "0.10859379055350284",
+     "pass": true,
+     "source": "index/sector_E_e.json"
+    },
+    {
+     "name": "eps_hat_identity",
+     "paper_ref": "eq:epshat",
+     "statement": "nu_s = delta_s + eps_hat(delta_s), eps_hat = (eps_V + varpi(|V_0|_1+delta))/(1-varpi)",
+     "value": "0.00078120944649715397",
+     "pass": true,
+     "source": "index/sector_E_e.json"
+    },
+    {
+     "name": "d_condition",
+     "paper_ref": "prop:updown",
+     "statement": "0 < d = 2048 <= Omega^2 - |V_0|_1 - nu_s",
+     "value": "2197.4398590593377",
+     "pass": true,
+     "source": "index/sector_E_e.json"
+    },
+    {
+     "name": "dominance_upper",
+     "paper_ref": "eq:dominance",
+     "statement": "Y^T A^+(-nu_s) Y strictly diagonally dominant in Arb (E'_c)",
+     "value": "0.132213776649",
+     "pass": true,
+     "source": "index/sector_E_e.json"
+    },
+    {
+     "name": "count_upper",
+     "paper_ref": "eq:tests",
+     "statement": "n_-(A^+(-nu_s)) = 3 >= m_s = 3 in E'_c",
+     "value": 3,
+     "pass": true,
+     "source": "index/sector_E_e.json"
+    },
+    {
+     "name": "dominance_lower",
+     "paper_ref": "eq:dominance",
+     "statement": "Y^T A^-(nu_s) Y strictly diagonally dominant in Arb (E'_c)",
+     "value": "0.350967281562",
+     "pass": true,
+     "source": "index/sector_E_e.json"
+    },
+    {
+     "name": "count_lower",
+     "paper_ref": "eq:tests",
+     "statement": "n_-(A^-(nu_s)) = 3 <= m_s + z_s = 3 in E'_c",
+     "value": 3,
+     "pass": true,
+     "source": "index/sector_E_e.json"
+    },
+    {
+     "name": "nu_positive",
+     "paper_ref": "sec:index-computation",
+     "statement": "nu_s = 23/16 > 0 (dyadic)",
+     "value": "23/16",
+     "pass": true,
+     "source": "index/sector_E_o.json"
+    },
+    {
+     "name": "delta_positive",
+     "paper_ref": "sec:index-computation",
+     "statement": "delta_s = (1-varpi) nu_s - eps_V - varpi |V_0|_1 > 0 (exact)",
+     "value": "1.4367187903331746",
+     "pass": true,
+     "source": "index/sector_E_o.json"
+    },
+    {
+     "name": "eps_hat_identity",
+     "paper_ref": "eq:epshat",
+     "statement": "nu_s = delta_s + eps_hat(delta_s), eps_hat = (eps_V + varpi(|V_0|_1+delta))/(1-varpi)",
+     "value": "0.00078120966682531121",
+     "pass": true,
+     "source": "index/sector_E_o.json"
+    },
+    {
+     "name": "d_condition",
+     "paper_ref": "prop:updown",
+     "statement": "0 < d = 2048 <= Omega^2 - |V_0|_1 - nu_s",
+     "value": "2196.1117340593377",
+     "pass": true,
+     "source": "index/sector_E_o.json"
+    },
+    {
+     "name": "dominance_upper",
+     "paper_ref": "eq:dominance",
+     "statement": "Y^T A^+(-nu_s) Y strictly diagonally dominant in Arb (E''_c)",
+     "value": "1.43750144218",
+     "pass": true,
+     "source": "index/sector_E_o.json"
+    },
+    {
+     "name": "count_upper",
+     "paper_ref": "eq:tests",
+     "statement": "n_-(A^+(-nu_s)) = 0 >= m_s = 0 in E''_c",
+     "value": 0,
+     "pass": true,
+     "source": "index/sector_E_o.json"
+    },
+    {
+     "name": "dominance_lower",
+     "paper_ref": "eq:dominance",
+     "statement": "Y^T A^-(nu_s) Y strictly diagonally dominant in Arb (E''_c)",
+     "value": "1.43750058021",
+     "pass": true,
+     "source": "index/sector_E_o.json"
+    },
+    {
+     "name": "count_lower",
+     "paper_ref": "eq:tests",
+     "statement": "n_-(A^-(nu_s)) = 1 <= m_s + z_s = 1 in E''_c",
+     "value": 1,
+     "pass": true,
+     "source": "index/sector_E_o.json"
+    },
+    {
+     "name": "sector_A_ee",
+     "paper_ref": "prop:count",
+     "statement": "counting test in A1': m_s = 3, z_s = 0 (n_-(A^+(-nu_s)) = 3, n_-(A^-(nu_s)) = 3)",
+     "value": [
+      3,
+      3
+     ],
+     "pass": true,
+     "source": "index/index_certificate.json"
+    },
+    {
+     "name": "sector_A_oe",
+     "paper_ref": "prop:count",
+     "statement": "counting test in A2': m_s = 0, z_s = 1 (n_-(A^+(-nu_s)) = 0, n_-(A^-(nu_s)) = 1)",
+     "value": [
+      0,
+      1
+     ],
+     "pass": true,
+     "source": "index/index_certificate.json"
+    },
+    {
+     "name": "sector_A_eo",
+     "paper_ref": "prop:count",
+     "statement": "counting test in A2'': m_s = 1, z_s = 0 (n_-(A^+(-nu_s)) = 1, n_-(A^-(nu_s)) = 1)",
+     "value": [
+      1,
+      1
+     ],
+     "pass": true,
+     "source": "index/index_certificate.json"
+    },
+    {
+     "name": "sector_A_oo",
+     "paper_ref": "prop:count",
+     "statement": "counting test in A1'': m_s = 0, z_s = 0 (n_-(A^+(-nu_s)) = 0, n_-(A^-(nu_s)) = 0)",
+     "value": [
+      0,
+      0
+     ],
+     "pass": true,
+     "source": "index/index_certificate.json"
+    },
+    {
+     "name": "sector_E_e",
+     "paper_ref": "prop:count",
+     "statement": "counting test in E'_c: m_s = 3, z_s = 0 (n_-(A^+(-nu_s)) = 3, n_-(A^-(nu_s)) = 3)",
+     "value": [
+      3,
+      3
+     ],
+     "pass": true,
+     "source": "index/index_certificate.json"
+    },
+    {
+     "name": "sector_E_o",
+     "paper_ref": "prop:count",
+     "statement": "counting test in E''_c: m_s = 0, z_s = 1 (n_-(A^+(-nu_s)) = 0, n_-(A^-(nu_s)) = 1)",
+     "value": [
+      0,
+      1
+     ],
+     "pass": true,
+     "source": "index/index_certificate.json"
+    },
+    {
+     "name": "common_eps",
+     "paper_ref": "prop:eps",
+     "statement": "all sectors use the same eps_V and varpi (from s3_eps)",
+     "value": [
+      "0.00078119176879400995"
+     ],
+     "pass": true,
+     "source": "index/index_certificate.json"
+    },
+    {
+     "name": "s3_checks",
+     "paper_ref": "lem:neumann, eq:varpi",
+     "statement": "all checks of s3 passed (rho < 1, varpi < 1, tau, b_j, existence verified)",
+     "value": [
+      "existence_verified",
+      "tau",
+      "b0_dominates_exact",
+      "b1_dominates_exact",
+      "b2_dominates_exact",
+      "sqrt_sigma_cert",
+      "rho_lt_1",
+      "varpi_lt_1"
+     ],
+     "pass": true,
+     "source": "index/index_certificate.json"
+    },
+    {
+     "name": "s2_checks",
+     "paper_ref": "eq:V0",
+     "statement": "all exact checks of s2 passed",
+     "value": [
+      "Vpoly_even_and_3_divides_a",
+      "g_symmetric",
+      "Vtrig_window"
+     ],
+     "pass": true,
+     "source": "index/index_certificate.json"
+    },
+    {
+     "name": "index",
+     "paper_ref": "thm:index",
+     "statement": "index(L) = 10",
+     "value": 10,
+     "pass": true,
+     "source": "index/index_certificate.json"
+    },
+    {
+     "name": "nullity",
+     "paper_ref": "thm:index",
+     "statement": "dim ker L = 3",
+     "value": 3,
+     "pass": true,
+     "source": "index/index_certificate.json"
+    },
+    {
+     "name": "index_value",
+     "paper_ref": "thm:index",
+     "statement": "index = 10 and nullity = 3 as stated",
+     "value": [
+      10,
+      3
+     ],
+     "pass": true,
+     "derived": true
+    },
+    {
+     "name": "G_invariant",
+     "paper_ref": "thm:index (3)",
+     "statement": "sector A1' (G-invariant functions): m = 3 negative eigenvalues, z = 0",
+     "value": [
+      3,
+      0
+     ],
+     "pass": true,
+     "derived": true
+    },
+    {
+     "name": "values_rho_lt_1",
+     "paper_ref": "lem:neumann",
+     "statement": "varrho < 1: the reported upper bound values.rho and the value of the stored check rho_lt_1 are < 1",
+     "value": "4.4541053753877636743E-8",
+     "pass": true,
+     "derived": true
+    },
+    {
+     "name": "values_varpi_lt_1",
+     "paper_ref": "eq:varpi",
+     "statement": "varpi < 1: the reported upper bound values.eta, the value of the stored check varpi_lt_1, and r/(vartheta sigma_bar) recomputed from values.r, values.vartheta, values.sigma_bar are < 1",
+     "value": "1.6589414191808311960E-10",
+     "pass": true,
+     "derived": true
+    }
+   ],
+   "all_pass": true
+  },
+  {
+   "label": "cor:gap",
+   "title": "Spectral gap",
+   "statement": "Every nonzero eigenvalue of L has modulus at least 1.07e-3.",
+   "checks": [
+    {
+     "name": "ell_max",
+     "paper_ref": "cor:gap",
+     "statement": "ell_max = (sup|Xbar_x| + r0)^2 (exact, from step 6 and r0 = r_min)",
+     "value": "101.312000574",
+     "pass": true,
+     "derived": true
+    },
+    {
+     "name": "delta_min",
+     "paper_ref": "tab:sectors",
+     "statement": "min over the six sectors of the certified lower bounds of delta_s",
+     "value": "0.108593790554",
+     "pass": true,
+     "derived": true
+    },
+    {
+     "name": "gap",
+     "paper_ref": "cor:gap",
+     "statement": "delta_min / ell_max >= 1.07e-3 (every nonzero eigenvalue of L)",
+     "value": "0.00107187490069",
+     "pass": true,
+     "derived": true
+    }
+   ],
+   "all_pass": true
+  },
+  {
+   "label": "prop:rot-existence",
+   "title": "Existence for the rotational torus",
+   "statement": "The rotational system has a zero U_rot within r_min of Ubar_rot, unique within r_max.",
+   "checks": [
+    {
+     "name": "sigma_bar_ge_1",
+     "paper_ref": "sec:functional",
+     "statement": "sigma_bar_rot >= 1",
+     "value": "1.1742314783959917",
+     "pass": true,
+     "source": "rot/step2_exact.json"
+    },
+    {
+     "name": "residual_in_C_rot",
+     "paper_ref": "lem:rot-system",
+     "statement": "N(Ubar_rot), N_2(Xbar_rot), Xbar_tt - N_2(Xbar_rot) and Xbar_rot lie in C_rot (components 1,2 only at x-frequency +-1, component 2 = component 1, component 3 only at x-frequency 0; exact)",
+     "value": "exact",
+     "pass": true,
+     "source": "rot/step2_exact.json"
+    },
+    {
+     "name": "residual_support",
+     "paper_ref": "sec:rot-computation",
+     "statement": "N(Ubar_rot) and N_2(Xbar_rot) vanish outside theta_k <= 3 Theta_rot (exact)",
+     "value": "2767 nonzero coefficients",
+     "pass": true,
+     "source": "rot/step2_exact.json"
+    },
+    {
+     "name": "eta_enclosure",
+     "paper_ref": "sec:rot-computation",
+     "statement": "2.1823e-16 <= eta(Ubar_rot) <= 2.1824e-16",
+     "value": "[2.1823478756125799970E-16, 2.1823478756125799971E-16]",
+     "pass": true,
+     "source": "rot/step2_exact.json"
+    },
+    {
+     "name": "Z0_lt_1",
+     "paper_ref": "lem:A",
+     "statement": "Z0 = ||I - A_K DF_K|| < 1 (so A_rot is injective)",
+     "value": "6.3888173943321908E-14",
+     "pass": true,
+     "source": "rot/step3_linear.json"
+    },
+    {
+     "name": "sigma_bar_ge_1",
+     "paper_ref": "sec:functional",
+     "statement": "sigma_bar_rot >= 1",
+     "value": "1.1742314783959917",
+     "pass": true,
+     "source": "rot/step3_linear.json"
+    },
+    {
+     "name": "Theta_plus",
+     "paper_ref": "tab:rot-bounds",
+     "statement": "Theta_+ >= 500.632",
+     "value": "500.63226391709320",
+     "pass": true,
+     "source": "rot/step3_linear.json"
+    },
+    {
+     "name": "unknowns",
+     "paper_ref": "sec:rot-computation",
+     "statement": "|K_rot| + 1 = 924",
+     "value": "924",
+     "pass": true,
+     "source": "rot/step3_linear.json"
+    },
+    {
+     "name": "rows",
+     "paper_ref": "sec:rot-computation",
+     "statement": "rows theta <= 3 Theta + rho0 = 1900: 3507",
+     "value": "3507",
+     "pass": true,
+     "source": "rot/step4_z1.json"
+    },
+    {
+     "name": "shell_columns",
+     "paper_ref": "sec:rot-computation",
+     "statement": "shell columns Theta < theta <= Theta + rho0: 738",
+     "value": "738",
+     "pass": true,
+     "source": "rot/step4_z1.json"
+    },
+    {
+     "name": "block_columns",
+     "paper_ref": "sec:rot-computation",
+     "statement": "block columns in K: 923",
+     "value": "923",
+     "pass": true,
+     "source": "rot/step4_z1.json"
+    },
+    {
+     "name": "columns_in_C_rot",
+     "paper_ref": "sec:rot-computation",
+     "statement": "D e_j lies in C_rot for every computed column j (exact)",
+     "value": "exact",
+     "pass": true,
+     "source": "rot/step4_z1.json"
+    },
+    {
+     "name": "Z1_lt_1",
+     "paper_ref": "thm:radii",
+     "statement": "Z1 < 1",
+     "value": "0.046126373477524396",
+     "pass": true,
+     "source": "rot/step4_z1.json"
+    },
+    {
+     "name": "Z0_plus_Z1_lt_1",
+     "paper_ref": "thm:radii",
+     "statement": "Z0 + Z1 < 1",
+     "value": "0.046126373477588284",
+     "pass": true,
+     "source": "rot/step5_radii_certificate.json"
+    },
+    {
+     "name": "p_r_min",
+     "paper_ref": "eq:radii",
+     "statement": "p(r_min) < 0",
+     "value": "-2.5975804405961506E-17",
+     "pass": true,
+     "source": "rot/step5_radii_certificate.json"
+    },
+    {
+     "name": "p_r_max",
+     "paper_ref": "eq:radii",
+     "statement": "p(r_max) < 0",
+     "value": "-3.6461090094630705E-8",
+     "pass": true,
+     "source": "rot/step5_radii_certificate.json"
+    },
+    {
+     "name": "p_r_min_decimal",
+     "paper_ref": "eq:radii",
+     "statement": "p(r) < 0 at the decimal r_min (rounded up)",
+     "value": "-2.5975804405961836E-17",
+     "pass": true,
+     "source": "rot/step5_radii_certificate.json"
+    },
+    {
+     "name": "p_r_max_decimal",
+     "paper_ref": "eq:radii",
+     "statement": "p(r) < 0 at the decimal r_max (rounded down)",
+     "value": "-3.6461090094637234E-8",
+     "pass": true,
+     "source": "rot/step5_radii_certificate.json"
+    },
+    {
+     "name": "values_Z0_plus_Z1",
+     "paper_ref": "eq:radii",
+     "statement": "Z0 + Z1 < 1, with Z0 and Z1 the largest of the upper bounds reported by the step JSONs, and the value of the stored check < 1",
+     "value": "4.6126373477588285E-2",
+     "pass": true,
+     "derived": true
+    },
+    {
+     "name": "values_p_r_min",
+     "paper_ref": "eq:radii",
+     "statement": "p(r_min) < 0: the reported upper bounds p_at_r_min, p_at_r_min_decimal and the values of the stored checks p_r_min, p_r_min_decimal are negative",
+     "value": "-2.5975804405961506E-17",
+     "pass": true,
+     "derived": true
+    },
+    {
+     "name": "recomputed_p_r_min",
+     "paper_ref": "eq:radii",
+     "statement": "p(r_min) = Z2(r_min) r_min^2 - (1 - Z0 - Z1) r_min + Y0 < 0, recomputed exactly at the exact radius r_min_exact from the reported upper bounds Y0, Z0, Z1 (largest over the step JSONs) and Z2_at_r_min",
+     "value": "-2.5975804405961014E-17",
+     "pass": true,
+     "derived": true
+    },
+    {
+     "name": "values_p_r_max",
+     "paper_ref": "eq:radii",
+     "statement": "p(r_max) < 0: the reported upper bounds p_at_r_max, p_at_r_max_decimal and the values of the stored checks p_r_max, p_r_max_decimal are negative",
+     "value": "-3.6461090094630705E-8",
+     "pass": true,
+     "derived": true
+    },
+    {
+     "name": "recomputed_p_r_max",
+     "paper_ref": "eq:radii",
+     "statement": "p(r_max) = Z2(r_max) r_max^2 - (1 - Z0 - Z1) r_max + Y0 < 0, recomputed exactly at the exact radius r_max_exact from the reported upper bounds Y0, Z0, Z1 (largest over the step JSONs) and Z2_at_r_max",
+     "value": "-3.6461090094629538E-8",
+     "pass": true,
+     "derived": true
+    }
+   ],
+   "all_pass": true
+  },
+  {
+   "label": "thm:rot",
+   "title": "The torus of revolution Sigma_rot",
+   "statement": "Sigma_rot is a closed embedded shrinking torus of revolution with 1.85121667167 <= lambda(Sigma_rot) <= 1.85121667169.",
+   "checks": [
+    {
+     "name": "delta_lt_sigma_bar",
+     "paper_ref": "lem:perturbation",
+     "statement": "delta = r0/vartheta < sigma_bar (hypothesis of the lemma; then sigma_* > 0)",
+     "value": "4.2186272488920478E-15",
+     "pass": true,
+     "source": "post/rot_step6_postprocessing.json"
+    },
+    {
+     "name": "immersion",
+     "paper_ref": "sec:rot-computation",
+     "statement": "min |X*_x| >= min|Xbar_x| - r0 > 0",
+     "value": "0.14348691689872138",
+     "pass": true,
+     "source": "post/rot_step6_postprocessing.json"
+    },
+    {
+     "name": "entropy_lt_2",
+     "paper_ref": "eq:rot-entropy",
+     "statement": "E(U*) < 2",
+     "value": [
+      "1.8512166716771601",
+      "1.8512166716872252"
+     ],
+     "pass": true,
+     "source": "post/rot_step6_postprocessing.json"
+    },
+    {
+     "name": "rot_entropy_display",
+     "paper_ref": "thm:rot",
+     "statement": "lambda(Sigma_rot) in [1.8512166716771601, 1.8512166716872252] (step 6), contained in [1.85121667167, 1.85121667169]",
+     "value": [
+      "1.8512166716771601",
+      "1.8512166716872252"
+     ],
+     "pass": true,
+     "derived": true
+    },
+    {
+     "name": "values_delta_lt_sigma_bar",
+     "paper_ref": "lem:perturbation",
+     "statement": "delta = r0_exact/vartheta_lower < sigma_bar_exact, and the value of the stored check delta_lt_sigma_bar < sigma_bar_exact",
+     "value": "4.2186272488920480E-15",
+     "pass": true,
+     "derived": true
+    },
+    {
+     "name": "values_immersion",
+     "paper_ref": "lem:embedded",
+     "statement": "min|X_*,x| >= min|Xbar_x| - r0 > 0, recomputed from immersion.min_Xbar_x_lower and r0_exact; the stored lower bounds of min|X_*,x| are > 0",
+     "value": "1.4348691689872138E-1",
+     "pass": true,
+     "derived": true
+    },
+    {
+     "name": "values_entropy_lt_2",
+     "paper_ref": "lem:embedded",
+     "statement": "E(U_*) < 2 (hence Sigma is embedded): the upper ends of the enclosure entropy.F_Sigma and of the stored check entropy_lt_2 are < 2",
+     "value": "1.8512166716872252",
+     "pass": true,
+     "derived": true
+    }
+   ],
+   "all_pass": true
+  },
+  {
+   "label": "cor:least",
+   "title": "Sigma does not minimize entropy among genus-one shrinkers",
+   "statement": "lambda(Sigma) - lambda(Sigma_rot) >= 1.35064e-3 > 0.",
+   "checks": [
+    {
+     "name": "rot_entropy_lt_D3",
+     "paper_ref": "thm:rot",
+     "statement": "E(U_rot) upper bound < E(U_*) lower bound (lambda(Sigma_rot) < lambda(Sigma))",
+     "value": "0.0013506480838718",
+     "pass": true,
+     "source": "post/step7_entropy_comparison.json"
+    },
+    {
+     "name": "rot_entropy_lt_2",
+     "paper_ref": "lem:embedded",
+     "statement": "E(U_rot) < 2",
+     "value": "1.8512166716872252",
+     "pass": true,
+     "source": "post/step7_entropy_comparison.json"
+    },
+    {
+     "name": "gap_lower_display",
+     "paper_ref": "sec:rot",
+     "statement": "lambda(Sigma) - lambda(Sigma_rot) > 1.35064e-3",
+     "value": "0.0013506480838718",
+     "pass": true,
+     "source": "post/step7_entropy_comparison.json"
+    },
+    {
+     "name": "gap_upper_display",
+     "paper_ref": "sec:rot",
+     "statement": "lambda(Sigma) - lambda(Sigma_rot) <= 1.36287e-3",
+     "value": "0.0013628536535933",
+     "pass": true,
+     "source": "post/step7_entropy_comparison.json"
+    },
+    {
+     "name": "gap_recomputed",
+     "paper_ref": "thm:rot",
+     "statement": "lambda(Sigma) - lambda(Sigma_rot) >= lower(E(U_*)) - upper(E(U_rot)) >= 1.35064e-3, from the two step-6 certificates",
+     "value": "0.00135064808387",
+     "pass": true,
+     "derived": true
+    },
+    {
+     "name": "step7_inputs",
+     "paper_ref": "thm:rot",
+     "statement": "step 7 compared the same enclosures as the two step-6 certificates",
+     "value": "equal",
+     "pass": true,
+     "derived": true
+    }
+   ],
+   "all_pass": true
+  }
+ ],
+ "required_checks": [
+  {
+   "theorem": "-",
+   "source": "existence/MANIFEST.json",
+   "name": "manifest_existence",
+   "status": "pass"
+  },
+  {
+   "theorem": "-",
+   "source": "rot/MANIFEST.json",
+   "name": "manifest_rot",
+   "status": "pass"
+  },
+  {
+   "theorem": "-",
+   "source": "index/MANIFEST.json",
+   "name": "manifest_index",
+   "status": "pass"
+  },
+  {
+   "theorem": "-",
+   "source": "post/MANIFEST.json",
+   "name": "manifest_post",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "derived",
+   "name": "values_Z0_plus_Z1",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "derived",
+   "name": "values_p_r_min",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "derived",
+   "name": "values_p_r_max",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "derived",
+   "name": "recomputed_p_r_min",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "derived",
+   "name": "recomputed_p_r_max",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "existence/ex_s2.json",
+   "name": "residual_support",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "existence/ex_s2.json",
+   "name": "residual_in_CG",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "existence/ex_s2.json",
+   "name": "K_inside_R3",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "existence/z1prep_prep.json",
+   "name": "multiplier_support",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "existence/z1prep_prep.json",
+   "name": "grid_overflow",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "existence/aprime_aprime.json",
+   "name": "Ahat_small_fmpz",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "existence/ex_alpha.json",
+   "name": "alpha_eta",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "existence/ex_alpha.json",
+   "name": "alpha_max",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "existence/ex_alpha.json",
+   "name": "alpha_tt",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "existence/ex_alpha.json",
+   "name": "Theta_plus",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "existence/ex_alpha.json",
+   "name": "Y0",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "existence/ex_z0.json",
+   "name": "Z0",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "existence/ex_z0.json",
+   "name": "Z0_lt_1",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "existence/ex_z0.json",
+   "name": "tiles_consistent",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "existence/ex_z0.json",
+   "name": "V_matches_alpha",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "existence/ex_z0.json",
+   "name": "tiles_provenance",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "existence/z1_z1.json",
+   "name": "c_sigma",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "existence/z1_z1.json",
+   "name": "Z1_block",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "existence/z1_z1.json",
+   "name": "Z1_shell",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "existence/z1_z1.json",
+   "name": "Z1_far",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "existence/z1_z1.json",
+   "name": "Z1",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "existence/z1_z1.json",
+   "name": "tau",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "existence/z1_z1.json",
+   "name": "row_weights",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "existence/ex_radii.json",
+   "name": "Z0_plus_Z1",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "existence/ex_radii.json",
+   "name": "tau",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "existence/ex_radii.json",
+   "name": "sqrt_sigma",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "existence/ex_radii.json",
+   "name": "Z1_alpha_consistent",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "existence/ex_radii.json",
+   "name": "p_at_r_min",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "existence/ex_radii.json",
+   "name": "p_at_r_max",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:main (1)",
+   "source": "post/d3_step6_postprocessing.json",
+   "name": "delta_lt_sigma_bar",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:main (1)",
+   "source": "post/d3_step6_postprocessing.json",
+   "name": "immersion",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:main (1)",
+   "source": "post/d3_step6_postprocessing.json",
+   "name": "entropy_lt_2",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:main (1)",
+   "source": "post/d3_step6_postprocessing.json",
+   "name": "J3_nonzero",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:main (1)",
+   "source": "derived",
+   "name": "values_delta_lt_sigma_bar",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:main (1)",
+   "source": "derived",
+   "name": "values_immersion",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:main (1)",
+   "source": "derived",
+   "name": "values_entropy_lt_2",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:main (1)",
+   "source": "derived",
+   "name": "values_J3_nonzero",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:main (2)",
+   "source": "derived",
+   "name": "entropy_display",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:main (2)",
+   "source": "derived",
+   "name": "entropy_lt_2",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:main (3)",
+   "source": "derived",
+   "name": "c_display",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/s2_exact.json",
+   "name": "Vpoly_even_and_3_divides_a",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/s2_exact.json",
+   "name": "g_symmetric",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/s2_exact.json",
+   "name": "Vtrig_window",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/s3_eps.json",
+   "name": "existence_verified",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/s3_eps.json",
+   "name": "tau",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/s3_eps.json",
+   "name": "b0_dominates_exact",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/s3_eps.json",
+   "name": "b1_dominates_exact",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/s3_eps.json",
+   "name": "b2_dominates_exact",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/s3_eps.json",
+   "name": "sqrt_sigma_cert",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/s3_eps.json",
+   "name": "rho_lt_1",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/s3_eps.json",
+   "name": "varpi_lt_1",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "derived",
+   "name": "values_rho_lt_1",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "derived",
+   "name": "values_varpi_lt_1",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_ee.json",
+   "name": "nu_positive",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_ee.json",
+   "name": "delta_positive",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_ee.json",
+   "name": "eps_hat_identity",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_ee.json",
+   "name": "d_condition",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_ee.json",
+   "name": "dominance_upper",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_ee.json",
+   "name": "count_upper",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_ee.json",
+   "name": "dominance_lower",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_ee.json",
+   "name": "count_lower",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_oe.json",
+   "name": "nu_positive",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_oe.json",
+   "name": "delta_positive",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_oe.json",
+   "name": "eps_hat_identity",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_oe.json",
+   "name": "d_condition",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_oe.json",
+   "name": "dominance_upper",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_oe.json",
+   "name": "count_upper",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_oe.json",
+   "name": "dominance_lower",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_oe.json",
+   "name": "count_lower",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_eo.json",
+   "name": "nu_positive",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_eo.json",
+   "name": "delta_positive",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_eo.json",
+   "name": "eps_hat_identity",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_eo.json",
+   "name": "d_condition",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_eo.json",
+   "name": "dominance_upper",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_eo.json",
+   "name": "count_upper",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_eo.json",
+   "name": "dominance_lower",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_eo.json",
+   "name": "count_lower",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_oo.json",
+   "name": "nu_positive",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_oo.json",
+   "name": "delta_positive",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_oo.json",
+   "name": "eps_hat_identity",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_oo.json",
+   "name": "d_condition",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_oo.json",
+   "name": "dominance_upper",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_oo.json",
+   "name": "count_upper",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_oo.json",
+   "name": "dominance_lower",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_oo.json",
+   "name": "count_lower",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_E_e.json",
+   "name": "nu_positive",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_E_e.json",
+   "name": "delta_positive",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_E_e.json",
+   "name": "eps_hat_identity",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_E_e.json",
+   "name": "d_condition",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_E_e.json",
+   "name": "dominance_upper",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_E_e.json",
+   "name": "count_upper",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_E_e.json",
+   "name": "dominance_lower",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_E_e.json",
+   "name": "count_lower",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_E_o.json",
+   "name": "nu_positive",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_E_o.json",
+   "name": "delta_positive",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_E_o.json",
+   "name": "eps_hat_identity",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_E_o.json",
+   "name": "d_condition",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_E_o.json",
+   "name": "dominance_upper",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_E_o.json",
+   "name": "count_upper",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_E_o.json",
+   "name": "dominance_lower",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_E_o.json",
+   "name": "count_lower",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/index_certificate.json",
+   "name": "sector_A_ee",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/index_certificate.json",
+   "name": "sector_A_oe",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/index_certificate.json",
+   "name": "sector_A_eo",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/index_certificate.json",
+   "name": "sector_A_oo",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/index_certificate.json",
+   "name": "sector_E_e",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/index_certificate.json",
+   "name": "sector_E_o",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/index_certificate.json",
+   "name": "common_eps",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/index_certificate.json",
+   "name": "s3_checks",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/index_certificate.json",
+   "name": "s2_checks",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/index_certificate.json",
+   "name": "index",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/index_certificate.json",
+   "name": "nullity",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "derived",
+   "name": "index_value",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "derived",
+   "name": "G_invariant",
+   "status": "pass"
+  },
+  {
+   "theorem": "cor:gap",
+   "source": "derived",
+   "name": "ell_max",
+   "status": "pass"
+  },
+  {
+   "theorem": "cor:gap",
+   "source": "derived",
+   "name": "delta_min",
+   "status": "pass"
+  },
+  {
+   "theorem": "cor:gap",
+   "source": "derived",
+   "name": "gap",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:rot-existence",
+   "source": "rot/step2_exact.json",
+   "name": "sigma_bar_ge_1",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:rot-existence",
+   "source": "rot/step2_exact.json",
+   "name": "residual_in_C_rot",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:rot-existence",
+   "source": "rot/step2_exact.json",
+   "name": "residual_support",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:rot-existence",
+   "source": "rot/step2_exact.json",
+   "name": "eta_enclosure",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:rot-existence",
+   "source": "rot/step3_linear.json",
+   "name": "Z0_lt_1",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:rot-existence",
+   "source": "rot/step3_linear.json",
+   "name": "sigma_bar_ge_1",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:rot-existence",
+   "source": "rot/step3_linear.json",
+   "name": "Theta_plus",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:rot-existence",
+   "source": "rot/step3_linear.json",
+   "name": "unknowns",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:rot-existence",
+   "source": "rot/step4_z1.json",
+   "name": "rows",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:rot-existence",
+   "source": "rot/step4_z1.json",
+   "name": "shell_columns",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:rot-existence",
+   "source": "rot/step4_z1.json",
+   "name": "block_columns",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:rot-existence",
+   "source": "rot/step4_z1.json",
+   "name": "columns_in_C_rot",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:rot-existence",
+   "source": "rot/step4_z1.json",
+   "name": "Z1_lt_1",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:rot-existence",
+   "source": "rot/step5_radii_certificate.json",
+   "name": "Z0_plus_Z1_lt_1",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:rot-existence",
+   "source": "rot/step5_radii_certificate.json",
+   "name": "p_r_min",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:rot-existence",
+   "source": "rot/step5_radii_certificate.json",
+   "name": "p_r_max",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:rot-existence",
+   "source": "rot/step5_radii_certificate.json",
+   "name": "p_r_min_decimal",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:rot-existence",
+   "source": "rot/step5_radii_certificate.json",
+   "name": "p_r_max_decimal",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:rot-existence",
+   "source": "derived",
+   "name": "values_Z0_plus_Z1",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:rot-existence",
+   "source": "derived",
+   "name": "values_p_r_min",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:rot-existence",
+   "source": "derived",
+   "name": "values_p_r_max",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:rot-existence",
+   "source": "derived",
+   "name": "recomputed_p_r_min",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:rot-existence",
+   "source": "derived",
+   "name": "recomputed_p_r_max",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:rot",
+   "source": "post/rot_step6_postprocessing.json",
+   "name": "delta_lt_sigma_bar",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:rot",
+   "source": "post/rot_step6_postprocessing.json",
+   "name": "immersion",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:rot",
+   "source": "post/rot_step6_postprocessing.json",
+   "name": "entropy_lt_2",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:rot",
+   "source": "derived",
+   "name": "rot_entropy_display",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:rot",
+   "source": "derived",
+   "name": "values_delta_lt_sigma_bar",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:rot",
+   "source": "derived",
+   "name": "values_immersion",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:rot",
+   "source": "derived",
+   "name": "values_entropy_lt_2",
+   "status": "pass"
+  },
+  {
+   "theorem": "cor:least",
+   "source": "post/step7_entropy_comparison.json",
+   "name": "rot_entropy_lt_D3",
+   "status": "pass"
+  },
+  {
+   "theorem": "cor:least",
+   "source": "post/step7_entropy_comparison.json",
+   "name": "rot_entropy_lt_2",
+   "status": "pass"
+  },
+  {
+   "theorem": "cor:least",
+   "source": "post/step7_entropy_comparison.json",
+   "name": "gap_lower_display",
+   "status": "pass"
+  },
+  {
+   "theorem": "cor:least",
+   "source": "post/step7_entropy_comparison.json",
+   "name": "gap_upper_display",
+   "status": "pass"
+  },
+  {
+   "theorem": "cor:least",
+   "source": "derived",
+   "name": "gap_recomputed",
+   "status": "pass"
+  },
+  {
+   "theorem": "cor:least",
+   "source": "derived",
+   "name": "step7_inputs",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "existence/ex_radii.json",
+   "name": "verified = True",
+   "statement": "the radii certificate is verified",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "existence/ex_radii.json",
+   "name": "Z1_provisional = False",
+   "statement": "Z1 is not provisional",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:existence",
+   "source": "existence/z1_z1.json",
+   "name": "provisional = False",
+   "statement": "Z1 is not provisional",
+   "status": "pass"
+  },
+  {
+   "theorem": "prop:rot-existence",
+   "source": "rot/step5_radii_certificate.json",
+   "name": "verified = True",
+   "statement": "the rotational radii certificate is verified",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/index_certificate.json",
+   "name": "all_checks_passed = True",
+   "statement": "the index certificate passed all its checks",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_ee.json",
+   "name": "passed = True",
+   "statement": "sector A_ee passed",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_oe.json",
+   "name": "passed = True",
+   "statement": "sector A_oe passed",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_eo.json",
+   "name": "passed = True",
+   "statement": "sector A_eo passed",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_A_oo.json",
+   "name": "passed = True",
+   "statement": "sector A_oo passed",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_E_e.json",
+   "name": "passed = True",
+   "statement": "sector E_e passed",
+   "status": "pass"
+  },
+  {
+   "theorem": "thm:index",
+   "source": "index/sector_E_o.json",
+   "name": "passed = True",
+   "statement": "sector E_o passed",
+   "status": "pass"
+  }
+ ],
+ "quantities": {
+  "E.sigma_bar": {
+   "kind": "string",
+   "value": "1.1560357696393733",
+   "source": "derived (exact rational)"
+  },
+  "E.vartheta": {
+   "kind": "string",
+   "value": "42.730763029677775",
+   "source": "existence/ex_radii.json:vartheta"
+  },
+  "E.r_min": {
+   "kind": "exact",
+   "value": "8.1948870190792571E-9",
+   "source": "existence/ex_radii.json:r_min"
+  },
+  "E.r_max": {
+   "kind": "exact",
+   "value": "0.0000021897248302498472",
+   "source": "existence/ex_radii.json:r_max"
+  },
+  "E.p_rmin": {
+   "kind": "upper",
+   "value": "-7.4472035210294494E-13",
+   "source": "existence/ex_radii.json:p_at_r_min"
+  },
+  "E.p_rmax": {
+   "kind": "upper",
+   "value": "-2.3663418896893618E-10",
+   "source": "existence/ex_radii.json:p_at_r_max"
+  },
+  "E.eta": {
+   "kind": "enclosure",
+   "value": [
+    "5.097497871138151405447638E-17",
+    "5.097497871138151405447639E-17"
+   ],
+   "source": "existence/ex_s2.json:eta"
+  },
+  "E.nR3": {
+   "kind": "exact",
+   "value": 411361,
+   "source": "existence/ex_s2.json:nR3"
+  },
+  "E.nK": {
+   "kind": "exact",
+   "value": 45812,
+   "source": "existence/ex_s2.json:nK"
+  },
+  "E.unknowns": {
+   "kind": "exact",
+   "value": 45813,
+   "source": "derived (exact rational)"
+  },
+  "E.K_W": {
+   "kind": "exact",
+   "value": 30516,
+   "source": "existence/z1prep_prep.json:K.0"
+  },
+  "E.K_3": {
+   "kind": "exact",
+   "value": 15296,
+   "source": "existence/z1prep_prep.json:K.1"
+  },
+  "E.shell_columns": {
+   "kind": "exact",
+   "value": 102393,
+   "source": "existence/z1_z1.json:shell_columns"
+  },
+  "E.block_columns": {
+   "kind": "exact",
+   "value": 45812,
+   "source": "existence/z1_z1.json:block_columns"
+  },
+  "E.rho0": {
+   "kind": "exact",
+   "value": 200,
+   "source": "existence/z1_z1.json:rho0"
+  },
+  "E.b0": {
+   "kind": "upper",
+   "value": "11.323986835030528",
+   "source": "existence/ex_radii.json:b0"
+  },
+  "E.b1": {
+   "kind": "upper",
+   "value": "26.386846065403567",
+   "source": "existence/ex_radii.json:b1"
+  },
+  "E.b2": {
+   "kind": "upper",
+   "value": "32.830007215475940",
+   "source": "existence/ex_radii.json:b2"
+  },
+  "E.M0": {
+   "kind": "upper",
+   "value": "116.33058021051114",
+   "source": "existence/z1prep_prep.json:M_norm.0"
+  },
+  "E.M1": {
+   "kind": "upper",
+   "value": "43.734979238911584",
+   "source": "existence/z1prep_prep.json:M_norm.1"
+  },
+  "E.M2": {
+   "kind": "upper",
+   "value": "71.574189255771937",
+   "source": "existence/z1prep_prep.json:M_norm.2"
+  },
+  "E.m0": {
+   "kind": "upper",
+   "value": "0.000024785897730452241",
+   "source": "existence/z1prep_prep.json:m_tail.200.0"
+  },
+  "E.m1": {
+   "kind": "upper",
+   "value": "2.1991732363573932E-7",
+   "source": "existence/z1prep_prep.json:m_tail.200.1"
+  },
+  "E.m2": {
+   "kind": "upper",
+   "value": "0.0000010407802655070604",
+   "source": "existence/z1prep_prep.json:m_tail.200.2"
+  },
+  "E.tau": {
+   "kind": "upper",
+   "value": "0.93006727551938003514",
+   "source": "existence/ex_radii.json:tau"
+  },
+  "E.sqrt_sigma": {
+   "kind": "upper",
+   "value": "1.0751910386714415262",
+   "source": "existence/ex_radii.json:sqrt_sigma"
+  },
+  "E.Y0": {
+   "kind": "upper",
+   "value": "4.5426689898930351E-9",
+   "source": "existence/ex_radii.json:Y0"
+  },
+  "E.Y0_block": {
+   "kind": "upper",
+   "value": "4.8137675146297301E-13",
+   "source": "existence/ex_alpha.json:Y0_block"
+  },
+  "E.Y0_tail": {
+   "kind": "upper",
+   "value": "4.5421876131415721E-9",
+   "source": "existence/ex_alpha.json:Y0_tail"
+  },
+  "E.Z0": {
+   "kind": "upper",
+   "value": "3.3597686412899341E-11",
+   "source": "existence/ex_z0.json:Z0"
+  },
+  "E.alpha_eta": {
+   "kind": "upper",
+   "value": "86.927559215249963",
+   "source": "existence/ex_alpha.json:alpha_eta"
+  },
+  "E.alpha_max": {
+   "kind": "upper",
+   "value": "1010.2807485900955",
+   "source": "existence/ex_alpha.json:alpha_max"
+  },
+  "E.alpha_tt": {
+   "kind": "upper",
+   "value": "696.15905495289899",
+   "source": "existence/ex_alpha.json:alpha_tt"
+  },
+  "E.c_sigma": {
+   "kind": "upper",
+   "value": "8.7353656689708963E-11",
+   "source": "existence/z1_z1.json:c_sigma"
+  },
+  "E.Z1_block": {
+   "kind": "upper",
+   "value": "0.12657531149630929",
+   "source": "existence/z1_z1.json:Z1_block_max"
+  },
+  "E.Z1_shell": {
+   "kind": "upper",
+   "value": "0.28577789415101517",
+   "source": "existence/z1_z1.json:Z1_shell_max"
+  },
+  "E.Z1_far": {
+   "kind": "upper",
+   "value": "0.44350498301042804",
+   "source": "existence/z1_z1.json:Z1_far"
+  },
+  "E.Z1": {
+   "kind": "upper",
+   "value": "0.44350498301042804",
+   "source": "existence/z1_z1.json:Z1"
+  },
+  "E.Z2_rmin": {
+   "kind": "upper",
+   "value": "253142.48215120161",
+   "source": "existence/ex_radii.json:Z2_at_r_min"
+  },
+  "E.Z2_rmax": {
+   "kind": "upper",
+   "value": "253142.49755918227",
+   "source": "existence/ex_radii.json:Z2_at_r_max"
+  },
+  "E.Theta_plus": {
+   "kind": "lower",
+   "value": "250.00126309215715",
+   "source": "existence/ex_alpha.json:Theta_plus_lower"
+  },
+  "P.nodes_x": {
+   "kind": "exact",
+   "value": 719,
+   "source": "post/d3_step6_postprocessing.json:immersion.grid.0"
+  },
+  "P.nodes_t": {
+   "kind": "exact",
+   "value": 1712,
+   "source": "post/d3_step6_postprocessing.json:immersion.grid.1"
+  },
+  "P.min_grid": {
+   "kind": "lower",
+   "value": "0.40921518074233560",
+   "source": "post/d3_step6_postprocessing.json:immersion.min_grid_lower"
+  },
+  "P.lipschitz": {
+   "kind": "upper",
+   "value": "0.29985246436499905",
+   "source": "post/d3_step6_postprocessing.json:immersion.lipschitz"
+  },
+  "P.min_Xbar_x": {
+   "kind": "lower",
+   "value": "0.10936271637733655",
+   "source": "post/d3_step6_postprocessing.json:immersion.min_Xbar_x_lower"
+  },
+  "P.sup_Xbar": {
+   "kind": "upper",
+   "value": "4.6338633419053416",
+   "source": "post/d3_step6_postprocessing.json:immersion.sup_Xbar_upper"
+  },
+  "P.sup_Xbar_x": {
+   "kind": "upper",
+   "value": "10.065386252348263",
+   "source": "post/d3_step6_postprocessing.json:immersion.sup_Xbar_x_upper"
+  },
+  "P.E_Ubar": {
+   "kind": "enclosure",
+   "value": [
+    "1.8525734225301122",
+    "1.8525734225717381"
+   ],
+   "source": "post/d3_step6_postprocessing.json:entropy.F_Ubar"
+  },
+  "P.J3_Ubar": {
+   "kind": "enclosure",
+   "value": [
+    "-21.223337215086432",
+    "-21.223334907984778"
+   ],
+   "source": "post/d3_step6_postprocessing.json:I3.I3_Ubar"
+  },
+  "P.E_star": {
+   "kind": "enclosure",
+   "value": [
+    "1.8525673197710970",
+    "1.8525795253307534"
+   ],
+   "source": "post/d3_step6_postprocessing.json:entropy.F_Sigma"
+  },
+  "P.J3_star": {
+   "kind": "enclosure",
+   "value": [
+    "-21.232931496368250",
+    "-21.213740626702959"
+   ],
+   "source": "post/d3_step6_postprocessing.json:I3.I3_Sigma"
+  },
+  "P.c_star": {
+   "kind": "enclosure",
+   "value": [
+    "0.93006727544223367",
+    "0.93006727559652640"
+   ],
+   "source": "post/d3_step6_postprocessing.json:c_star"
+  },
+  "P.kappa": {
+   "kind": "upper",
+   "value": "254.86375549776694",
+   "source": "post/d3_post_quantities.json:perturbation.kappa"
+  },
+  "P.dE": {
+   "kind": "upper",
+   "value": "0.0000061027590152688339",
+   "source": "post/d3_post_quantities.json:perturbation.dE"
+  },
+  "P.dJ": {
+   "kind": "upper",
+   "value": "0.0095942812818184305",
+   "source": "post/d3_post_quantities.json:perturbation.dJ"
+  },
+  "P.dc": {
+   "kind": "upper",
+   "value": "7.7146356318385666E-11",
+   "source": "post/d3_post_quantities.json:perturbation.dc"
+  },
+  "P.delta": {
+   "kind": "upper",
+   "value": "1.9177956203093464E-10",
+   "source": "post/d3_post_quantities.json:perturbation.delta"
+  },
+  "P.sigma_rsqrt": {
+   "kind": "enclosure",
+   "value": [
+    "0.93006727551938003513",
+    "0.93006727551938003514"
+   ],
+   "source": "post/d3_post_quantities.json:perturbation.sigma_bar_rsqrt"
+  },
+  "I.Vtrig_nonzero": {
+   "kind": "exact",
+   "value": 87639,
+   "source": "index/s2_exact.json:Vtrig_nonzero"
+  },
+  "I.K_V": {
+   "kind": "exact",
+   "value": 300,
+   "source": "index/s2_exact.json:K_V"
+  },
+  "I.K_mat": {
+   "kind": "exact",
+   "value": 48,
+   "source": "index/s2_exact.json:K_mat"
+  },
+  "I.nu0": {
+   "kind": "enclosure",
+   "value": [
+    "0.0000011806701297967317507",
+    "0.0000011806701297967317508"
+   ],
+   "source": "index/s2_exact.json:values.nu0"
+  },
+  "I.n2": {
+   "kind": "enclosure",
+   "value": [
+    "320.41370251492043708",
+    "320.41370251492043709"
+   ],
+   "source": "index/s2_exact.json:values.n2"
+  },
+  "I.btt": {
+   "kind": "enclosure",
+   "value": [
+    "326.62451386858816018",
+    "326.62451386858816019"
+   ],
+   "source": "index/s2_exact.json:values.btt"
+  },
+  "I.rho_bar": {
+   "kind": "enclosure",
+   "value": [
+    "1.6438787594761142858E-10",
+    "1.6438787594761142859E-10"
+   ],
+   "source": "index/s2_exact.json:values.rho_bar"
+  },
+  "I.gamma0": {
+   "kind": "enclosure",
+   "value": [
+    "6.0585029581904363021",
+    "6.0585029581904363022"
+   ],
+   "source": "index/s2_exact.json:values.gamma0"
+  },
+  "I.gamma1": {
+   "kind": "enclosure",
+   "value": [
+    "2.7075825064913540274",
+    "2.7075825064913540275"
+   ],
+   "source": "index/s2_exact.json:values.gamma1"
+  },
+  "I.gamma_xx": {
+   "kind": "enclosure",
+   "value": [
+    "4.1543401011477921012",
+    "4.1543401011477921013"
+   ],
+   "source": "index/s2_exact.json:values.gamma_xx"
+  },
+  "I.gamma_xt": {
+   "kind": "enclosure",
+   "value": [
+    "3.1053522911834067112",
+    "3.1053522911834067113"
+   ],
+   "source": "index/s2_exact.json:values.gamma_xt"
+  },
+  "I.gamma_tt": {
+   "kind": "enclosure",
+   "value": [
+    "4.8580560549496101186",
+    "4.8580560549496101187"
+   ],
+   "source": "index/s2_exact.json:values.gamma_tt"
+  },
+  "I.pi1": {
+   "kind": "enclosure",
+   "value": [
+    "5.5123069931759123932",
+    "5.5123069931759123933"
+   ],
+   "source": "index/s2_exact.json:values.pi1"
+  },
+  "I.pi2": {
+   "kind": "enclosure",
+   "value": [
+    "6.7083995687733216290",
+    "6.7083995687733216291"
+   ],
+   "source": "index/s2_exact.json:values.pi2"
+  },
+  "I.d2": {
+   "kind": "enclosure",
+   "value": [
+    "261.62815504065348745",
+    "261.62815504065348746"
+   ],
+   "source": "index/s2_exact.json:values.d2"
+  },
+  "I.d_xt": {
+   "kind": "enclosure",
+   "value": [
+    "20.487715164062835232",
+    "20.487715164062835233"
+   ],
+   "source": "index/s2_exact.json:values.d_xt"
+  },
+  "I.d_tt": {
+   "kind": "enclosure",
+   "value": [
+    "137.31786359074631947",
+    "137.31786359074631948"
+   ],
+   "source": "index/s2_exact.json:values.d_tt"
+  },
+  "I.t_V": {
+   "kind": "enclosure",
+   "value": [
+    "1.3192775505970518350E-9",
+    "1.3192775505970518351E-9"
+   ],
+   "source": "index/s2_exact.json:values.t_V"
+  },
+  "I.V0_l1": {
+   "kind": "enclosure",
+   "value": [
+    "106.45076594066221609",
+    "106.45076594066221610"
+   ],
+   "source": "index/s2_exact.json:values.Vtrig_l1"
+  },
+  "I.eps_Delta": {
+   "kind": "upper",
+   "value": "0.0000031620019070930026211",
+   "source": "index/s3_eps.json:values.eps_Delta"
+  },
+  "I.rho": {
+   "kind": "upper",
+   "value": "4.4541053753877636743E-8",
+   "source": "index/s3_eps.json:values.rho"
+  },
+  "I.eps1": {
+   "kind": "upper",
+   "value": "0.000055807022817243305635",
+   "source": "index/s3_eps.json:values.eps1"
+  },
+  "I.eps2": {
+   "kind": "upper",
+   "value": "0.000056699870741062424197",
+   "source": "index/s3_eps.json:values.eps2"
+  },
+  "I.eps3": {
+   "kind": "upper",
+   "value": "0.00062766521398735985252",
+   "source": "index/s3_eps.json:values.eps3"
+  },
+  "I.eps4": {
+   "kind": "upper",
+   "value": "0.000041018341970793767465",
+   "source": "index/s3_eps.json:values.eps4"
+  },
+  "I.eps_V": {
+   "kind": "upper",
+   "value": "0.00078119176879400994687",
+   "source": "index/s3_eps.json:values.eps"
+  },
+  "I.varpi": {
+   "kind": "upper",
+   "value": "1.6589414191808311960E-10",
+   "source": "index/s3_eps.json:values.eta"
+  },
+  "I.index": {
+   "kind": "exact",
+   "value": 10,
+   "source": "index/index_certificate.json:index"
+  },
+  "I.nullity": {
+   "kind": "exact",
+   "value": 3,
+   "source": "index/index_certificate.json:nullity"
+  },
+  "I.d": {
+   "kind": "exact",
+   "value": "2048",
+   "source": "index/sector_E_e.json:d_lo"
+  },
+  "I.min_margin": {
+   "kind": "lower",
+   "value": "132213776649/1000000000000",
+   "source": "derived (exact rational)"
+  },
+  "I.min_d_room": {
+   "kind": "lower",
+   "value": "21935492340593377/10000000000000",
+   "source": "derived (exact rational)"
+  },
+  "I.delta_min": {
+   "kind": "lower",
+   "value": "2714844763837571/25000000000000000",
+   "source": "derived (exact rational)"
+  },
+  "D.ell_max": {
+   "kind": "exact",
+   "value": "10131200057393081707861319647392068935174805148790041/100000000000000000000000000000000000000000000000000",
+   "source": "derived (exact rational)"
+  },
+  "D.gap": {
+   "kind": "exact",
+   "value": "10859379055350284000000000000000000000000000000000/10131200057393081707861319647392068935174805148790041",
+   "source": "derived (exact rational)"
+  },
+  "R.sigma_bar": {
+   "kind": "string",
+   "value": "1.1742314783959917",
+   "source": "rot/step2_exact.json:sigma_bar"
+  },
+  "R.vartheta": {
+   "kind": "string",
+   "value": "13.22662925925403",
+   "source": "rot/step3_linear.json:vartheta"
+  },
+  "R.eta": {
+   "kind": "enclosure",
+   "value": [
+    "2.182347875612579997038992E-16",
+    "2.182347875612579997038993E-16"
+   ],
+   "source": "rot/step2_exact.json:eta"
+  },
+  "R.r_min": {
+   "kind": "exact",
+   "value": "5.5798218604081895E-14",
+   "source": "rot/step5_radii_certificate.json:r_min"
+  },
+  "R.r_max": {
+   "kind": "exact",
+   "value": "0.00023485615439327366",
+   "source": "rot/step5_radii_certificate.json:r_max"
+  },
+  "R.p_rmin": {
+   "kind": "upper",
+   "value": "-2.5975804405961836E-17",
+   "source": "rot/step5_radii_certificate.json:p_at_r_min_decimal"
+  },
+  "R.p_rmax": {
+   "kind": "upper",
+   "value": "-3.6461090094637234E-8",
+   "source": "rot/step5_radii_certificate.json:p_at_r_max_decimal"
+  },
+  "R.unknowns": {
+   "kind": "exact",
+   "value": 924,
+   "source": "rot/step3_linear.json:unknowns"
+  },
+  "R.rows": {
+   "kind": "exact",
+   "value": 3507,
+   "source": "rot/step4_z1.json:rows"
+  },
+  "R.shell_columns": {
+   "kind": "exact",
+   "value": 738,
+   "source": "rot/step4_z1.json:shell_columns"
+  },
+  "R.b0": {
+   "kind": "upper",
+   "value": "8.0915191464809048",
+   "source": "rot/step5_radii_certificate.json:b0"
+  },
+  "R.b1": {
+   "kind": "upper",
+   "value": "6.6294165331091918",
+   "source": "rot/step5_radii_certificate.json:b1"
+  },
+  "R.b2": {
+   "kind": "upper",
+   "value": "10.837435985027103",
+   "source": "rot/step5_radii_certificate.json:b2"
+  },
+  "R.M0": {
+   "kind": "upper",
+   "value": "11.557549828403749",
+   "source": "rot/step4_z1.json:M_norm.0"
+  },
+  "R.M1": {
+   "kind": "upper",
+   "value": "7.2198559381822788",
+   "source": "rot/step4_z1.json:M_norm.1"
+  },
+  "R.M2": {
+   "kind": "upper",
+   "value": "17.154228541792687",
+   "source": "rot/step4_z1.json:M_norm.2"
+  },
+  "R.m0": {
+   "kind": "upper",
+   "value": "2.6480164602762967E-17",
+   "source": "rot/step4_z1.json:m_tail.0"
+  },
+  "R.m1": {
+   "kind": "upper",
+   "value": "6.3432622029827412E-20",
+   "source": "rot/step4_z1.json:m_tail.1"
+  },
+  "R.m2": {
+   "kind": "upper",
+   "value": "2.6970727074013151E-17",
+   "source": "rot/step4_z1.json:m_tail.2"
+  },
+  "R.tau": {
+   "kind": "upper",
+   "value": "0.92283305191954056",
+   "source": "rot/step5_radii_certificate.json:tau"
+  },
+  "R.sqrt_sigma": {
+   "kind": "upper",
+   "value": "1.0836196188681672",
+   "source": "rot/step5_radii_certificate.json:sqrt_sigma"
+  },
+  "R.Y0": {
+   "kind": "upper",
+   "value": "5.3198473316316916E-14",
+   "source": "rot/step5_radii_certificate.json:Y0"
+  },
+  "R.Z0": {
+   "kind": "upper",
+   "value": "6.3888173943321908E-14",
+   "source": "rot/step5_radii_certificate.json:Z0"
+  },
+  "R.alpha_eta": {
+   "kind": "upper",
+   "value": "10.420044481349940",
+   "source": "rot/step5_radii_certificate.json:alpha_eta"
+  },
+  "R.alpha_max": {
+   "kind": "upper",
+   "value": "42.021173130661944",
+   "source": "rot/step5_radii_certificate.json:a"
+  },
+  "R.alpha_tt": {
+   "kind": "upper",
+   "value": "21.516167618049256",
+   "source": "rot/step5_radii_certificate.json:a2"
+  },
+  "R.c_sigma": {
+   "kind": "upper",
+   "value": "4.0964823077156410E-22",
+   "source": "rot/step4_z1.json:c_sigma"
+  },
+  "R.Z1_block": {
+   "kind": "upper",
+   "value": "0.014288735520967978",
+   "source": "rot/step4_z1.json:Z1_block_max"
+  },
+  "R.Z1_shell": {
+   "kind": "upper",
+   "value": "0.031848431603905824",
+   "source": "rot/step4_z1.json:Z1_shell_max"
+  },
+  "R.Z1_far": {
+   "kind": "upper",
+   "value": "0.046126373477524396",
+   "source": "rot/step4_z1.json:Z1_far"
+  },
+  "R.Z1": {
+   "kind": "upper",
+   "value": "0.046126373477524396",
+   "source": "rot/step4_z1.json:Z1"
+  },
+  "R.Z2_rmin": {
+   "kind": "upper",
+   "value": "4060.7869403390190",
+   "source": "rot/step5_radii_certificate.json:Z2_at_r_min"
+  },
+  "R.Z2_rmax": {
+   "kind": "upper",
+   "value": "4060.8617651762005",
+   "source": "rot/step5_radii_certificate.json:Z2_at_r_max"
+  },
+  "R.Theta_plus": {
+   "kind": "lower",
+   "value": "500.63226391709320",
+   "source": "rot/step3_linear.json:Theta_plus_lower"
+  },
+  "R.nodes_x": {
+   "kind": "exact",
+   "value": 25,
+   "source": "post/rot_step6_postprocessing.json:immersion.grid.0"
+  },
+  "R.nodes_t": {
+   "kind": "exact",
+   "value": 83,
+   "source": "post/rot_step6_postprocessing.json:immersion.grid.1"
+  },
+  "R.min_grid": {
+   "kind": "lower",
+   "value": "0.43712396709645861",
+   "source": "post/rot_step6_postprocessing.json:immersion.min_grid_lower"
+  },
+  "R.lipschitz": {
+   "kind": "upper",
+   "value": "0.29363705019768144",
+   "source": "post/rot_step6_postprocessing.json:immersion.lipschitz"
+  },
+  "R.min_Xbar_x": {
+   "kind": "lower",
+   "value": "0.14348691689877718",
+   "source": "post/rot_step6_postprocessing.json:immersion.min_Xbar_x_lower"
+  },
+  "R.sup_Xbar": {
+   "kind": "upper",
+   "value": "3.6669421946157907",
+   "source": "post/rot_step6_postprocessing.json:immersion.sup_Xbar_upper"
+  },
+  "R.sup_Xbar_x": {
+   "kind": "upper",
+   "value": "3.6083453167522774",
+   "source": "post/rot_step6_postprocessing.json:immersion.sup_Xbar_x_upper"
+  },
+  "R.E_Ubar": {
+   "kind": "enclosure",
+   "value": [
+    "1.8512166716821926",
+    "1.8512166716821927"
+   ],
+   "source": "post/rot_step6_postprocessing.json:entropy.F_Ubar"
+  },
+  "R.E_star": {
+   "kind": "enclosure",
+   "value": [
+    "1.8512166716771601",
+    "1.8512166716872252"
+   ],
+   "source": "post/rot_step6_postprocessing.json:entropy.F_Sigma"
+  },
+  "R.c_star": {
+   "kind": "enclosure",
+   "value": [
+    "0.92283305191953889",
+    "0.92283305191954222"
+   ],
+   "source": "post/rot_step6_postprocessing.json:c_star"
+  },
+  "R.gap_lower": {
+   "kind": "lower",
+   "value": "0.0013506480838718",
+   "source": "post/step7_entropy_comparison.json:certified_gap_lower"
+  },
+  "R.gap_upper": {
+   "kind": "upper",
+   "value": "0.0013628536535933",
+   "source": "post/step7_entropy_comparison.json:certified_gap_upper"
+  },
+  "I.A_ee.dim": {
+   "kind": "exact",
+   "value": 589,
+   "source": "index/sector_A_ee.json:dim"
+  },
+  "I.A_ee.nu": {
+   "kind": "exact",
+   "value": "33/64",
+   "source": "index/sector_A_ee.json:nu"
+  },
+  "I.A_ee.delta_lower": {
+   "kind": "lower",
+   "value": "0.51484379048610835",
+   "source": "index/sector_A_ee.json:delta_lower"
+  },
+  "I.A_ee.count_upper": {
+   "kind": "exact",
+   "value": 3,
+   "source": "index/sector_A_ee.json:count_upper"
+  },
+  "I.A_ee.count_lower": {
+   "kind": "exact",
+   "value": 3,
+   "source": "index/sector_A_ee.json:count_lower"
+  },
+  "I.A_ee.m": {
+   "kind": "exact",
+   "value": 3,
+   "source": "index/sector_A_ee.json:m"
+  },
+  "I.A_ee.z": {
+   "kind": "exact",
+   "value": 0,
+   "source": "index/sector_A_ee.json:z"
+  },
+  "I.A_oe.dim": {
+   "kind": "exact",
+   "value": 544,
+   "source": "index/sector_A_oe.json:dim"
+  },
+  "I.A_oe.nu": {
+   "kind": "exact",
+   "value": "31/8",
+   "source": "index/sector_A_oe.json:nu"
+  },
+  "I.A_oe.delta_lower": {
+   "kind": "lower",
+   "value": "3.8742187899288077",
+   "source": "index/sector_A_oe.json:delta_lower"
+  },
+  "I.A_oe.count_upper": {
+   "kind": "exact",
+   "value": 0,
+   "source": "index/sector_A_oe.json:count_upper"
+  },
+  "I.A_oe.count_lower": {
+   "kind": "exact",
+   "value": 1,
+   "source": "index/sector_A_oe.json:count_lower"
+  },
+  "I.A_oe.m": {
+   "kind": "exact",
+   "value": 0,
+   "source": "index/sector_A_oe.json:m"
+  },
+  "I.A_oe.z": {
+   "kind": "exact",
+   "value": 1,
+   "source": "index/sector_A_oe.json:z"
+  },
+  "I.A_eo.dim": {
+   "kind": "exact",
+   "value": 572,
+   "source": "index/sector_A_eo.json:dim"
+  },
+  "I.A_eo.nu": {
+   "kind": "exact",
+   "value": "31/64",
+   "source": "index/sector_A_eo.json:nu"
+  },
+  "I.A_eo.delta_lower": {
+   "kind": "lower",
+   "value": "0.48359379049129254",
+   "source": "index/sector_A_eo.json:delta_lower"
+  },
+  "I.A_eo.count_upper": {
+   "kind": "exact",
+   "value": 1,
+   "source": "index/sector_A_eo.json:count_upper"
+  },
+  "I.A_eo.count_lower": {
+   "kind": "exact",
+   "value": 1,
+   "source": "index/sector_A_eo.json:count_lower"
+  },
+  "I.A_eo.m": {
+   "kind": "exact",
+   "value": 1,
+   "source": "index/sector_A_eo.json:m"
+  },
+  "I.A_eo.z": {
+   "kind": "exact",
+   "value": 0,
+   "source": "index/sector_A_eo.json:z"
+  },
+  "I.A_oo.dim": {
+   "kind": "exact",
+   "value": 528,
+   "source": "index/sector_A_oo.json:dim"
+  },
+  "I.A_oo.nu": {
+   "kind": "exact",
+   "value": "4",
+   "source": "index/sector_A_oo.json:nu"
+  },
+  "I.A_oo.delta_lower": {
+   "kind": "lower",
+   "value": "3.9992187899080709",
+   "source": "index/sector_A_oo.json:delta_lower"
+  },
+  "I.A_oo.count_upper": {
+   "kind": "exact",
+   "value": 0,
+   "source": "index/sector_A_oo.json:count_upper"
+  },
+  "I.A_oo.count_lower": {
+   "kind": "exact",
+   "value": 0,
+   "source": "index/sector_A_oo.json:count_lower"
+  },
+  "I.A_oo.m": {
+   "kind": "exact",
+   "value": 0,
+   "source": "index/sector_A_oo.json:m"
+  },
+  "I.A_oo.z": {
+   "kind": "exact",
+   "value": 0,
+   "source": "index/sector_A_oo.json:z"
+  },
+  "I.E_e.dim": {
+   "kind": "exact",
+   "value": 1140,
+   "source": "index/sector_E_e.json:dim"
+  },
+  "I.E_e.nu": {
+   "kind": "exact",
+   "value": "7/64",
+   "source": "index/sector_E_e.json:nu"
+  },
+  "I.E_e.delta_lower": {
+   "kind": "lower",
+   "value": "0.10859379055350284",
+   "source": "index/sector_E_e.json:delta_lower"
+  },
+  "I.E_e.count_upper": {
+   "kind": "exact",
+   "value": 3,
+   "source": "index/sector_E_e.json:count_upper"
+  },
+  "I.E_e.count_lower": {
+   "kind": "exact",
+   "value": 3,
+   "source": "index/sector_E_e.json:count_lower"
+  },
+  "I.E_e.m": {
+   "kind": "exact",
+   "value": 3,
+   "source": "index/sector_E_e.json:m"
+  },
+  "I.E_e.z": {
+   "kind": "exact",
+   "value": 0,
+   "source": "index/sector_E_e.json:z"
+  },
+  "I.E_o.dim": {
+   "kind": "exact",
+   "value": 1108,
+   "source": "index/sector_E_o.json:dim"
+  },
+  "I.E_o.nu": {
+   "kind": "exact",
+   "value": "23/16",
+   "source": "index/sector_E_o.json:nu"
+  },
+  "I.E_o.delta_lower": {
+   "kind": "lower",
+   "value": "1.4367187903331746",
+   "source": "index/sector_E_o.json:delta_lower"
+  },
+  "I.E_o.count_upper": {
+   "kind": "exact",
+   "value": 0,
+   "source": "index/sector_E_o.json:count_upper"
+  },
+  "I.E_o.count_lower": {
+   "kind": "exact",
+   "value": 1,
+   "source": "index/sector_E_o.json:count_lower"
+  },
+  "I.E_o.m": {
+   "kind": "exact",
+   "value": 0,
+   "source": "index/sector_E_o.json:m"
+  },
+  "I.E_o.z": {
+   "kind": "exact",
+   "value": 1,
+   "source": "index/sector_E_o.json:z"
+  }
+ },
+ "other_checks": [],
+ "consistency": [
+  {
+   "name": "d3_r0",
+   "paper_ref": "-",
+   "statement": "step 6 (D3) used r0 = r_min of the existence certificate (exactly)",
+   "value": "8.1948870190792571E-9",
+   "pass": true
+  },
+  {
+   "name": "d3_ubar",
+   "paper_ref": "-",
+   "statement": "existence certificate and step 6 refer to the same Ubar (sha256)",
+   "value": "2d18bb2ec3276ef0",
+   "pass": true
+  },
+  {
+   "name": "rot_r0",
+   "paper_ref": "-",
+   "statement": "step 6 (rot) used r0 >= r_min of the rotational existence certificate",
+   "value": "5.5798218604081895E-14",
+   "pass": true
+  },
+  {
+   "name": "rot_ubar",
+   "paper_ref": "-",
+   "statement": "rotational existence certificate and step 6 refer to the same Ubar_rot",
+   "value": "530118ccac835975",
+   "pass": true
+  },
+  {
+   "name": "index_r",
+   "paper_ref": "-",
+   "statement": "the index chain used r = r_min of the existence certificate",
+   "value": "8.1948870190792571E-9",
+   "pass": true
+  },
+  {
+   "name": "rot_step6_postprocessing.json_copy",
+   "paper_ref": "-",
+   "statement": "rot/step6_postprocessing.json is identical to post/rot_step6_postprocessing.json",
+   "value": "sha256",
+   "pass": true
+  },
+  {
+   "name": "rot_post_quantities.json_copy",
+   "paper_ref": "-",
+   "statement": "rot/post_quantities.json is identical to post/rot_post_quantities.json",
+   "value": "sha256",
+   "pass": true
+  },
+  {
+   "name": "rot_step7_entropy_comparison.json_copy",
+   "paper_ref": "-",
+   "statement": "rot/step7_entropy_comparison.json is identical to post/step7_entropy_comparison.json",
+   "value": "sha256",
+   "pass": true
+  },
+  {
+   "name": "d3_post_quantities.json_consistent",
+   "paper_ref": "-",
+   "statement": "d3_post_quantities.json has the same checks as d3_step6_postprocessing.json",
+   "value": 4,
+   "pass": true
+  },
+  {
+   "name": "rot_post_quantities.json_consistent",
+   "paper_ref": "-",
+   "statement": "rot_post_quantities.json has the same checks as rot_step6_postprocessing.json",
+   "value": 3,
+   "pass": true
+  },
+  {
+   "name": "manifest_existence",
+   "paper_ref": "-",
+   "statement": "every file of existence/ listed in existence/MANIFEST.json has the recorded sha256, and every step JSON of existence/ is listed",
+   "value": "8 files match",
+   "pass": true
+  },
+  {
+   "name": "manifest_rot",
+   "paper_ref": "-",
+   "statement": "every file of rot/ listed in rot/MANIFEST.json has the recorded sha256, and every step JSON of rot/ is listed",
+   "value": "13 files match",
+   "pass": true
+  },
+  {
+   "name": "manifest_index",
+   "paper_ref": "-",
+   "statement": "every file of index/ listed in index/MANIFEST.json has the recorded sha256, and every step JSON of index/ is listed",
+   "value": "12 files match",
+   "pass": true
+  },
+  {
+   "name": "manifest_post",
+   "paper_ref": "-",
+   "statement": "every file of post/ listed in post/MANIFEST.json has the recorded sha256, and every step JSON of post/ is listed",
+   "value": "7 files match",
+   "pass": true
+  }
+ ],
+ "nonrigorous_crosschecks": [
+  {
+   "name": "sector_of_H",
+   "paper_ref": "lem:sectors",
+   "statement": "(NOT rigorous) H lies in sector A_ee",
+   "value": "A_ee",
+   "rigorous": false,
+   "pass": true,
+   "source": "index/s5_float_checks.json"
+  },
+  {
+   "name": "sector_of_n_1",
+   "paper_ref": "lem:sectors",
+   "statement": "(NOT rigorous) n_1 lies in sector E_e",
+   "value": "E_e",
+   "rigorous": false,
+   "pass": true,
+   "source": "index/s5_float_checks.json"
+  },
+  {
+   "name": "sector_of_n_2",
+   "paper_ref": "lem:sectors",
+   "statement": "(NOT rigorous) n_2 lies in sector E_e_sin",
+   "value": "E_e_sin",
+   "rigorous": false,
+   "pass": true,
+   "source": "index/s5_float_checks.json"
+  },
+  {
+   "name": "sector_of_n_3",
+   "paper_ref": "lem:sectors",
+   "statement": "(NOT rigorous) n_3 lies in sector A_eo",
+   "value": "A_eo",
+   "rigorous": false,
+   "pass": true,
+   "source": "index/s5_float_checks.json"
+  },
+  {
+   "name": "sector_of_rot_e1",
+   "paper_ref": "lem:rotfields",
+   "statement": "(NOT rigorous) rot_e1 lies in sector E_o_sin",
+   "value": "E_o_sin",
+   "rigorous": false,
+   "pass": true,
+   "source": "index/s5_float_checks.json"
+  },
+  {
+   "name": "sector_of_rot_e2",
+   "paper_ref": "lem:rotfields",
+   "statement": "(NOT rigorous) rot_e2 lies in sector E_o",
+   "value": "E_o",
+   "rigorous": false,
+   "pass": true,
+   "source": "index/s5_float_checks.json"
+  },
+  {
+   "name": "sector_of_rot_e3",
+   "paper_ref": "lem:rotfields",
+   "statement": "(NOT rigorous) rot_e3 lies in sector A_oe",
+   "value": "A_oe",
+   "rigorous": false,
+   "pass": true,
+   "source": "index/s5_float_checks.json"
+  }
+ ],
+ "missing_files": [],
+ "inputs": {
+  "ubar_T250.json": {
+   "path": "data/existence/ubar_T250.json",
+   "note": "approximate zero Ubar of the D3 x Z2 problem (binary64 coefficients, read as exact dyadic rationals)",
+   "recorded_sha256": "2d18bb2ec3276ef0db121a767498e854869f0b49e472d03f210860a31dce04f5",
+   "sha256": "2d18bb2ec3276ef0db121a767498e854869f0b49e472d03f210860a31dce04f5",
+   "bytes": 1666990,
+   "matches_record": true
+  },
+  "ubar_T500.json": {
+   "path": "data/rot/ubar_T500.json",
+   "note": "approximate zero Ubar_rot of the rotational problem",
+   "recorded_sha256": "530118ccac83597594b23345a97aeff9d6314a3b495ca8853c612fb5b4144cfe",
+   "sha256": "530118ccac83597594b23345a97aeff9d6314a3b495ca8853c612fb5b4144cfe",
+   "bytes": 33260,
+   "matches_record": true
+  },
+  "s3_AK.npy": {
+   "path": "data/rot/s3_AK.npy",
+   "note": "approximate inverse A_K of the rotational problem (binary64, used exactly)",
+   "recorded_sha256": "64ab50a2866cb11d688a0902b911050c89203caf9a8ec0a282ddd9c8336769eb",
+   "sha256": "64ab50a2866cb11d688a0902b911050c89203caf9a8ec0a282ddd9c8336769eb",
+   "bytes": 6830336,
+   "matches_record": true
+  },
+  "g_K200.json": {
+   "path": "data/index/g_K200.json",
+   "note": "trigonometric polynomial g ~ 1/|Xbar_x|^2 of the index computation (any g is admissible)",
+   "recorded_sha256": "c7d8f05774f352fc079552c5334f1545d25337c9fabadf02f094ba374734a740",
+   "sha256": "c7d8f05774f352fc079552c5334f1545d25337c9fabadf02f094ba374734a740",
+   "bytes": 358601,
+   "matches_record": true
+  },
+  "aprime_Ahat.npy": {
+   "path": null,
+   "note": "integer matrix Ahat of the approximate inverse A' = diag(2^-S) Ahat (16.8 GB, archive; not in the repository)",
+   "recorded_sha256": "840069883a0cecc92e4aa80d2e62b093aacd66d013c21863f50f0ee2d31721aa",
+   "bytes": 16790647880,
+   "published_sha256": "840069883a0cecc92e4aa80d2e62b093aacd66d013c21863f50f0ee2d31721aa",
+   "is_published": true
+  },
+  "aprime_S.npy": {
+   "path": null,
+   "note": "row exponents S of A' (archive)",
+   "recorded_sha256": "2947a839ad1452766fb6c3d17ede96dc98244ad4310424bd21c35916a695dbae",
+   "bytes": 366632,
+   "published_sha256": "2947a839ad1452766fb6c3d17ede96dc98244ad4310424bd21c35916a695dbae",
+   "is_published": true
+  }
+ },
+ "certificate_files": {
+  "existence/ex_s2.json": "911a1143352b46bfb1dd2c2fa12c48b5b1b5eaec8c8e9ffeba651c3fc54b90a7",
+  "existence/z1prep_prep.json": "1c8175c8883f4a84a57c1344acd8bfbb2e14010d79d8a600b2914317b5eab4d0",
+  "existence/aprime_aprime.json": "c9fc00eeb46fba15f30a6834e2fe9b40c9ee4f6b952724f82cf2649be00dce8d",
+  "existence/ex_alpha.json": "f092ba2dbf769a7af9669db78c52ddcf93ee0d82b225b8e1e377f98435888dad",
+  "existence/ex_z0.json": "de6429e23011a68d6d629dc7d38c6d8fdf7a7f57964a1caa12fe47408601a065",
+  "existence/z1_z1.json": "49f735a3f589919c8a7850f2bf11c748a9150888b97ad732c2d52909050ae6f2",
+  "existence/ex_radii.json": "e7fa3fc3dc7d0bf7f51bee10414c5ddb4b71a51d0caf6cdc2a64475f574051c8",
+  "post/d3_step6_postprocessing.json": "fc64e2c71b64fc8ee4e68fedb2073d82c2533962267334aa1d30ab8178bcf3b9",
+  "index/s2_exact.json": "e89ed856a3611713bff939c43c4e3e722c4fd48dc39e4a628896088fa37d1dee",
+  "index/s3_eps.json": "000feaafd3828be6b77a7517b3eefc1db761663d32dc1ad28d1c736367494c32",
+  "index/sector_A_ee.json": "cc0033f450224f9d062bd3591d737ee0e600f824178267a240d9d99b1c6a4160",
+  "index/sector_A_oe.json": "1a5b6a468ecbc32f39e70499dab6752beb339c45cabeb1fcbf197c8f2a241cc4",
+  "index/sector_A_eo.json": "cafb8d99c0bda38ab5b6fe62ecc236eeb604bdce1c8326dea1e47102a427683e",
+  "index/sector_A_oo.json": "b8c345040e0e1ffdb941b3fd57027652e8e360a56709c8903fca168fed15049c",
+  "index/sector_E_e.json": "bf6c424c83933c12614ecf5b3d7867384f7ab2ac6288f324b4b1bd8aafc0cd0e",
+  "index/sector_E_o.json": "1309e1624c950cbd2f244342fbbedcaf573886246ba8974f0d35b7caebd44d90",
+  "index/index_certificate.json": "08dc784be66bd4c73639d4c8d44150e6fd857f55349854165a11f9d93ce35b92",
+  "rot/step2_exact.json": "62f139c08fef20df5ad4770becea1919ad7a7f534a5f12332d082c5ac46240d8",
+  "rot/step3_linear.json": "f383f4d1a15e075fb7fd1e5efbe135e17981f945c351c4898dce86c8c9f689ba",
+  "rot/step4_z1.json": "0907fcb6532f63f764593c749965e0889e9276b8a90781332af7fff522b88aa2",
+  "rot/step5_radii_certificate.json": "0426be5e7f5b027b02f071cbfbff74669cb708d589259418a537954938796845",
+  "post/rot_step6_postprocessing.json": "a17f46d61b828428695437194b673eea141c24134c2f1fe203b9768b4d6b16bb",
+  "post/step7_entropy_comparison.json": "673abe446b181763f2797bfba905ff60f2ff4da7f608f9b109a8255f71edd87e",
+  "existence/MANIFEST.json": "aa61423c4a7e745775d34977605e554407755571d20a0caaad1ad24b73c5c052",
+  "existence/ubar_T250.json": "2d18bb2ec3276ef0db121a767498e854869f0b49e472d03f210860a31dce04f5",
+  "index/MANIFEST.json": "9a8b6aad359180e6518738d5678c4cd9311c2156ec8d181cd121d4fadad63906",
+  "index/envinfo.json": "4f0cc9573ffe001b1fbb20403c8ef72fccc2c961a93aa1a38b31cf4b57b992fb",
+  "index/g_K200.json": "c7d8f05774f352fc079552c5334f1545d25337c9fabadf02f094ba374734a740",
+  "index/s5_float_checks.json": "971172cbe3fe15dac60a0cbb954c9b5926cf62ae57ff7cf6193d1bf643eab2c4",
+  "post/MANIFEST.json": "59ccbac1eb94270d92ae9368fca844226ef8f3ad80914d51abd39d04c4ad58ba",
+  "post/d3_post_quantities.json": "3bcc4dd3691d770d9e75539ee966be3905b3b448a7d2ec00029ff0ab88803391",
+  "post/rot_post_quantities.json": "493bc3bc7b839d03c3d006bf0e51f45e02d7a55b91aa93bc263c3e7574d2f169",
+  "rot/MANIFEST.json": "6d21fd4af1e3c6b1f18bfd2c4e0eeeeaaf98c484e6976320a4c37756201bfc40"
+ },
+ "code": {
+  "existence/INTERFACE.md": "e810133bf584ecda1b7ddb940259d24593b2f471121de9e41b358d3302b2bf2c",
+  "existence/ex_alpha.py": "5f75cf92d6bcfce156018baaaf7a80fd4e0212fbedfa74144e9962a1c8a518d9",
+  "existence/ex_radii.py": "e823ee9cb5f2e56453f9ee4f03169b246f924e8355816d6c66ddab708d7fb7c0",
+  "existence/ex_step2.py": "0bae93a1b385739cc8fa398632ff1a22caa362a28590088a998ef7453a5f8cd5",
+  "existence/ex_z0_reduce.py": "42c129459d0c77c9756b51a53649d365677e02fdf8a3fbf5eaf098a91b845242",
+  "existence/ex_z0_tile.py": "6b845c5ec387829489b10f64d9afae5174902b42dfced89482c544c1367e083d",
+  "existence/exdf.py": "c39754e3c6c2721e19e941dba9d4ec2708ea543ba5f7aed1cc0d4391615c5c9d",
+  "existence/exlin.py": "41e7440c89b633abebda9e867cb453239ec909d979039ba6482913e71e4ef3a7",
+  "existence/flintmat.py": "6d6e6ed4ebe74596e4f7a838dc69ace0ede74f419b0e9f3c6e2822705c503e7c",
+  "existence/kernel_int.py": "8a2831280afff276c53e8df0d6de03c675d4569aee0a90c89d13786567632cb0",
+  "existence/make_ak_float.py": "9a68769c1a20316401f89e1a64b1349e18f5cfdd35a7fdd2479c231859ff4c7b",
+  "existence/make_aprime.py": "bb8ef264fa0700bfffa9e292cd63053b0f6e3b7b82d909feb4bc0790b53d5bd1",
+  "existence/make_manifest_exact.py": "d62404e66da103548c7e7e9268548aae07d78d08c3b23dbac40fa4c7e4937f18",
+  "existence/prep_as.py": "061b9b5d1b7053dc193e55f5f5e1f5d18cea727b8043cc4a0694e9031e100a90",
+  "existence/slurm/py.slurm": "bcde6d802e2b739ca7213b19fe87cee194f0bcb5bd7a844e9092f0500c16b890",
+  "existence/slurm/z0_tile.sh": "30b7de410208eb6deef868291f225a9a90a6d29faea10025f7bb30397c3837e5",
+  "existence/test_kernel_cols.py": "c20d5796c5b05857d16910081f7d52eaa04486f5b0e4937da53c827d64e821cf",
+  "existence/test_kernel_int.py": "f7134cfc9084a6b5ba93005d342142f6f6375861d5872f171f13d11331577117",
+  "existence/tests/bench_flintmat.py": "74b3aab4560e0e283b47cba66fb63128ee2ef62f01533476ee043059f97aa1a6",
+  "existence/z1_cols.py": "dee05616f811623a9fcfddae1fa93ef35a313881108641b126a13c8eba1174b3",
+  "existence/z1_final.py": "9e526f18509fbbeda1ae838678ed717f80ef0d0512231089a7b31dad31488a65",
+  "existence/z1_lib.py": "93cf9b203b7d442bb42b87d77dfb5516a02e640f805d973dbeb46500b900335b",
+  "existence/z1_run.slurm": "020059845add31a1cb0f34984bb00e50b9948587336f32e6e31e1beada16c7f6",
+  "existence/z1_trigexact.py": "ec18669762496b6be22bf57759d116793ae39bdbcc92ba2dcf8329f6f43cb7a4",
+  "post/README.md": "a153cfc795908bbd42f3bfcec87fbd13af453d3443ddb9c76c858014fdacdc4f",
+  "post/post.py": "d909868d6a4285d5c43540172a819375ae8e9bf141f7cd9589c30ab64065fc3a",
+  "post/postlib.py": "d65e4a4a95f5e8f6baede9dbe8b967e68cd1656b5187ab838ebeadf82cd955dd",
+  "post/run_all.sh": "ab943652a7b0038d882544af95d47e1066d671e30b8136741a2db13d56ebf805",
+  "post/run_post.slurm": "7b08686e3a216f59cbbfcd358f67e8741b6aedaf3c636cf45623e3ed32adb4a6",
+  "rot/README.md": "678211af7fbba0b1c0b23834577cf0e4cd1321fcfcb3e54cca18eab4b69e469e",
+  "rot/check_all.py": "b7bf98e3098261625c47b41d8492ab449b2fabbd919e04be79995a7acd354a8f",
+  "rot/columns.py": "623c4b6ffc9afa924e90def148fe60c9bcdd2d4e4e17da66d0e7a2289f74e1ba",
+  "rot/exactlib.py": "5200cf1b075395fe027103ddcae2b583b47a128c6112d1d020b1402a3b1c261c",
+  "rot/make_manifest.py": "306b4af229c8c3c2deb3aec52f802f5bc390347550acb8e5bbd0995435b8050f",
+  "rot/rotlib.py": "37630e69c7ada0435b6e4fc9fc08ec0e5c7f6ab6761d938d2792795fcc49edab",
+  "rot/run_chain.sh": "bd03b6649caa895056152bff8f159aa3f00b6cbbbfc341ba4ae70fce7a41efb5",
+  "rot/run_rot.slurm": "27e42c74313f09a1c0f56b8e7b3c61f3ffce42d4ef5c5062bccdc7f9fb8af678",
+  "rot/step2_exact.py": "f6a89ed49cf370d51b3049eff6cdeaa58a4441a633234c0ea47fce543fb36431",
+  "rot/step3_linear.py": "5faa812b2e5fa3017d4f5ed355fb178eec8b7995ecf0260323bac0eb641bcdab",
+  "rot/step4_z1.py": "0d3d4aa3a97aea4e677ddb745bc22cd66dc170af560d300e52a008ccbc0c8aec",
+  "rot/step5_radii.py": "9b120713827567510e2968aa557091f6c1deba21e924531b08aa17e94ae88aaa",
+  "rot/step7_compare.py": "3d99c920c9c4ebf187f23649db2986838dedf48efad39ff5311ffefe0d5d48ae",
+  "index/README.md": "166a5eb14edd3ea6819a4effc3ab58c42ef7fdbbe72d64320bad4f68df37378b",
+  "index/common_idx.py": "ed624bd440067c4a80deb724cbf915a5d44efdf9b0c49b9690bc71b367e17788",
+  "index/compare_old.py": "ca9fb347ac982f037df739231061d0665d2346cb55b171e5f938fb1908a23ddc",
+  "index/envinfo.py": "28337d37c8e92189942d1c433f83cf8aff63ce25e71953ef13e07c0ca22e787d",
+  "index/existence_cert.py": "1f2ebe175e8a8dc03c62962cee8f2ae06ded9137c56e371d90236a2a866841bb",
+  "index/fgeom.py": "2a14f0acdd7b9411114afedb92804dfe0d0ae38caced5d39aa4e44f5d3561186",
+  "index/run.slurm": "f1861f7f416ba505c260eb27d258afa94367f15284aba023616094ea9b3ba335",
+  "index/s1_g.py": "2cb9ad5371415e82e75bbaeb2ea586474c2dc83d28ed74be0b8bf30598720e88",
+  "index/s2_exact.py": "4acf63bde5b19851b8a58c57414c451d67d9f71afcddc25e17706f9cfb020464",
+  "index/s3_eps.py": "addfd56f7bbd85c2656a3668d2e7e20fda2748aaa04d3d705ddcf1b4de1972b7",
+  "index/s4_sectors.py": "ab061ca0dc14e786e38e3b376fb9b28c66b642a2bb1133ed0d987e93e87c7529",
+  "index/s5_float_checks.py": "0d8cf069d3e81099afe68fbb2d2c675b195f5ea500f0e7aead55612ed2b85eaa",
+  "index/s6_final.py": "62b9d5f16b81d46ab9d4d1a7a3d7b7636f7eb9f8adb01b7f9004b6ae73662527",
+  "index/submit_chain.sh": "ac393489f717e108ec826138ac2421e7faeb1a123f2a76e4cc13c8f492e6726c",
+  "rigorous/common.py": "421ed8f3f9bf5f63ede07255024c8a1f1e1400dc4935b1459573ae2f8e569efe",
+  "rigorous/exact.py": "1710e7934bcaf4620af3a79ff76906508f0ed1b144ce9d1ae1513e3fff2e970e",
+  "__init__.py": "9c0503801217141cfe71a712a31c3ef570688437768051f50ff6fe4685120988",
+  "assemble.py": "c804c4af52b4765161d8bb37eb3a7a13566feb7493f757554ba201a1a322f432",
+  "hashes.py": "673a5639ab9101474cef6705e1b66ea125746e9983c775bdd30283794763bf53",
+  "quantities.py": "05cc5c812c1651227bdbee31e4a54da2cfebf5f4e94a960e25c33a5431299cfb",
+  "verify.py": "ef9f3d294f0bc0787859856bd1b2b7aedd5a2b416b038d76362fa1aa08535ba0"
+ },
+ "code_hash_consistency": {
+  "ok": true,
+  "serious": [],
+  "differences": [
+   {
+    "file": "existence/aprime_aprime.json",
+    "mismatches": [
+     {
+      "key": "ex_step2.py",
+      "status": "differs",
+      "used": false,
+      "note": "aprime_aprime.json was written when the published A' was constructed (an input of this run)"
+     },
+     {
+      "key": "ex_z0_tile.py",
+      "status": "differs",
+      "used": false,
+      "note": "aprime_aprime.json was written when the published A' was constructed (an input of this run)"
+     },
+     {
+      "key": "exdf.py",
+      "status": "differs",
+      "used": false,
+      "note": "aprime_aprime.json was written when the published A' was constructed (an input of this run)"
+     },
+     {
+      "key": "exlin.py",
+      "status": "differs",
+      "used": true,
+      "note": "aprime_aprime.json was written when the published A' was constructed (an input of this run)"
+     },
+     {
+      "key": "flintmat.py",
+      "status": "differs",
+      "used": false,
+      "note": "aprime_aprime.json was written when the published A' was constructed (an input of this run)"
+     },
+     {
+      "key": "kernel_int.py",
+      "status": "differs",
+      "used": false,
+      "note": "aprime_aprime.json was written when the published A' was constructed (an input of this run)"
+     },
+     {
+      "key": "make_aprime.py",
+      "status": "differs",
+      "used": true,
+      "note": "aprime_aprime.json was written when the published A' was constructed (an input of this run)"
+     },
+     {
+      "key": "prep_as.py",
+      "status": "differs",
+      "used": false,
+      "note": "aprime_aprime.json was written when the published A' was constructed (an input of this run)"
+     },
+     {
+      "key": "slurm/py.slurm",
+      "status": "differs",
+      "used": false,
+      "note": "aprime_aprime.json was written when the published A' was constructed (an input of this run)"
+     },
+     {
+      "key": "slurm/z0_tile.sh",
+      "status": "differs",
+      "used": false,
+      "note": "aprime_aprime.json was written when the published A' was constructed (an input of this run)"
+     },
+     {
+      "key": "test_kernel_int.py",
+      "status": "differs",
+      "used": false,
+      "note": "aprime_aprime.json was written when the published A' was constructed (an input of this run)"
+     },
+     {
+      "key": "z1_cols.py",
+      "status": "differs",
+      "used": false,
+      "note": "aprime_aprime.json was written when the published A' was constructed (an input of this run)"
+     },
+     {
+      "key": "z1_final.py",
+      "status": "differs",
+      "used": false,
+      "note": "aprime_aprime.json was written when the published A' was constructed (an input of this run)"
+     },
+     {
+      "key": "z1_lib.py",
+      "status": "differs",
+      "used": false,
+      "note": "aprime_aprime.json was written when the published A' was constructed (an input of this run)"
+     },
+     {
+      "key": "z1_trigexact.py",
+      "status": "differs",
+      "used": false,
+      "note": "aprime_aprime.json was written when the published A' was constructed (an input of this run)"
+     }
+    ]
+   }
+  ]
+ },
+ "environment": {
+  "assembled_with": {
+   "python": "3.9.6",
+   "platform": "macOS-26.7.3-arm64-arm-64bit",
+   "python_flint": "0.6.0",
+   "numpy": "2.0.2",
+   "scipy": "1.13.1",
+   "mpmath": "1.3.0",
+   "numba": null
+  },
+  "index_run": {
+   "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:12:24) [GCC 11.2.0]",
+   "platform": "Linux-5.14.0-741.27.1.el9_9.x86_64-x86_64-with-glibc2.34",
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "mpmath": "1.4.1",
+   "python_flint": "0.9.0",
+   "flint_versions": {
+    "flint": "3.6.0",
+    "python_flint": "0.9.0"
+   },
+   "cpu": "\t: Intel(R) Xeon(R) Gold 6242R CPU @ 3.10GHz"
+  },
+  "step_flint_versions": {
+   "{\"flint\": \"3.6.0\", \"python_flint\": \"0.9.0\"}": 30
+  }
+ },
+ "all_checks_pass": true,
+ "verdict": "ALL 176 CHECKS PASS: prop:existence, thm:main (1)-(3), thm:index, cor:gap, prop:rot-existence, thm:rot and cor:least are certified by the computation."
+}

@@ -1,0 +1,181 @@
+{
+ "readme": "Exact quantities for the displays of sec:post, lem:perturbation and sec:rot-computation (post/post.py). Upper bounds rounded up, lower bounds down (decimal strings, 17 digits unless stated); *_exact are exact rationals p/q. Wiener norms b0=|Xbar|_1, b1=|Xbar_x|_1, b2=|Xbar_t|_1, bxx=|Xbar_xx|_1, bxt=|Xbar_xt|_1 (sums over components). Quadrature on Nx x Nt nodes, strip half-width a: B_j = sum over components and modes of |coef of d_x^j Xbar| e^{a(p+n)}; M_E = e^{B0^2/4} B1^2 bounds |e^{-X.X/4} X_x.X_x| and M_J = B0^3 M_E bounds |(X1^3-3X1X2^2) e^{-X.X/4} X_x.X_x| when one variable lies in the strip |Im| <= a and the other is real; TW = 8 pi^2 [(e^{a Nx}-1)^-1 + (e^{a Nt}-1)^-1]; err_int_E = TW M_E, err_int_J = TW M_J bound the trapezoid errors of the integrals over T^2; err_E = err_int_E/(4 pi sigma_bar^{1/2}), err_J = err_int_J/sigma_bar^{1/2} those of E(Ubar), J3(Ubar). Perturbation (lem:perturbation): a0 = sup|Xbar|, a1 = sup|Xbar_x| bounds, delta = r0/vartheta, kappa, dE, dJ the two right-hand sides, dc = delta/(2(sigma_bar-delta)^{3/2}) >= |c_* - sigma_bar^{-1/2}|.",
+ "case": "rot",
+ "r0_used": {
+  "key": "r_min_exact",
+  "exact": [
+   "472569586961603223299751149091056380072498352672411635375482762057715752005674439426259315833979301031086875741809669996790486910350325756952998001800711746895264088623958840574292464118597142745087589935944627119836983954374329722221875",
+   "8469259391858660496023509331408993430425515116753256144945395352134660067977381025729245438775629805620240586014906210354360200273330818682802934483568983558346431530947630606225842696891544962870442228335129438181705673772862594235059038161667206992"
+  ],
+  "decimal_upper": "5.5798218604081895E-14",
+  "radii_certificate_r_min_checks": [
+   {
+    "name": "p_r_min",
+    "paper_ref": "eq:radii",
+    "statement": "p(r_min) < 0",
+    "value": "-2.5975804405961506E-17",
+    "pass": true
+   },
+   {
+    "name": "p_r_min_decimal",
+    "paper_ref": "eq:radii",
+    "statement": "p(r) < 0 at the decimal r_min (rounded up)",
+    "value": "-2.5975804405961836E-17",
+    "pass": true
+   }
+  ],
+  "published_r_min": "5.5798218604081895E-14",
+  "r0_vs_published_r_min": "<",
+  "readme": "r0 is the exact bisection point r_min_exact of the radii certificate (exact value above). p(r) < 0 was verified in exact arithmetic (by step 5) both at this exact radius (check p_r_min) and at the published decimal r_min = 5.5798218604081895E-14 (check p_r_min_decimal), which is larger."
+ },
+ "wiener": {
+  "b0": "8.0915191464809048",
+  "b1": "6.6294165331091918",
+  "b2": "10.837435985027103",
+  "bxx": "6.6294165331091918",
+  "bxt": "7.7785136391795955"
+ },
+ "wiener_exact": {
+  "b0": "5506802574301228099666639406181911757151/680564733841876926926749214863536422912",
+  "b1": "1127936774595598897081100226662230833581/170141183460469231731687303715884105728",
+  "b2": "7375576736678349554039981723820494370951/680564733841876926926749214863536422912",
+  "bxx": "1127936774595598897081100226662230833581/170141183460469231731687303715884105728",
+  "bxt": "661722758066708859926843539368247266289/85070591730234615865843651857942052864"
+ },
+ "grid": {
+  "L": [
+   144,
+   164
+  ],
+  "nodes": [
+   25,
+   83
+  ],
+  "min_grid_lower": "0.43712396709645861",
+  "lip_Xx": "0.29363705019768144",
+  "max_grid_Xbar_x": "3.3147082665545959",
+  "max_grid_Xbar": "3.3147082665545959",
+  "lip_X": "0.35223392806119477"
+ },
+ "quadrature": {
+  "nodes": [
+   2304,
+   2048
+  ],
+  "fundamental_domain_nodes": [
+   385,
+   1025
+  ],
+  "a": "1/20",
+  "B0": [
+   "9.0451570821552598",
+   "9.0451570821552599"
+  ],
+  "B1": [
+   "7.4149520290822974",
+   "7.4149520290822975"
+  ],
+  "M_E": "4.19907E+10",
+  "M_J": "3.10743E+13",
+  "TW": [
+   "2.66462E-43",
+   "2.66463E-43"
+  ],
+  "err_int_E": "1.11890E-32",
+  "err_int_J": "8.28014E-30",
+  "err_E": "8.21680E-34",
+  "err_J": "7.64119E-30",
+  "trapezoid_integral_E_without_error": [
+   "25.208324230965176",
+   "25.208324230965177"
+  ],
+  "trapezoid_integral_J_without_error": [
+   "-6.5687029943333026E-34",
+   "5.9609691503630465E-34"
+  ],
+  "E_Ubar": [
+   "1.8512166716821926",
+   "1.8512166716821927"
+  ],
+  "J3_Ubar": [
+   "-7.6417863832602628E-30",
+   "7.6417303004247850E-30"
+  ]
+ },
+ "perturbation": {
+  "r0": "5.5798218604081895E-14",
+  "a0": "3.6669421946157907",
+  "a1": "3.6083453167522774",
+  "delta": "4.2186272488920478E-15",
+  "kappa": "31.088770204303336",
+  "dE": "5.0325020521644253E-12",
+  "dJ": "4.1838530993316471E-9",
+  "dc": "1.6577177203271669E-15",
+  "sigma_bar": "1.1742314783959917345 (lower, 20 digits)",
+  "sigma_bar_rsqrt": [
+   "0.92283305191954055451",
+   "0.92283305191954055452"
+  ],
+  "E_star": [
+   "1.8512166716771601",
+   "1.8512166716872252"
+  ],
+  "J3_star": [
+   "-4.1838530993316471E-9",
+   "4.1838530993316471E-9"
+  ],
+  "c_star": [
+   "0.922833051919538",
+   "0.922833051919543"
+  ],
+  "min_Xstar_x_lower": "0.14348691689872138"
+ },
+ "checks": [
+  {
+   "name": "delta_lt_sigma_bar",
+   "paper_ref": "lem:perturbation",
+   "statement": "delta = r0/vartheta < sigma_bar (hypothesis of the lemma; then sigma_* > 0)",
+   "value": "4.2186272488920478E-15",
+   "pass": true
+  },
+  {
+   "name": "immersion",
+   "paper_ref": "sec:rot-computation",
+   "statement": "min |X*_x| >= min|Xbar_x| - r0 > 0",
+   "value": "0.14348691689872138",
+   "pass": true
+  },
+  {
+   "name": "entropy_lt_2",
+   "paper_ref": "eq:rot-entropy",
+   "statement": "E(U*) < 2",
+   "value": [
+    "1.8512166716771601",
+    "1.8512166716872252"
+   ],
+   "pass": true
+  }
+ ],
+ "input_files": {
+  "ubar": {
+   "path": "/u/spalasek/shrinking_torus_release2/data/rot/ubar_T500.json",
+   "sha256": "530118ccac83597594b23345a97aeff9d6314a3b495ca8853c612fb5b4144cfe",
+   "bytes": 33260
+  },
+  "radii": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/rot/step5_radii_certificate.json",
+   "sha256": "0426be5e7f5b027b02f071cbfbff74669cb708d589259418a537954938796845",
+   "bytes": 6233
+  }
+ },
+ "code_sha256": {
+  "post.py": "d909868d6a4285d5c43540172a819375ae8e9bf141f7cd9589c30ab64065fc3a",
+  "postlib.py": "d65e4a4a95f5e8f6baede9dbe8b967e68cd1656b5187ab838ebeadf82cd955dd",
+  "run_all.sh": "ab943652a7b0038d882544af95d47e1066d671e30b8136741a2db13d56ebf805",
+  "run_post.slurm": "7b08686e3a216f59cbbfcd358f67e8741b6aedaf3c636cf45623e3ed32adb4a6"
+ },
+ "flint_versions": {
+  "flint": "3.6.0",
+  "python_flint": "0.9.0"
+ }
+}

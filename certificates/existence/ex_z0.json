@@ -1,0 +1,234 @@
+{
+ "readme": "Z0 = ||I - A' DF_K|| (eq:Z0-def, operator norm eq:opnorm on Pi X) for A' = diag(2^-S) Ahat, exact rational upper bound rounded up (ex_z0_reduce.py; error model in ex_z0_tile.py, exdf.py). Z0_parts_max: maxima over columns of [exact product part including the floor-division term, kernel error part sum_l v_l Wk 2^-(2G+5), grid rounding part 2^-(T_c+1) ||v||_1], each divided by omega_c. Provenance: input_files gives path, sha256 and size of every file read; output_files the same for the files written; code_sha256 the sha256 of every code file of the existence code directory, taken when the step started; flint_versions the versions of FLINT and python-flint (required exactly: 3.6.0, 0.9.0).",
+ "Z0": "3.3597686412899341E-11",
+ "Z0_argmax": [
+  42,
+  35
+ ],
+ "Z0_parts_max": [
+  "3.35014E-11",
+  "3.72703E-21",
+  "4.81015E-13"
+ ],
+ "vnorm": "6119.1426333150296",
+ "g": 40,
+ "F": 64,
+ "T0": 44,
+ "G": 40,
+ "Smax": 75,
+ "T_range": [
+  45,
+  59
+ ],
+ "tiles": 12,
+ "vartheta_hex": "0x1.55d89a498cbc4p+5",
+ "Ahat_sha256": "840069883a0cecc92e4aa80d2e62b093aacd66d013c21863f50f0ee2d31721aa",
+ "tile_input_sha256": {
+  "S": "2947a839ad1452766fb6c3d17ede96dc98244ad4310424bd21c35916a695dbae",
+  "grid": "37bb380d5f61679049cc0c86d481d9c91da480c87be5575064224246e60d9ffa",
+  "s2": "a667ef46a19a438043458dab611cc49cf9758253bfac16559fbf92fea6cb3ffe",
+  "ubar": "2d18bb2ec3276ef0db121a767498e854869f0b49e472d03f210860a31dce04f5"
+ },
+ "tile_conditions": {
+  "same_g": true,
+  "same_F": true,
+  "same_T0": true,
+  "same_G": true,
+  "same_Smax": true,
+  "same_n": true,
+  "rows_covered_once": true,
+  "same_column_blocks": true,
+  "same_Tcol": true,
+  "all_columns_computed": true,
+  "alpha_Ahat_is_aprime_Ahat": true,
+  "alpha_S_is_aprime_S": true,
+  "tiles_vartheta": true,
+  "tiles_same_inputs": true,
+  "tiles_Ahat_rows": true,
+  "tiles_S_s2_ubar": true,
+  "tiles_grid": true,
+  "tiles_flint_versions": true,
+  "tiles_flint_selftest": true
+ },
+ "tile_flint_selftest_shapes": [
+  [
+   4096,
+   45813,
+   4096
+  ]
+ ],
+ "tile_seconds": [
+  3166.7,
+  3370.3,
+  3607.3,
+  2474.7,
+  2480.4,
+  2470.4,
+  2596.1,
+  3470.1,
+  3464.5,
+  3471.6,
+  3132.1,
+  1718.6
+ ],
+ "checks": [
+  {
+   "name": "Z0",
+   "paper_ref": "eq:Z0-def",
+   "statement": "Z0 = ||I - A' DF_K|| <= value",
+   "value": "3.3597686412899341E-11",
+   "pass": true
+  },
+  {
+   "name": "Z0_lt_1",
+   "paper_ref": "lem:A",
+   "statement": "Z0 < 1 (A injective)",
+   "value": "3.3597686412899341E-11",
+   "pass": true
+  },
+  {
+   "name": "tiles_consistent",
+   "paper_ref": "eq:Z0-enclosure",
+   "statement": "all row tiles used identical Dhat, Wk, T_c; rows covered exactly once",
+   "value": "12",
+   "pass": true
+  },
+  {
+   "name": "V_matches_alpha",
+   "paper_ref": "eq:constants",
+   "statement": "column norms of A' in the tiles equal those of ex_alpha exactly",
+   "value": "equal",
+   "pass": true
+  },
+  {
+   "name": "tiles_provenance",
+   "paper_ref": "eq:A",
+   "statement": "every tile used the same vartheta, S, grid, ex_s2, Ubar, and the rows of the Ahat read by ex_alpha and written by make_aprime (sha256)",
+   "value": "equal",
+   "pass": true
+  }
+ ],
+ "seconds": 3.1,
+ "input_files": {
+  "z0tile_00.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_00.pkl",
+   "sha256": "6b4ee22ec51306a80eee5bbe706d88dee844657bb7797bda484d64152b201b61",
+   "bytes": 2152483
+  },
+  "z0tile_01.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_01.pkl",
+   "sha256": "c271602ec9173f22a2eaeb97da3e320384c3cee6d36741ea5403b282ee16ff8a",
+   "bytes": 2160285
+  },
+  "z0tile_02.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_02.pkl",
+   "sha256": "16859cbfa567464846cb777bd7f567da7f2f2b8570b6f8e2fb1c3e578d037171",
+   "bytes": 2137268
+  },
+  "z0tile_03.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_03.pkl",
+   "sha256": "b7ce5fd1d4fb79915295f077c04eba4fd22b9879381404e4de95e53a91195b11",
+   "bytes": 2142951
+  },
+  "z0tile_04.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_04.pkl",
+   "sha256": "1d7327249af4aa3c1f9ffefc3b5636b2f82741667aeac3de4b8c162f17359238",
+   "bytes": 2141914
+  },
+  "z0tile_05.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_05.pkl",
+   "sha256": "98a009b003fd3c6e26162e2d6599fc2935fd1507077adef9680f4c7656e3d0e6",
+   "bytes": 2131980
+  },
+  "z0tile_06.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_06.pkl",
+   "sha256": "2c882c6fe08e607010dfffd788609ecc17bf8a9fc61f18fef7af5fcfda54e15b",
+   "bytes": 2111625
+  },
+  "z0tile_07.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_07.pkl",
+   "sha256": "21392cef82a8e590c416f8d6f9449bd0cdc97b66e7619b9ca0866343dc10de26",
+   "bytes": 2186235
+  },
+  "z0tile_08.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_08.pkl",
+   "sha256": "df9fa7429dc4c534431d9695b4eeaab26b894573a9e3516dc3a8e183c2e8156e",
+   "bytes": 2138902
+  },
+  "z0tile_09.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_09.pkl",
+   "sha256": "8accec38d35a621f65d8a713d7dbe207020dae05c5aad5e27df08f2b02dc7d0e",
+   "bytes": 2151552
+  },
+  "z0tile_10.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_10.pkl",
+   "sha256": "89f92c2ebb4fbfecfb3c1e0fef557a8d04cd2ab490e7c9874193c3103f428e24",
+   "bytes": 2128711
+  },
+  "z0tile_11.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_11.pkl",
+   "sha256": "39cd9cf1cfd02ae4e8853f4c9ebe61a6d3882a534f51b482bd90a6b3f1b5bebb",
+   "bytes": 2130493
+  },
+  "ex_s2.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/ex_s2.pkl",
+   "sha256": "a667ef46a19a438043458dab611cc49cf9758253bfac16559fbf92fea6cb3ffe",
+   "bytes": 50688067
+  },
+  "ubar_T250.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/ubar_T250.json",
+   "sha256": "2d18bb2ec3276ef0db121a767498e854869f0b49e472d03f210860a31dce04f5",
+   "bytes": 1666990
+  },
+  "ex_alpha.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/ex_alpha.pkl",
+   "sha256": "3362672995a67d18837dfa50b67f4cb8d4b504ae6db85fae0426b5f7eeca829a",
+   "bytes": 4813657
+  },
+  "aprime_aprime.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/aprime_aprime.json",
+   "sha256": "c9fc00eeb46fba15f30a6834e2fe9b40c9ee4f6b952724f82cf2649be00dce8d",
+   "bytes": 3068
+  },
+  "z1prep_As.npz": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z1prep_As.npz",
+   "sha256": "37bb380d5f61679049cc0c86d481d9c91da480c87be5575064224246e60d9ffa",
+   "bytes": 106937217
+  }
+ },
+ "output_files": {
+  "ex_z0.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/ex_z0.pkl",
+   "sha256": "53599d0e66c5380361046c2c54440125c4766c8f6ca15718fd70d746fe7d83ea",
+   "bytes": 535
+  }
+ },
+ "code_sha256": {
+  "ex_alpha.py": "5f75cf92d6bcfce156018baaaf7a80fd4e0212fbedfa74144e9962a1c8a518d9",
+  "ex_radii.py": "e823ee9cb5f2e56453f9ee4f03169b246f924e8355816d6c66ddab708d7fb7c0",
+  "ex_step2.py": "0bae93a1b385739cc8fa398632ff1a22caa362a28590088a998ef7453a5f8cd5",
+  "ex_z0_reduce.py": "42c129459d0c77c9756b51a53649d365677e02fdf8a3fbf5eaf098a91b845242",
+  "ex_z0_tile.py": "6b845c5ec387829489b10f64d9afae5174902b42dfced89482c544c1367e083d",
+  "exdf.py": "c39754e3c6c2721e19e941dba9d4ec2708ea543ba5f7aed1cc0d4391615c5c9d",
+  "exlin.py": "41e7440c89b633abebda9e867cb453239ec909d979039ba6482913e71e4ef3a7",
+  "flintmat.py": "6d6e6ed4ebe74596e4f7a838dc69ace0ede74f419b0e9f3c6e2822705c503e7c",
+  "kernel_int.py": "8a2831280afff276c53e8df0d6de03c675d4569aee0a90c89d13786567632cb0",
+  "make_ak_float.py": "9a68769c1a20316401f89e1a64b1349e18f5cfdd35a7fdd2479c231859ff4c7b",
+  "make_aprime.py": "bb8ef264fa0700bfffa9e292cd63053b0f6e3b7b82d909feb4bc0790b53d5bd1",
+  "make_manifest_exact.py": "d62404e66da103548c7e7e9268548aae07d78d08c3b23dbac40fa4c7e4937f18",
+  "prep_as.py": "061b9b5d1b7053dc193e55f5f5e1f5d18cea727b8043cc4a0694e9031e100a90",
+  "slurm/py.slurm": "bcde6d802e2b739ca7213b19fe87cee194f0bcb5bd7a844e9092f0500c16b890",
+  "slurm/z0_tile.sh": "30b7de410208eb6deef868291f225a9a90a6d29faea10025f7bb30397c3837e5",
+  "test_kernel_cols.py": "c20d5796c5b05857d16910081f7d52eaa04486f5b0e4937da53c827d64e821cf",
+  "test_kernel_int.py": "f7134cfc9084a6b5ba93005d342142f6f6375861d5872f171f13d11331577117",
+  "z1_cols.py": "dee05616f811623a9fcfddae1fa93ef35a313881108641b126a13c8eba1174b3",
+  "z1_final.py": "9e526f18509fbbeda1ae838678ed717f80ef0d0512231089a7b31dad31488a65",
+  "z1_lib.py": "93cf9b203b7d442bb42b87d77dfb5516a02e640f805d973dbeb46500b900335b",
+  "z1_run.slurm": "020059845add31a1cb0f34984bb00e50b9948587336f32e6e31e1beada16c7f6",
+  "z1_trigexact.py": "ec18669762496b6be22bf57759d116793ae39bdbcc92ba2dcf8329f6f43cb7a4"
+ },
+ "flint_versions": {
+  "flint": "3.6.0",
+  "python_flint": "0.9.0"
+ }
+}

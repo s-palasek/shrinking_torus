@@ -1,0 +1,64 @@
+{
+ "Theta": 500,
+ "rho0": 400,
+ "sigma_bar": "1.1742314783959917",
+ "sigma_bar_hex": "0x1.2c9a6f25a4fefp+0",
+ "unknowns": 924,
+ "eta": [
+  "2.182347875612579997038992E-16",
+  "2.182347875612579997038993E-16"
+ ],
+ "mean_Xt2": [
+  "2.102416553686842747479658",
+  "2.102416553686842747479659"
+ ],
+ "b0": "8.0915191464809048",
+ "b1": "6.6294165331091918",
+ "b2": "10.837435985027103",
+ "M_norm": [
+  "11.557549828403749",
+  "7.2198559381822788",
+  "17.154228541792687"
+ ],
+ "m_tail": [
+  "2.6480164602762967E-17",
+  "6.3432622029827412E-20",
+  "2.6970727074013151E-17"
+ ],
+ "N_nonzero_coefficients": 2767,
+ "seconds": 0.79,
+ "checks": [
+  {
+   "name": "sigma_bar_ge_1",
+   "paper_ref": "sec:functional",
+   "statement": "sigma_bar_rot >= 1",
+   "value": "1.1742314783959917",
+   "pass": true
+  },
+  {
+   "name": "residual_in_C_rot",
+   "paper_ref": "lem:rot-system",
+   "statement": "N(Ubar_rot), N_2(Xbar_rot), Xbar_tt - N_2(Xbar_rot) and Xbar_rot lie in C_rot (components 1,2 only at x-frequency +-1, component 2 = component 1, component 3 only at x-frequency 0; exact)",
+   "value": "exact",
+   "pass": true
+  },
+  {
+   "name": "residual_support",
+   "paper_ref": "sec:rot-computation",
+   "statement": "N(Ubar_rot) and N_2(Xbar_rot) vanish outside theta_k <= 3 Theta_rot (exact)",
+   "value": "2767 nonzero coefficients",
+   "pass": true
+  },
+  {
+   "name": "eta_enclosure",
+   "paper_ref": "sec:rot-computation",
+   "statement": "2.1823e-16 <= eta(Ubar_rot) <= 2.1824e-16",
+   "value": "[2.1823478756125799970E-16, 2.1823478756125799971E-16]",
+   "pass": true
+  }
+ ],
+ "flint_versions": {
+  "flint": "3.6.0",
+  "python_flint": "0.9.0"
+ }
+}

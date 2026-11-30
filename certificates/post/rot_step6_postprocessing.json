@@ -1,0 +1,183 @@
+{
+ "readme": "Float-free post-processing certificate (post/post.py, postlib.py) on the ball of radius r0 of the existence certificate.  Every bound is an exact rational or an Arb ball endpoint, converted to decimal strings by exact directed rounding (17 significant digits); enclosures are [lower, upper] rounded outward.  Keys as in step 6 of the earlier floating-point pipeline: F_Ubar, F_Sigma = E(Ubar), E(U*) (Gaussian area, eq:FJ); I3_Ubar, I3_Sigma = J3(Ubar), J3(U*); sigma_star = [sigma_bar - delta, sigma_bar + delta], delta = r0/vartheta; c_star = sigma_star^(-1/2); min_Xstar_x_lower = min|Xbar_x| - r0.  F_Sigma and I3_Sigma are E(Ubar), J3(Ubar) -+ the bounds of lem:perturbation evaluated literally; F_Sigma_direct, I3_Sigma_direct are the (also rigorous) enclosures of the method of the earlier floating-point pipeline (integral ball divided by the sigma ball).  'checks' lists the inequalities used in the paper.  input_files: path, sha256, size of every input; code_sha256: sha256 of every file (*.py, *.sh, *.slurm) of the package post; flint_versions: the versions of FLINT and python-flint, required to be exactly 3.6.0 and 0.9.0.  r0_used: the key of the radii certificate r0 was read from, its exact value [num, den] and an upper decimal, and a statement of where p < 0 was verified (see r0_used.readme).",
+ "case": "rot",
+ "ubar_sha256": "530118ccac83597594b23345a97aeff9d6314a3b495ca8853c612fb5b4144cfe",
+ "r0": "5.5798218604081895E-14",
+ "r0_exact": "472569586961603223299751149091056380072498352672411635375482762057715752005674439426259315833979301031086875741809669996790486910350325756952998001800711746895264088623958840574292464118597142745087589935944627119836983954374329722221875/8469259391858660496023509331408993430425515116753256144945395352134660067977381025729245438775629805620240586014906210354360200273330818682802934483568983558346431530947630606225842696891544962870442228335129438181705673772862594235059038161667206992",
+ "r0_used": {
+  "key": "r_min_exact",
+  "exact": [
+   "472569586961603223299751149091056380072498352672411635375482762057715752005674439426259315833979301031086875741809669996790486910350325756952998001800711746895264088623958840574292464118597142745087589935944627119836983954374329722221875",
+   "8469259391858660496023509331408993430425515116753256144945395352134660067977381025729245438775629805620240586014906210354360200273330818682802934483568983558346431530947630606225842696891544962870442228335129438181705673772862594235059038161667206992"
+  ],
+  "decimal_upper": "5.5798218604081895E-14",
+  "radii_certificate_r_min_checks": [
+   {
+    "name": "p_r_min",
+    "paper_ref": "eq:radii",
+    "statement": "p(r_min) < 0",
+    "value": "-2.5975804405961506E-17",
+    "pass": true
+   },
+   {
+    "name": "p_r_min_decimal",
+    "paper_ref": "eq:radii",
+    "statement": "p(r) < 0 at the decimal r_min (rounded up)",
+    "value": "-2.5975804405961836E-17",
+    "pass": true
+   }
+  ],
+  "published_r_min": "5.5798218604081895E-14",
+  "r0_vs_published_r_min": "<",
+  "readme": "r0 is the exact bisection point r_min_exact of the radii certificate (exact value above). p(r) < 0 was verified in exact arithmetic (by step 5) both at this exact radius (check p_r_min) and at the published decimal r_min = 5.5798218604081895E-14 (check p_r_min_decimal), which is larger."
+ },
+ "radii_reading": {
+  "r0_source": "key r_min_exact = 472569586961603223299751149091056380072498352672411635375482762057715752005674439426259315833979301031086875741809669996790486910350325756952998001800711746895264088623958840574292464118597142745087589935944627119836983954374329722221875/8469259391858660496023509331408993430425515116753256144945395352134660067977381025729245438775629805620240586014906210354360200273330818682802934483568983558346431530947630606225842696891544962870442228335129438181705673772862594235059038161667206992 (exact reading)",
+  "r0_key": "r_min_exact",
+  "vartheta_source": "key vartheta_hex = 0x1.a7408c011a023p+3 (exact)"
+ },
+ "vartheta_lower": "13.226629259254030",
+ "sigma_bar_exact": "5288268448550895/4503599627370496",
+ "immersion": {
+  "grid": [
+   25,
+   83
+  ],
+  "L": [
+   144,
+   164
+  ],
+  "spacing": {
+   "hx": "2*pi/144",
+   "ht": "2*pi/164",
+   "hx_enclosure": [
+    "0.043633231299858239",
+    "0.043633231299858240"
+   ],
+   "ht_enclosure": [
+    "0.038312105531582844",
+    "0.038312105531582845"
+   ]
+  },
+  "min_grid_lower": "0.43712396709645861",
+  "lipschitz": "0.29363705019768144",
+  "max_grid_Xbar_x_upper": "3.3147082665545959",
+  "max_grid_Xbar_upper": "3.3147082665545959",
+  "lipschitz_Xbar": "0.35223392806119477",
+  "min_Xbar_x_lower": "0.14348691689877718",
+  "min_Xstar_x_lower": "0.14348691689872138",
+  "verified_min_gt_r0": true,
+  "sup_Xbar_upper": "3.6669421946157907",
+  "sup_Xbar_x_upper": "3.6083453167522774"
+ },
+ "sigma_star": [
+  "1.1742314783959875",
+  "1.1742314783959960"
+ ],
+ "c_star": [
+  "0.92283305191953889",
+  "0.92283305191954222"
+ ],
+ "entropy": {
+  "F_Ubar": [
+   "1.8512166716821926",
+   "1.8512166716821927"
+  ],
+  "F_Sigma": [
+   "1.8512166716771601",
+   "1.8512166716872252"
+  ],
+  "F_Sigma_direct": [
+   "1.8512166716771600",
+   "1.8512166716872253"
+  ],
+  "F_lt_2": true,
+  "trapezoid": [
+   2304,
+   2048
+  ],
+  "strip_a": "1/20",
+  "trapezoid_error": "8.21680E-34",
+  "trapezoid_error_integral": "1.11890E-32",
+  "perturbation_bound": "5.03251E-12"
+ },
+ "I3": {
+  "I3_Ubar": [
+   "-7.6417863832602628E-30",
+   "7.6417303004247850E-30"
+  ],
+  "I3_Sigma": [
+   "-4.1838530993316471E-9",
+   "4.1838530993316471E-9"
+  ],
+  "I3_Sigma_direct": [
+   "-4.1838531875115770E-9",
+   "4.1838531875115770E-9"
+  ],
+  "nonzero": false,
+  "trapezoid_error": "7.64119E-30",
+  "trapezoid_error_integral": "8.28014E-30",
+  "perturbation_bound": "4.18386E-9"
+ },
+ "checks": [
+  {
+   "name": "delta_lt_sigma_bar",
+   "paper_ref": "lem:perturbation",
+   "statement": "delta = r0/vartheta < sigma_bar (hypothesis of the lemma; then sigma_* > 0)",
+   "value": "4.2186272488920478E-15",
+   "pass": true
+  },
+  {
+   "name": "immersion",
+   "paper_ref": "sec:rot-computation",
+   "statement": "min |X*_x| >= min|Xbar_x| - r0 > 0",
+   "value": "0.14348691689872138",
+   "pass": true
+  },
+  {
+   "name": "entropy_lt_2",
+   "paper_ref": "eq:rot-entropy",
+   "statement": "E(U*) < 2",
+   "value": [
+    "1.8512166716771601",
+    "1.8512166716872252"
+   ],
+   "pass": true
+  }
+ ],
+ "float_crosscheck_nonrigorous": {
+  "nodes": [
+   768,
+   512
+  ],
+  "E_Ubar": "1.8512166716821925",
+  "J3_Ubar": "-1.0786035354584343e-14",
+  "min_grid_Xbar_x": "0.4371239670964583"
+ },
+ "all_checks_pass": true,
+ "seconds": 2.1135284900665283,
+ "arb_prec": 128,
+ "threads": 16,
+ "input_files": {
+  "ubar": {
+   "path": "/u/spalasek/shrinking_torus_release2/data/rot/ubar_T500.json",
+   "sha256": "530118ccac83597594b23345a97aeff9d6314a3b495ca8853c612fb5b4144cfe",
+   "bytes": 33260
+  },
+  "radii": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/rot/step5_radii_certificate.json",
+   "sha256": "0426be5e7f5b027b02f071cbfbff74669cb708d589259418a537954938796845",
+   "bytes": 6233
+  }
+ },
+ "code_sha256": {
+  "post.py": "d909868d6a4285d5c43540172a819375ae8e9bf141f7cd9589c30ab64065fc3a",
+  "postlib.py": "d65e4a4a95f5e8f6baede9dbe8b967e68cd1656b5187ab838ebeadf82cd955dd",
+  "run_all.sh": "ab943652a7b0038d882544af95d47e1066d671e30b8136741a2db13d56ebf805",
+  "run_post.slurm": "7b08686e3a216f59cbbfcd358f67e8741b6aedaf3c636cf45623e3ed32adb4a6"
+ },
+ "flint_versions": {
+  "flint": "3.6.0",
+  "python_flint": "0.9.0"
+ }
+}

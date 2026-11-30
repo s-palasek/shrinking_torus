@@ -1,0 +1,93 @@
+{
+ "readme": "Step 2 (rot/step2_exact.py), exact rational arithmetic only. eta = eta(Ubar_rot) (exact value rounded down/up); b0, b1, b2 = |Xbar|_1, |Xbar_x|_1, |Xbar_t|_1; M_norm[p] = ||M_p|| = max_b sum_a |M_p^{ab}|_1; m_tail[p] = m_p, the same norm of the part of M_p with theta_l > rho0 (exact comparison); all bounds rounded up. Residual and multipliers computed as exact trigonometric polynomials (exactlib.py, a copy of the exact-arithmetic module of the earlier floating-point pipeline with its asserts made explicit raises). Provenance: input_files gives path, sha256 and size of every file this step read; output_files the same for the binary files it wrote before this JSON; code_sha256 the sha256 of every code file (*.py, *.sh, *.slurm) of the package rot at run time; flint_versions the versions of FLINT and python-flint, which are required to be exactly 3.6.0 and 0.9.0 (checked at import). checks: list of {name, paper_ref (LaTeX label), statement, value (outward-rounded decimal), pass}.",
+ "Theta": 500,
+ "rho0": 400,
+ "sigma_bar": "1.1742314783959917",
+ "sigma_bar_hex": "0x1.2c9a6f25a4fefp+0",
+ "unknowns": 924,
+ "eta": [
+  "2.182347875612579997038992E-16",
+  "2.182347875612579997038993E-16"
+ ],
+ "mean_Xt2": [
+  "2.102416553686842747479658",
+  "2.102416553686842747479659"
+ ],
+ "b0": "8.0915191464809048",
+ "b1": "6.6294165331091918",
+ "b2": "10.837435985027103",
+ "M_norm": [
+  "11.557549828403749",
+  "7.2198559381822788",
+  "17.154228541792687"
+ ],
+ "m_tail": [
+  "2.6480164602762967E-17",
+  "6.3432622029827412E-20",
+  "2.6970727074013151E-17"
+ ],
+ "N_nonzero_coefficients": 2767,
+ "seconds": 0.79,
+ "checks": [
+  {
+   "name": "sigma_bar_ge_1",
+   "paper_ref": "sec:functional",
+   "statement": "sigma_bar_rot >= 1",
+   "value": "1.1742314783959917",
+   "pass": true
+  },
+  {
+   "name": "residual_in_C_rot",
+   "paper_ref": "lem:rot-system",
+   "statement": "N(Ubar_rot), N_2(Xbar_rot), Xbar_tt - N_2(Xbar_rot) and Xbar_rot lie in C_rot (components 1,2 only at x-frequency +-1, component 2 = component 1, component 3 only at x-frequency 0; exact)",
+   "value": "exact",
+   "pass": true
+  },
+  {
+   "name": "residual_support",
+   "paper_ref": "sec:rot-computation",
+   "statement": "N(Ubar_rot) and N_2(Xbar_rot) vanish outside theta_k <= 3 Theta_rot (exact)",
+   "value": "2767 nonzero coefficients",
+   "pass": true
+  },
+  {
+   "name": "eta_enclosure",
+   "paper_ref": "sec:rot-computation",
+   "statement": "2.1823e-16 <= eta(Ubar_rot) <= 2.1824e-16",
+   "value": "[2.1823478756125799970E-16, 2.1823478756125799971E-16]",
+   "pass": true
+  }
+ ],
+ "output_files": {
+  "s2_exact.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/rot/s2_exact.pkl",
+   "sha256": "e5940b8389d8a6847514bdeed0568e0219171713b93957bab6a9ec1259e4e922",
+   "bytes": 3436265
+  }
+ },
+ "input_files": {
+  "ubar_T500.json": {
+   "path": "/u/spalasek/shrinking_torus_release2/data/rot/ubar_T500.json",
+   "sha256": "530118ccac83597594b23345a97aeff9d6314a3b495ca8853c612fb5b4144cfe",
+   "bytes": 33260
+  }
+ },
+ "code_sha256": {
+  "check_all.py": "b7bf98e3098261625c47b41d8492ab449b2fabbd919e04be79995a7acd354a8f",
+  "columns.py": "623c4b6ffc9afa924e90def148fe60c9bcdd2d4e4e17da66d0e7a2289f74e1ba",
+  "exactlib.py": "5200cf1b075395fe027103ddcae2b583b47a128c6112d1d020b1402a3b1c261c",
+  "make_manifest.py": "306b4af229c8c3c2deb3aec52f802f5bc390347550acb8e5bbd0995435b8050f",
+  "rotlib.py": "37630e69c7ada0435b6e4fc9fc08ec0e5c7f6ab6761d938d2792795fcc49edab",
+  "step2_exact.py": "f6a89ed49cf370d51b3049eff6cdeaa58a4441a633234c0ea47fce543fb36431",
+  "step3_linear.py": "5faa812b2e5fa3017d4f5ed355fb178eec8b7995ecf0260323bac0eb641bcdab",
+  "step4_z1.py": "0d3d4aa3a97aea4e677ddb745bc22cd66dc170af560d300e52a008ccbc0c8aec",
+  "step5_radii.py": "9b120713827567510e2968aa557091f6c1deba21e924531b08aa17e94ae88aaa",
+  "step7_compare.py": "3d99c920c9c4ebf187f23649db2986838dedf48efad39ff5311ffefe0d5d48ae",
+  "run_chain.sh": "bd03b6649caa895056152bff8f159aa3f00b6cbbbfc341ba4ae70fce7a41efb5",
+  "run_rot.slurm": "27e42c74313f09a1c0f56b8e7b3c61f3ffce42d4ef5c5062bccdc7f9fb8af678"
+ },
+ "flint_versions": {
+  "flint": "3.6.0",
+  "python_flint": "0.9.0"
+ }
+}

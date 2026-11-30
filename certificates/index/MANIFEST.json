@@ -1,0 +1,297 @@
+{
+ "readme": "Manifest of the float-free Morse-index computation (index/s6_final.py): run_files = path, sha256, size of every file of the run directory (Ubar copy, g, exact pickles, result JSONs, the congruence matrices sectors/Y_<sector>_{plus,minus}.npy); certificates = the same for the copies in this directory (byte copies of the run files); code_sha256 = every code file of the package index and the two imported files rigorous/exact.py, rigorous/common.py; flint_versions = the versions of FLINT and python-flint (required exactly: 3.6.0, 0.9.0); existence_certificate = the directory, format, keys and file hashes of the existence certificate read by s3; existence_manifest_sha256 = sha256 of the MANIFEST.json of that certificate.",
+ "created": "2026-11-29 21:51:24 EST",
+ "run_dir": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run",
+ "existence_certificate": {
+  "dir": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence",
+  "format": "exact",
+  "source_keys": {
+   "ubar_sha256": [
+    "ex_radii.json:ubar_sha256"
+   ],
+   "r": [
+    "ex_radii.json:r_min"
+   ],
+   "tau": [
+    "ex_radii.json:tau"
+   ],
+   "vartheta": [
+    "ex_alpha.json:vartheta_hex",
+    "ex_radii.json:vartheta_hex"
+   ],
+   "b0": [
+    "ex_radii.json:b0",
+    "ex_s2.json:b0"
+   ],
+   "b1": [
+    "ex_radii.json:b1",
+    "ex_s2.json:b1"
+   ],
+   "b2": [
+    "ex_radii.json:b2",
+    "ex_s2.json:b2"
+   ],
+   "M0": [
+    "z1prep_prep.json:M_norm.0"
+   ],
+   "M1": [
+    "z1prep_prep.json:M_norm.1"
+   ],
+   "M2": [
+    "z1prep_prep.json:M_norm.2"
+   ],
+   "sqrt_sigma": [
+    "ex_radii.json:sqrt_sigma"
+   ],
+   "verified": [
+    [
+     "ex_radii.json:Z0_plus_Z1_lt_1",
+     true
+    ],
+    [
+     "ex_radii.json:verified",
+     true
+    ]
+   ],
+   "provisional": [
+    [
+     "ex_radii.json:Z1_provisional",
+     false
+    ],
+    [
+     "z1_z1.json:provisional",
+     false
+    ]
+   ]
+  },
+  "manifest_sha256": "aa61423c4a7e745775d34977605e554407755571d20a0caaad1ad24b73c5c052",
+  "files": {
+   "MANIFEST.json": "aa61423c4a7e745775d34977605e554407755571d20a0caaad1ad24b73c5c052",
+   "ex_alpha.json": "f092ba2dbf769a7af9669db78c52ddcf93ee0d82b225b8e1e377f98435888dad",
+   "ex_radii.json": "e7fa3fc3dc7d0bf7f51bee10414c5ddb4b71a51d0caf6cdc2a64475f574051c8",
+   "ex_s2.json": "911a1143352b46bfb1dd2c2fa12c48b5b1b5eaec8c8e9ffeba651c3fc54b90a7",
+   "ex_z0.json": "de6429e23011a68d6d629dc7d38c6d8fdf7a7f57964a1caa12fe47408601a065",
+   "z1_z1.json": "49f735a3f589919c8a7850f2bf11c748a9150888b97ad732c2d52909050ae6f2",
+   "z1prep_prep.json": "1c8175c8883f4a84a57c1344acd8bfbb2e14010d79d8a600b2914317b5eab4d0"
+  }
+ },
+ "existence_manifest_sha256": "aa61423c4a7e745775d34977605e554407755571d20a0caaad1ad24b73c5c052",
+ "all_checks_passed": true,
+ "index": 10,
+ "nullity": 3,
+ "run_files": {
+  "envinfo.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/envinfo.json",
+   "sha256": "4f0cc9573ffe001b1fbb20403c8ef72fccc2c961a93aa1a38b31cf4b57b992fb",
+   "bytes": 2305
+  },
+  "g_K200.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/g_K200.json",
+   "sha256": "c7d8f05774f352fc079552c5334f1545d25337c9fabadf02f094ba374734a740",
+   "bytes": 358601
+  },
+  "index_certificate.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/index_certificate.json",
+   "sha256": "08dc784be66bd4c73639d4c8d44150e6fd857f55349854165a11f9d93ce35b92",
+   "bytes": 8780
+  },
+  "s2_exact.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/s2_exact.json",
+   "sha256": "e89ed856a3611713bff939c43c4e3e722c4fd48dc39e4a628896088fa37d1dee",
+   "bytes": 5929
+  },
+  "s2_exact.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/s2_exact.pkl",
+   "sha256": "c504ce60184ca3edf8fd6433b67eb2ff5b06d2ff51afe2454743b3723f9df27a",
+   "bytes": 19298459
+  },
+  "s3_eps.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/s3_eps.json",
+   "sha256": "000feaafd3828be6b77a7517b3eefc1db761663d32dc1ad28d1c736367494c32",
+   "bytes": 9325
+  },
+  "s3_eps.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/s3_eps.pkl",
+   "sha256": "687713101a22f460c0f173768d8028cfd88e18f2c5a1a8434f36eda5e14429a4",
+   "bytes": 6555
+  },
+  "s5_float_checks.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/s5_float_checks.json",
+   "sha256": "971172cbe3fe15dac60a0cbb954c9b5926cf62ae57ff7cf6193d1bf643eab2c4",
+   "bytes": 7672
+  },
+  "sectors/Y_A_ee_minus.npy": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/sectors/Y_A_ee_minus.npy",
+   "sha256": "7245130a5a699e0204eb98c2ffb2ee8945f26e6918fe3f268f8ff2ba86f22d03",
+   "bytes": 2775496
+  },
+  "sectors/Y_A_ee_plus.npy": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/sectors/Y_A_ee_plus.npy",
+   "sha256": "72af1dd8aeeaa4b0ffddfe101f8610d89ca45bc811d5525a485765a7f4f0466b",
+   "bytes": 2775496
+  },
+  "sectors/Y_A_eo_minus.npy": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/sectors/Y_A_eo_minus.npy",
+   "sha256": "745d92883ac3a36e255c19f86ea13a4c952cddb9cb472e5ec5276ccd624b3c33",
+   "bytes": 2617600
+  },
+  "sectors/Y_A_eo_plus.npy": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/sectors/Y_A_eo_plus.npy",
+   "sha256": "bdf56cfba69eb1a87508d5885f18e7322c9dc5620002139b2e7dea3c2805a35d",
+   "bytes": 2617600
+  },
+  "sectors/Y_A_oe_minus.npy": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/sectors/Y_A_oe_minus.npy",
+   "sha256": "264602b7f7e7d9cc8b245d83f14df498a47609aa26d4e54bdfe3473e4ab2ff83",
+   "bytes": 2367616
+  },
+  "sectors/Y_A_oe_plus.npy": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/sectors/Y_A_oe_plus.npy",
+   "sha256": "e0300407a83a834fb2b178d06fcb0eed7cbde0500680d701c5812e91fd6bab31",
+   "bytes": 2367616
+  },
+  "sectors/Y_A_oo_minus.npy": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/sectors/Y_A_oo_minus.npy",
+   "sha256": "fd553e16efbe92ea0cc9787c810ad7fddb340497bdb6ea1304b69c3275848c5e",
+   "bytes": 2230400
+  },
+  "sectors/Y_A_oo_plus.npy": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/sectors/Y_A_oo_plus.npy",
+   "sha256": "ab91b768fcf52f3a4f2e647236c345b4ddbd875285aeed6acaa8803686ced579",
+   "bytes": 2230400
+  },
+  "sectors/Y_E_e_minus.npy": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/sectors/Y_E_e_minus.npy",
+   "sha256": "c977baef4b637827e8ccb5ce89238a9ceff8aaee8171a922293880ec2f170f41",
+   "bytes": 10396928
+  },
+  "sectors/Y_E_e_plus.npy": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/sectors/Y_E_e_plus.npy",
+   "sha256": "56b8c84912c75191456cac746f984d5c7545ac8bea903812d07a643fcb3b0988",
+   "bytes": 10396928
+  },
+  "sectors/Y_E_o_minus.npy": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/sectors/Y_E_o_minus.npy",
+   "sha256": "fabd732a7566b7ad542f28d20d4ef7a2e0ced6bb74c8fdfa7d4cde693f15c29c",
+   "bytes": 9821440
+  },
+  "sectors/Y_E_o_plus.npy": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/sectors/Y_E_o_plus.npy",
+   "sha256": "d4ece3b6e4a726bcb64ef6aa0a29b671bded197c88cab6142eae3b26969f3c1b",
+   "bytes": 9821440
+  },
+  "sectors/sector_A_ee.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/sectors/sector_A_ee.json",
+   "sha256": "cc0033f450224f9d062bd3591d737ee0e600f824178267a240d9d99b1c6a4160",
+   "bytes": 7514
+  },
+  "sectors/sector_A_eo.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/sectors/sector_A_eo.json",
+   "sha256": "cafb8d99c0bda38ab5b6fe62ecc236eeb604bdce1c8326dea1e47102a427683e",
+   "bytes": 7517
+  },
+  "sectors/sector_A_oe.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/sectors/sector_A_oe.json",
+   "sha256": "1a5b6a468ecbc32f39e70499dab6752beb339c45cabeb1fcbf197c8f2a241cc4",
+   "bytes": 7493
+  },
+  "sectors/sector_A_oo.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/sectors/sector_A_oo.json",
+   "sha256": "b8c345040e0e1ffdb941b3fd57027652e8e360a56709c8903fca168fed15049c",
+   "bytes": 7473
+  },
+  "sectors/sector_E_e.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/sectors/sector_E_e.json",
+   "sha256": "bf6c424c83933c12614ecf5b3d7867384f7ab2ac6288f324b4b1bd8aafc0cd0e",
+   "bytes": 7523
+  },
+  "sectors/sector_E_o.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/sectors/sector_E_o.json",
+   "sha256": "1309e1624c950cbd2f244342fbbedcaf573886246ba8974f0d35b7caebd44d90",
+   "bytes": 7509
+  }
+ },
+ "certificates": {
+  "index_certificate.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index/index_certificate.json",
+   "sha256": "08dc784be66bd4c73639d4c8d44150e6fd857f55349854165a11f9d93ce35b92",
+   "bytes": 8780
+  },
+  "s2_exact.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index/s2_exact.json",
+   "sha256": "e89ed856a3611713bff939c43c4e3e722c4fd48dc39e4a628896088fa37d1dee",
+   "bytes": 5929
+  },
+  "s3_eps.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index/s3_eps.json",
+   "sha256": "000feaafd3828be6b77a7517b3eefc1db761663d32dc1ad28d1c736367494c32",
+   "bytes": 9325
+  },
+  "s5_float_checks.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index/s5_float_checks.json",
+   "sha256": "971172cbe3fe15dac60a0cbb954c9b5926cf62ae57ff7cf6193d1bf643eab2c4",
+   "bytes": 7672
+  },
+  "envinfo.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index/envinfo.json",
+   "sha256": "4f0cc9573ffe001b1fbb20403c8ef72fccc2c961a93aa1a38b31cf4b57b992fb",
+   "bytes": 2305
+  },
+  "g_K200.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index/g_K200.json",
+   "sha256": "c7d8f05774f352fc079552c5334f1545d25337c9fabadf02f094ba374734a740",
+   "bytes": 358601
+  },
+  "sector_A_ee.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index/sector_A_ee.json",
+   "sha256": "cc0033f450224f9d062bd3591d737ee0e600f824178267a240d9d99b1c6a4160",
+   "bytes": 7514
+  },
+  "sector_A_oe.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index/sector_A_oe.json",
+   "sha256": "1a5b6a468ecbc32f39e70499dab6752beb339c45cabeb1fcbf197c8f2a241cc4",
+   "bytes": 7493
+  },
+  "sector_A_eo.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index/sector_A_eo.json",
+   "sha256": "cafb8d99c0bda38ab5b6fe62ecc236eeb604bdce1c8326dea1e47102a427683e",
+   "bytes": 7517
+  },
+  "sector_A_oo.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index/sector_A_oo.json",
+   "sha256": "b8c345040e0e1ffdb941b3fd57027652e8e360a56709c8903fca168fed15049c",
+   "bytes": 7473
+  },
+  "sector_E_e.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index/sector_E_e.json",
+   "sha256": "bf6c424c83933c12614ecf5b3d7867384f7ab2ac6288f324b4b1bd8aafc0cd0e",
+   "bytes": 7523
+  },
+  "sector_E_o.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index/sector_E_o.json",
+   "sha256": "1309e1624c950cbd2f244342fbbedcaf573886246ba8974f0d35b7caebd44d90",
+   "bytes": 7509
+  }
+ },
+ "code_sha256": {
+  "common_idx.py": "ed624bd440067c4a80deb724cbf915a5d44efdf9b0c49b9690bc71b367e17788",
+  "compare_old.py": "ca9fb347ac982f037df739231061d0665d2346cb55b171e5f938fb1908a23ddc",
+  "envinfo.py": "28337d37c8e92189942d1c433f83cf8aff63ce25e71953ef13e07c0ca22e787d",
+  "existence_cert.py": "1f2ebe175e8a8dc03c62962cee8f2ae06ded9137c56e371d90236a2a866841bb",
+  "fgeom.py": "2a14f0acdd7b9411114afedb92804dfe0d0ae38caced5d39aa4e44f5d3561186",
+  "s1_g.py": "2cb9ad5371415e82e75bbaeb2ea586474c2dc83d28ed74be0b8bf30598720e88",
+  "s2_exact.py": "4acf63bde5b19851b8a58c57414c451d67d9f71afcddc25e17706f9cfb020464",
+  "s3_eps.py": "addfd56f7bbd85c2656a3668d2e7e20fda2748aaa04d3d705ddcf1b4de1972b7",
+  "s4_sectors.py": "ab061ca0dc14e786e38e3b376fb9b28c66b642a2bb1133ed0d987e93e87c7529",
+  "s5_float_checks.py": "0d8cf069d3e81099afe68fbb2d2c675b195f5ea500f0e7aead55612ed2b85eaa",
+  "s6_final.py": "62b9d5f16b81d46ab9d4d1a7a3d7b7636f7eb9f8adb01b7f9004b6ae73662527",
+  "run.slurm": "f1861f7f416ba505c260eb27d258afa94367f15284aba023616094ea9b3ba335",
+  "submit_chain.sh": "ac393489f717e108ec826138ac2421e7faeb1a123f2a76e4cc13c8f492e6726c",
+  "../rigorous/exact.py": "1710e7934bcaf4620af3a79ff76906508f0ed1b144ce9d1ae1513e3fff2e970e",
+  "../rigorous/common.py": "421ed8f3f9bf5f63ede07255024c8a1f1e1400dc4935b1459573ae2f8e569efe"
+ },
+ "flint_versions": {
+  "flint": "3.6.0",
+  "python_flint": "0.9.0"
+ }
+}

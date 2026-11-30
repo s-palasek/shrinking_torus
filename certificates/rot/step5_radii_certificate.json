@@ -1,0 +1,114 @@
+{
+ "readme": "Radii-polynomial certificate (thm:radii) for the rotational torus (rot/step5_radii.py). All quantities are exact rational upper bounds computed without floating point (decimal strings rounded up; r_max rounded down). p(r) = Z2(r) r^2 - (1 - Z0 - Z1) r + Y0 is evaluated in exact rational arithmetic. If p(r) < 0 then F has a unique zero in the closed X-ball of radius r about Ubar_rot. r_min: a radius with p(r_min) < 0 within 0.1% of the smallest such radius (existence ball); r_max: a radius with p(r_max) < 0 within 0.1% of the largest one (uniqueness ball). r_min_exact, r_max_exact: the exact rationals used (r_min = r_min_exact rounded up, r_max = r_max_exact rounded down). a = alpha_max, a2 = alpha_tt. vartheta: the binary64 weight of the norm (exact value vartheta_hex). Provenance: input_files gives path, sha256 and size of every file this step read; output_files the same for the binary files it wrote before this JSON; code_sha256 the sha256 of every code file (*.py, *.sh, *.slurm) of the package rot at run time; flint_versions the versions of FLINT and python-flint, which are required to be exactly 3.6.0 and 0.9.0 (checked at import). checks: list of {name, paper_ref (LaTeX label), statement, value (outward-rounded decimal), pass}.",
+ "ubar_sha256": "530118ccac83597594b23345a97aeff9d6314a3b495ca8853c612fb5b4144cfe",
+ "Y0": "5.3198473316316916E-14",
+ "Z0": "6.3888173943321908E-14",
+ "Z1": "0.046126373477524396",
+ "Z0_plus_Z1_lt_1": true,
+ "a": "42.021173130661944",
+ "a2": "21.516167618049256",
+ "alpha_eta": "10.420044481349940",
+ "vartheta": "13.22662925925403",
+ "vartheta_hex": "0x1.a7408c011a023p+3",
+ "b0": "8.0915191464809048",
+ "b1": "6.6294165331091918",
+ "b2": "10.837435985027103",
+ "tau": "0.92283305191954056",
+ "sqrt_sigma": "1.0836196188681672",
+ "Z2_at_0": "4060.7869403390012",
+ "verified": true,
+ "r_min": "5.5798218604081895E-14",
+ "r_max": "0.00023485615439327366",
+ "p_at_r_min": "-2.5975804405961506E-17",
+ "p_at_r_max": "-3.6461090094630705E-8",
+ "Z2_at_r_min": "4060.7869403390190",
+ "Z2_at_r_max": "4060.8617651762005",
+ "r_min_exact": "472569586961603223299751149091056380072498352672411635375482762057715752005674439426259315833979301031086875741809669996790486910350325756952998001800711746895264088623958840574292464118597142745087589935944627119836983954374329722221875/8469259391858660496023509331408993430425515116753256144945395352134660067977381025729245438775629805620240586014906210354360200273330818682802934483568983558346431530947630606225842696891544962870442228335129438181705673772862594235059038161667206992",
+ "r_max_exact": "124316105708190038263044098087216038776082274272623822845847086616803158528900182787576405086796313306694426518330394435257359474673390431989739465043616135107853925885483251449849356252778349576815009936802237187652573024100522224747387289600000/529328711991166281001469333213062089401594694797078509059087209508416254248586314108077839923476862851265036625931638147147512517083176167675183405223061472396651970684226912889115168555721560179402639270945589886356604610803912139691189885104200437",
+ "p_at_r_min_decimal": "-2.5975804405961836E-17",
+ "p_at_r_max_decimal": "-3.6461090094637234E-8",
+ "checks": [
+  {
+   "name": "Z0_plus_Z1_lt_1",
+   "paper_ref": "thm:radii",
+   "statement": "Z0 + Z1 < 1",
+   "value": "0.046126373477588284",
+   "pass": true
+  },
+  {
+   "name": "p_r_min",
+   "paper_ref": "eq:radii",
+   "statement": "p(r_min) < 0",
+   "value": "-2.5975804405961506E-17",
+   "pass": true
+  },
+  {
+   "name": "p_r_max",
+   "paper_ref": "eq:radii",
+   "statement": "p(r_max) < 0",
+   "value": "-3.6461090094630705E-8",
+   "pass": true
+  },
+  {
+   "name": "p_r_min_decimal",
+   "paper_ref": "eq:radii",
+   "statement": "p(r) < 0 at the decimal r_min (rounded up)",
+   "value": "-2.5975804405961836E-17",
+   "pass": true
+  },
+  {
+   "name": "p_r_max_decimal",
+   "paper_ref": "eq:radii",
+   "statement": "p(r) < 0 at the decimal r_max (rounded down)",
+   "value": "-3.6461090094637234E-8",
+   "pass": true
+  }
+ ],
+ "output_files": {
+  "s5.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/rot/s5.pkl",
+   "sha256": "fbc98b7e4d3cb2b77135097778499f55c7358f30ad6f7e12a7ed2c592c28ac43",
+   "bytes": 568
+  }
+ },
+ "input_files": {
+  "ubar_T500.json": {
+   "path": "/u/spalasek/shrinking_torus_release2/data/rot/ubar_T500.json",
+   "sha256": "530118ccac83597594b23345a97aeff9d6314a3b495ca8853c612fb5b4144cfe",
+   "bytes": 33260
+  },
+  "s2_exact.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/rot/s2_exact.pkl",
+   "sha256": "e5940b8389d8a6847514bdeed0568e0219171713b93957bab6a9ec1259e4e922",
+   "bytes": 3436265
+  },
+  "s3_linear.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/rot/s3_linear.pkl",
+   "sha256": "919dae2cc4e46c9cee511da55eac5c1e33f4efe2e8970f06dc5f123e86686af4",
+   "bytes": 155798
+  },
+  "s4_z1.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/rot/s4_z1.pkl",
+   "sha256": "570ef85c80a7d372549fa1e1b373ec853102e6657f0e4dd4e89eccdece89de89",
+   "bytes": 755
+  }
+ },
+ "code_sha256": {
+  "check_all.py": "b7bf98e3098261625c47b41d8492ab449b2fabbd919e04be79995a7acd354a8f",
+  "columns.py": "623c4b6ffc9afa924e90def148fe60c9bcdd2d4e4e17da66d0e7a2289f74e1ba",
+  "exactlib.py": "5200cf1b075395fe027103ddcae2b583b47a128c6112d1d020b1402a3b1c261c",
+  "make_manifest.py": "306b4af229c8c3c2deb3aec52f802f5bc390347550acb8e5bbd0995435b8050f",
+  "rotlib.py": "37630e69c7ada0435b6e4fc9fc08ec0e5c7f6ab6761d938d2792795fcc49edab",
+  "step2_exact.py": "f6a89ed49cf370d51b3049eff6cdeaa58a4441a633234c0ea47fce543fb36431",
+  "step3_linear.py": "5faa812b2e5fa3017d4f5ed355fb178eec8b7995ecf0260323bac0eb641bcdab",
+  "step4_z1.py": "0d3d4aa3a97aea4e677ddb745bc22cd66dc170af560d300e52a008ccbc0c8aec",
+  "step5_radii.py": "9b120713827567510e2968aa557091f6c1deba21e924531b08aa17e94ae88aaa",
+  "step7_compare.py": "3d99c920c9c4ebf187f23649db2986838dedf48efad39ff5311ffefe0d5d48ae",
+  "run_chain.sh": "bd03b6649caa895056152bff8f159aa3f00b6cbbbfc341ba4ae70fce7a41efb5",
+  "run_rot.slurm": "27e42c74313f09a1c0f56b8e7b3c61f3ffce42d4ef5c5062bccdc7f9fb8af678"
+ },
+ "flint_versions": {
+  "flint": "3.6.0",
+  "python_flint": "0.9.0"
+ }
+}

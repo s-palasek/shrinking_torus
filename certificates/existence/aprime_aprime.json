@@ -1,0 +1,55 @@
+{
+ "readme": "Approximate inverse A' = diag(2^-S) Ahat of the existence proof (cap/exact/make_aprime.py), constructed from the floating-point matrix A_K by row-wise rounding to the grid 2^-S_r. Ahat_file: int64 n x n (.npy, row-major), rows = unknowns [W-modes, X3-modes, sigma], columns = residual components [W-modes, X3-modes, eta] (order of cap/rigorous/common.ThetaSet). S_file: int64 vector S_r. A' is the approximate inverse of the proof; A_K is not used afterwards. max_abs_rounding is a non-rigorous diagnostic (max |A_K 2^S - Ahat| in units of the grid). Provenance: input_files gives path, sha256 and size of every file read; output_files the same for the files written; code_sha256 the sha256 of every code file of cap/exact at run time.",
+ "n": 45813,
+ "BITS": 60,
+ "S_min": 57,
+ "S_max": 75,
+ "max_abs_Ahat": "1152894342728654336",
+ "max_abs_rounding": 0.5,
+ "checks": [
+  {
+   "name": "Ahat_small_fmpz",
+   "paper_ref": "eq:A",
+   "statement": "max |Ahat| <= 2^60 (int64, small fmpz)",
+   "value": "1152894342728654336",
+   "pass": true
+  }
+ ],
+ "seconds": 100.0,
+ "input_files": {
+  "s3_AK.npy": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/rig2/s3_AK.npy",
+   "sha256": "e8d1751f260fadcc48b6fbf3bc74f236d4b2776585818b48d6bbdc3121eeea05",
+   "bytes": 16790647880
+  }
+ },
+ "output_files": {
+  "aprime_Ahat.npy": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/exact/existence/aprime_Ahat.npy",
+   "sha256": "840069883a0cecc92e4aa80d2e62b093aacd66d013c21863f50f0ee2d31721aa",
+   "bytes": 16790647880
+  },
+  "aprime_S.npy": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/exact/existence/aprime_S.npy",
+   "sha256": "2947a839ad1452766fb6c3d17ede96dc98244ad4310424bd21c35916a695dbae",
+   "bytes": 366632
+  }
+ },
+ "code_sha256": {
+  "ex_step2.py": "13319e7e398593581e954e4b1da200b3bd2f3ab3f6584e0dc510a03b7326e3ac",
+  "ex_z0_tile.py": "18b282996f8c0bd1eabcc1c4a417f65fbaa110b0d448de72654c32fa3e4700a6",
+  "exdf.py": "238ff1b762e7ac07b11c1cd896d714377be1469f72f5db309865f224f4502857",
+  "exlin.py": "aa0853cb8772e43e4a9255f7bf314040dba33326ebff3f2bf5276d4b2688760a",
+  "flintmat.py": "5efcf938398634ae6d29fff0b51973c9e220cd13d4152902c88e53518823d8b1",
+  "kernel_int.py": "deb94793bdcf6252de031b43472aeba19fe14b7305e89ce0a88a37149c1b5eb5",
+  "make_aprime.py": "f117a41bfedf3aa14e8b0c63eb9392db5cda85dd10d73bbd25052ec3ffcf8276",
+  "prep_as.py": "d710fd4c28b394b08a08cbc5c10a3cce6bccdb1c8ab5fe24794050772dac383b",
+  "slurm/py.slurm": "f5ca8bd8ab941fe8aac425ae7ad347c8061178abe6ffd492667fa15e67c7e463",
+  "slurm/z0_tile.sh": "3fdd0bdce842893e787640c0851892f3a3ad72cc1a322f81b2c108ceaa1350af",
+  "test_kernel_int.py": "01962f424f802d6e88682bb15c78af6f65752555ff87c50ec09ec18d65bb5ae4",
+  "z1_cols.py": "01aaa85523b3edcb1bb4c757502b3b9b4a2b04cd81c5f47e6ef11ed33de6ad45",
+  "z1_final.py": "712fcd7373c6955a6d86e02d42fb3a90708dbb27df1ae0a4a440ef461ebfb205",
+  "z1_lib.py": "24a11c274b28f6de7552a0889979d633989d5f6bf52d4203f09a0d05b49fbc8c",
+  "z1_trigexact.py": "1710e7934bcaf4620af3a79ff76906508f0ed1b144ce9d1ae1513e3fff2e970e"
+ }
+}

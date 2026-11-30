@@ -1,0 +1,74 @@
+{
+ "Theta": 500,
+ "rho0": 400,
+ "rows": 3507,
+ "shell_columns": 738,
+ "c_sigma": "4.0964823077156410E-22",
+ "Z1_block_max": "0.014288735520967978",
+ "Z1_block_argmax": [
+  "w",
+  0,
+  461
+ ],
+ "Z1_shell_max": "0.031848431603905824",
+ "Z1_shell_argmax": [
+  "w",
+  0,
+  462
+ ],
+ "Z1_far": "0.046126373477524396",
+ "Z1": "0.046126373477524396",
+ "tau_upper": "0.92283305191954056",
+ "M_norm": [
+  "11.557549828403749",
+  "7.2198559381822788",
+  "17.154228541792687"
+ ],
+ "m_tail": [
+  "2.6480164602762967E-17",
+  "6.3432622029827412E-20",
+  "2.6970727074013151E-17"
+ ],
+ "seconds": 2.2,
+ "checks": [
+  {
+   "name": "rows",
+   "paper_ref": "sec:rot-computation",
+   "statement": "rows theta <= 3 Theta + rho0 = 1900: 3507",
+   "value": "3507",
+   "pass": true
+  },
+  {
+   "name": "shell_columns",
+   "paper_ref": "sec:rot-computation",
+   "statement": "shell columns Theta < theta <= Theta + rho0: 738",
+   "value": "738",
+   "pass": true
+  },
+  {
+   "name": "block_columns",
+   "paper_ref": "sec:rot-computation",
+   "statement": "block columns in K: 923",
+   "value": "923",
+   "pass": true
+  },
+  {
+   "name": "columns_in_C_rot",
+   "paper_ref": "sec:rot-computation",
+   "statement": "D e_j lies in C_rot for every computed column j (exact)",
+   "value": "exact",
+   "pass": true
+  },
+  {
+   "name": "Z1_lt_1",
+   "paper_ref": "thm:radii",
+   "statement": "Z1 < 1",
+   "value": "0.046126373477524396",
+   "pass": true
+  }
+ ],
+ "flint_versions": {
+  "flint": "3.6.0",
+  "python_flint": "0.9.0"
+ }
+}

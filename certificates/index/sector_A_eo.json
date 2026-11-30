@@ -1,0 +1,193 @@
+{
+ "readme": "Counting test of prop:count (paper, sec:index-computation) in one symmetry sector (index/s4_sectors.py). Basis c_x(k1 x) c_t(k2 t), k in the sector, k1^2 + sigma_bar k2^2 <= Omega^2 (Omega = K). nu = nu_s (dyadic), delta = delta_s, eps_hat = nu - delta (exact rationals; decimals rounded down for delta, up for eps_hat). count_upper = n_-(A^+(-nu_s)) (Rayleigh-Ritz), count_lower = n_-(A^-(nu_s)) (Schur), both certified by the dominance lemma applied to Y^T A Y evaluated in Arb ball arithmetic at prec_bits bits with F = 0; margin_*_lower is the exact lower endpoint of min_i(|T_ii| - sum_{j!=i}|T_ij|), rounded down. No floating-point error analysis is used; Y and nu_s come from binary64 computations and are arbitrary data for the proof. Y_files gives path, sha256 and size of the stored congruence matrices Y (float64 .npy, plus = A^+(-nu_s), minus = A^-(nu_s)); Y_source says whether they were computed in this run or read from such files. If passed: S_* restricted to the sector has exactly m eigenvalues below -delta, the eigenvalue 0 with multiplicity exactly z, and no other eigenvalue in [-delta, delta). float_crosscheck is NOT rigorous. Provenance: input_files gives path, sha256 and size of every file read; output_files the same for binary files written; code_sha256 the sha256 of every code file of the package index and of rigorous/exact.py, rigorous/common.py, hashed at run time; flint_versions the versions of FLINT and python-flint, required to be exactly 3.6.0 and 0.9.0.",
+ "sector": "A_eo",
+ "mulliken": "A2''",
+ "basis": {
+  "n_mod3": "0",
+  "x": "cos",
+  "t": "sin"
+ },
+ "multiplicity_in_full_problem": 1,
+ "m": 1,
+ "z": 0,
+ "K": 48,
+ "dim": 572,
+ "prec_bits": 200,
+ "eps": "0.00078119176879400995",
+ "eta": "1.6589414191808312E-10",
+ "Vtrig_l1": "106.45076594066222",
+ "nu": "31/64",
+ "delta_lower": "0.48359379049129254",
+ "eps_hat": "0.00078120950870745719",
+ "d_nu_plus_lower": "2197.0648590593377",
+ "d_lo": "2048",
+ "count_upper": 1,
+ "count_lower": 1,
+ "arb_dominance_upper": true,
+ "arb_dominance_lower": true,
+ "arb_rows_failing": [
+  0,
+  0
+ ],
+ "margin_upper_lower": "0.514474076460",
+ "margin_lower_lower": "1.48096097858",
+ "Y_files": {
+  "Y_A_eo_plus.npy": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/sectors/Y_A_eo_plus.npy",
+   "sha256": "bdf56cfba69eb1a87508d5885f18e7322c9dc5620002139b2e7dea3c2805a35d",
+   "bytes": 2617600
+  },
+  "Y_A_eo_minus.npy": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/sectors/Y_A_eo_minus.npy",
+   "sha256": "745d92883ac3a36e255c19f86ea13a4c952cddb9cb472e5ec5276ccd624b3c33",
+   "bytes": 2617600
+  }
+ },
+ "Y_source": "computed (LAPACK, scipy.linalg.eigh)",
+ "checks": [
+  {
+   "name": "nu_positive",
+   "paper_ref": "sec:index-computation",
+   "statement": "nu_s = 31/64 > 0 (dyadic)",
+   "value": "31/64",
+   "pass": true
+  },
+  {
+   "name": "delta_positive",
+   "paper_ref": "sec:index-computation",
+   "statement": "delta_s = (1-varpi) nu_s - eps_V - varpi |V_0|_1 > 0 (exact)",
+   "value": "0.48359379049129254",
+   "pass": true
+  },
+  {
+   "name": "eps_hat_identity",
+   "paper_ref": "eq:epshat",
+   "statement": "nu_s = delta_s + eps_hat(delta_s), eps_hat = (eps_V + varpi(|V_0|_1+delta))/(1-varpi)",
+   "value": "0.00078120950870745719",
+   "pass": true
+  },
+  {
+   "name": "d_condition",
+   "paper_ref": "prop:updown",
+   "statement": "0 < d = 2048 <= Omega^2 - |V_0|_1 - nu_s",
+   "value": "2197.0648590593377",
+   "pass": true
+  },
+  {
+   "name": "dominance_upper",
+   "paper_ref": "eq:dominance",
+   "statement": "Y^T A^+(-nu_s) Y strictly diagonally dominant in Arb (A2'')",
+   "value": "0.514474076460",
+   "pass": true
+  },
+  {
+   "name": "count_upper",
+   "paper_ref": "eq:tests",
+   "statement": "n_-(A^+(-nu_s)) = 1 >= m_s = 1 in A2''",
+   "value": 1,
+   "pass": true
+  },
+  {
+   "name": "dominance_lower",
+   "paper_ref": "eq:dominance",
+   "statement": "Y^T A^-(nu_s) Y strictly diagonally dominant in Arb (A2'')",
+   "value": "1.48096097858",
+   "pass": true
+  },
+  {
+   "name": "count_lower",
+   "paper_ref": "eq:tests",
+   "statement": "n_-(A^-(nu_s)) = 1 <= m_s + z_s = 1 in A2''",
+   "value": 1,
+   "pass": true
+  }
+ ],
+ "passed": true,
+ "float_crosscheck": {
+  "readme": "NOT rigorous: binary64 LAPACK eigenvalues of binary64 approximations of the same matrices.",
+  "float_count_upper": 1,
+  "float_count_lower": 1,
+  "float_counts_agree_with_arb": true,
+  "min_abs_eig_upper": 0.5144740764625862,
+  "min_abs_eig_lower": 1.4809609785995395,
+  "ritz_K_up_nu0_lowest": [
+   -0.9988490764625881,
+   1.965338620278061,
+   7.493476545551521,
+   8.034481428212096,
+   10.967426069812303,
+   15.462612456607784,
+   16.560166524022463,
+   24.450963055505287
+  ],
+  "schur_low_nu0_lowest": [
+   -0.998851021266503,
+   1.9653359785993152,
+   7.4934698736750915,
+   8.034479826624953,
+   10.967421447683114,
+   15.462603961722449,
+   16.56016060003684,
+   24.450947463577673
+  ],
+  "preflight_flat_K140": [
+   -0.9988504626781669,
+   1.9653367354692435,
+   7.4934717765630605,
+   8.034480283450852,
+   10.96742276259365,
+   15.462606368059426,
+   16.56016227741322,
+   24.450951848058445
+  ],
+  "max_abs_diff_lowest6_vs_preflight": 6.088548358818002e-06,
+  "preflight_counts": {
+   "n_negative": 1,
+   "n_zero": 0
+  },
+  "shift_choice": {
+   "c_s": 0.49942453823129407,
+   "theta_minus": -0.9988490764625881,
+   "theta_plus": 1.9653359785993152
+  }
+ },
+ "seconds": 8.363767623901367,
+ "input_files": {
+  "s2_exact.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/s2_exact.pkl",
+   "sha256": "c504ce60184ca3edf8fd6433b67eb2ff5b06d2ff51afe2454743b3723f9df27a",
+   "bytes": 19298459
+  },
+  "s3_eps.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/s3_eps.pkl",
+   "sha256": "687713101a22f460c0f173768d8028cfd88e18f2c5a1a8434f36eda5e14429a4",
+   "bytes": 6555
+  },
+  "spectrum_sigma.json": {
+   "path": "/u/spalasek/shrinking_torus_release2/data/index/spectrum_sigma.json",
+   "sha256": "5af076ec6b23dc43eeae71c6331e77dd5648a491f2dc3944ee7a3620267cf257",
+   "bytes": 30786
+  }
+ },
+ "code_sha256": {
+  "common_idx.py": "ed624bd440067c4a80deb724cbf915a5d44efdf9b0c49b9690bc71b367e17788",
+  "compare_old.py": "ca9fb347ac982f037df739231061d0665d2346cb55b171e5f938fb1908a23ddc",
+  "envinfo.py": "28337d37c8e92189942d1c433f83cf8aff63ce25e71953ef13e07c0ca22e787d",
+  "existence_cert.py": "1f2ebe175e8a8dc03c62962cee8f2ae06ded9137c56e371d90236a2a866841bb",
+  "fgeom.py": "2a14f0acdd7b9411114afedb92804dfe0d0ae38caced5d39aa4e44f5d3561186",
+  "s1_g.py": "2cb9ad5371415e82e75bbaeb2ea586474c2dc83d28ed74be0b8bf30598720e88",
+  "s2_exact.py": "4acf63bde5b19851b8a58c57414c451d67d9f71afcddc25e17706f9cfb020464",
+  "s3_eps.py": "addfd56f7bbd85c2656a3668d2e7e20fda2748aaa04d3d705ddcf1b4de1972b7",
+  "s4_sectors.py": "ab061ca0dc14e786e38e3b376fb9b28c66b642a2bb1133ed0d987e93e87c7529",
+  "s5_float_checks.py": "0d8cf069d3e81099afe68fbb2d2c675b195f5ea500f0e7aead55612ed2b85eaa",
+  "s6_final.py": "62b9d5f16b81d46ab9d4d1a7a3d7b7636f7eb9f8adb01b7f9004b6ae73662527",
+  "run.slurm": "f1861f7f416ba505c260eb27d258afa94367f15284aba023616094ea9b3ba335",
+  "submit_chain.sh": "ac393489f717e108ec826138ac2421e7faeb1a123f2a76e4cc13c8f492e6726c",
+  "../rigorous/exact.py": "1710e7934bcaf4620af3a79ff76906508f0ed1b144ce9d1ae1513e3fff2e970e",
+  "../rigorous/common.py": "421ed8f3f9bf5f63ede07255024c8a1f1e1400dc4935b1459573ae2f8e569efe"
+ },
+ "flint_versions": {
+  "flint": "3.6.0",
+  "python_flint": "0.9.0"
+ }
+}

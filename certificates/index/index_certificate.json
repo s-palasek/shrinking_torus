@@ -1,0 +1,320 @@
+{
+ "readme": "Final certificate of the Morse index and nullity of the shrinking torus Sigma = X_*(T) (index/s6_final.py). all_checks_passed is True iff in each of the six sectors A1', A2', A2'', A1'', E'_c, E''_c the counting test of prop:count passed, both inertias being certified by the dominance lemma applied to Y^T A Y in 200-bit Arb ball arithmetic (no floating-point error analysis), with one common eps_V, rho < 1 and varpi < 1 from s3_eps.json, whose inputs come from the existence certificate named in existence_certificate. Then index(L) = sum mult*m and dim ker L = sum mult*z, and ker L is spanned by the three rotation fields. The statements index and nullity are made only if all_checks_passed. arb_margin_* are rigorous lower bounds of min_i(|T_ii| - sum_{j!=i}|T_ij|). Provenance: input_files gives path, sha256 and size of every file read; output_files the same for binary files written; code_sha256 the sha256 of every code file of the package index and of rigorous/exact.py, rigorous/common.py, hashed at run time; flint_versions the versions of FLINT and python-flint, required to be exactly 3.6.0 and 0.9.0.",
+ "all_checks_passed": true,
+ "index": 10,
+ "nullity": 3,
+ "statement": "L = -Delta_Sigma + 1/2<X^T, grad> - (|A|^2 + 1/2) on L^2(Sigma, e^(-|X|^2/4) dA) has exactly 10 negative eigenvalues (with multiplicity) and kernel of dimension 3, spanned by <e_a x X, n>, a = 1,2,3.",
+ "existence_certificate": {
+  "dir": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence",
+  "format": "exact",
+  "source_keys": {
+   "ubar_sha256": [
+    "ex_radii.json:ubar_sha256"
+   ],
+   "r": [
+    "ex_radii.json:r_min"
+   ],
+   "tau": [
+    "ex_radii.json:tau"
+   ],
+   "vartheta": [
+    "ex_alpha.json:vartheta_hex",
+    "ex_radii.json:vartheta_hex"
+   ],
+   "b0": [
+    "ex_radii.json:b0",
+    "ex_s2.json:b0"
+   ],
+   "b1": [
+    "ex_radii.json:b1",
+    "ex_s2.json:b1"
+   ],
+   "b2": [
+    "ex_radii.json:b2",
+    "ex_s2.json:b2"
+   ],
+   "M0": [
+    "z1prep_prep.json:M_norm.0"
+   ],
+   "M1": [
+    "z1prep_prep.json:M_norm.1"
+   ],
+   "M2": [
+    "z1prep_prep.json:M_norm.2"
+   ],
+   "sqrt_sigma": [
+    "ex_radii.json:sqrt_sigma"
+   ],
+   "verified": [
+    [
+     "ex_radii.json:Z0_plus_Z1_lt_1",
+     true
+    ],
+    [
+     "ex_radii.json:verified",
+     true
+    ]
+   ],
+   "provisional": [
+    [
+     "ex_radii.json:Z1_provisional",
+     false
+    ],
+    [
+     "z1_z1.json:provisional",
+     false
+    ]
+   ]
+  },
+  "manifest_sha256": "aa61423c4a7e745775d34977605e554407755571d20a0caaad1ad24b73c5c052",
+  "files": {
+   "MANIFEST.json": "aa61423c4a7e745775d34977605e554407755571d20a0caaad1ad24b73c5c052",
+   "ex_alpha.json": "f092ba2dbf769a7af9669db78c52ddcf93ee0d82b225b8e1e377f98435888dad",
+   "ex_radii.json": "e7fa3fc3dc7d0bf7f51bee10414c5ddb4b71a51d0caf6cdc2a64475f574051c8",
+   "ex_s2.json": "911a1143352b46bfb1dd2c2fa12c48b5b1b5eaec8c8e9ffeba651c3fc54b90a7",
+   "ex_z0.json": "de6429e23011a68d6d629dc7d38c6d8fdf7a7f57964a1caa12fe47408601a065",
+   "z1_z1.json": "49f735a3f589919c8a7850f2bf11c748a9150888b97ad732c2d52909050ae6f2",
+   "z1prep_prep.json": "1c8175c8883f4a84a57c1344acd8bfbb2e14010d79d8a600b2914317b5eab4d0"
+  }
+ },
+ "existence_manifest_sha256": "aa61423c4a7e745775d34977605e554407755571d20a0caaad1ad24b73c5c052",
+ "eps": "0.00078119176879400994687",
+ "eps_parts": {
+  "eps1": "0.000055807022817243305635",
+  "eps2": "0.000056699870741062424197",
+  "eps3": "0.00062766521398735985252",
+  "eps4": "0.000041018341970793767465",
+  "t_V": "1.3192775505970518351E-9",
+  "eps_Delta": "0.0000031620019070930026211",
+  "rho": "4.4541053753877636743E-8"
+ },
+ "eta": "1.6589414191808311960E-10",
+ "K_V": 300,
+ "K_g": 200.0,
+ "sectors": {
+  "A_ee": {
+   "mulliken": "A1'",
+   "multiplicity": 1,
+   "dim": 589,
+   "K": 48,
+   "m": 3,
+   "z": 0,
+   "nu": "33/64",
+   "delta_lower": "0.51484379048610835",
+   "eps_hat": "0.00078120951389164913",
+   "d_lo": "2048",
+   "d_nu_plus_lower": "2197.0336090593377",
+   "count_upper_at_nu_minus": 3,
+   "count_lower_at_nu_plus": 3,
+   "arb_margin_upper_lower": "0.519437777627",
+   "arb_margin_lower_lower": "1.40465552183",
+   "passed": true
+  },
+  "A_oe": {
+   "mulliken": "A2'",
+   "multiplicity": 1,
+   "dim": 544,
+   "K": 48,
+   "m": 0,
+   "z": 1,
+   "nu": "31/8",
+   "delta_lower": "3.8742187899288077",
+   "eps_hat": "0.00078121007119228213",
+   "d_lo": "2048",
+   "d_nu_plus_lower": "2193.6742340593377",
+   "count_upper_at_nu_minus": 0,
+   "count_lower_at_nu_plus": 1,
+   "arb_margin_upper_lower": "3.87501363655",
+   "arb_margin_lower_lower": "3.87500504451",
+   "passed": true
+  },
+  "A_eo": {
+   "mulliken": "A2''",
+   "multiplicity": 1,
+   "dim": 572,
+   "K": 48,
+   "m": 1,
+   "z": 0,
+   "nu": "31/64",
+   "delta_lower": "0.48359379049129254",
+   "eps_hat": "0.00078120950870745719",
+   "d_lo": "2048",
+   "d_nu_plus_lower": "2197.0648590593377",
+   "count_upper_at_nu_minus": 1,
+   "count_lower_at_nu_plus": 1,
+   "arb_margin_upper_lower": "0.514474076460",
+   "arb_margin_lower_lower": "1.48096097858",
+   "passed": true
+  },
+  "A_oo": {
+   "mulliken": "A1''",
+   "multiplicity": 1,
+   "dim": 528,
+   "K": 48,
+   "m": 0,
+   "z": 0,
+   "nu": "4",
+   "delta_lower": "3.9992187899080709",
+   "eps_hat": "0.00078121009192904987",
+   "d_lo": "2048",
+   "d_nu_plus_lower": "2193.5492340593377",
+   "count_upper_at_nu_minus": 0,
+   "count_lower_at_nu_plus": 0,
+   "arb_margin_upper_lower": "12.0092747071",
+   "arb_margin_lower_lower": "4.00927462077",
+   "passed": true
+  },
+  "E_e": {
+   "mulliken": "E'_c",
+   "multiplicity": 2,
+   "dim": 1140,
+   "K": 48,
+   "m": 3,
+   "z": 0,
+   "nu": "7/64",
+   "delta_lower": "0.10859379055350284",
+   "eps_hat": "0.00078120944649715397",
+   "d_lo": "2048",
+   "d_nu_plus_lower": "2197.4398590593377",
+   "count_upper_at_nu_minus": 3,
+   "count_lower_at_nu_plus": 3,
+   "arb_margin_upper_lower": "0.132213776649",
+   "arb_margin_lower_lower": "0.350967281562",
+   "passed": true
+  },
+  "E_o": {
+   "mulliken": "E''_c",
+   "multiplicity": 2,
+   "dim": 1108,
+   "K": 48,
+   "m": 0,
+   "z": 1,
+   "nu": "23/16",
+   "delta_lower": "1.4367187903331746",
+   "eps_hat": "0.00078120966682531121",
+   "d_lo": "2048",
+   "d_nu_plus_lower": "2196.1117340593377",
+   "count_upper_at_nu_minus": 0,
+   "count_lower_at_nu_plus": 1,
+   "arb_margin_upper_lower": "1.43750144218",
+   "arb_margin_lower_lower": "1.43750058021",
+   "passed": true
+  }
+ },
+ "checks": [
+  {
+   "name": "sector_A_ee",
+   "paper_ref": "prop:count",
+   "statement": "counting test in A1': m_s = 3, z_s = 0 (n_-(A^+(-nu_s)) = 3, n_-(A^-(nu_s)) = 3)",
+   "value": [
+    3,
+    3
+   ],
+   "pass": true
+  },
+  {
+   "name": "sector_A_oe",
+   "paper_ref": "prop:count",
+   "statement": "counting test in A2': m_s = 0, z_s = 1 (n_-(A^+(-nu_s)) = 0, n_-(A^-(nu_s)) = 1)",
+   "value": [
+    0,
+    1
+   ],
+   "pass": true
+  },
+  {
+   "name": "sector_A_eo",
+   "paper_ref": "prop:count",
+   "statement": "counting test in A2'': m_s = 1, z_s = 0 (n_-(A^+(-nu_s)) = 1, n_-(A^-(nu_s)) = 1)",
+   "value": [
+    1,
+    1
+   ],
+   "pass": true
+  },
+  {
+   "name": "sector_A_oo",
+   "paper_ref": "prop:count",
+   "statement": "counting test in A1'': m_s = 0, z_s = 0 (n_-(A^+(-nu_s)) = 0, n_-(A^-(nu_s)) = 0)",
+   "value": [
+    0,
+    0
+   ],
+   "pass": true
+  },
+  {
+   "name": "sector_E_e",
+   "paper_ref": "prop:count",
+   "statement": "counting test in E'_c: m_s = 3, z_s = 0 (n_-(A^+(-nu_s)) = 3, n_-(A^-(nu_s)) = 3)",
+   "value": [
+    3,
+    3
+   ],
+   "pass": true
+  },
+  {
+   "name": "sector_E_o",
+   "paper_ref": "prop:count",
+   "statement": "counting test in E''_c: m_s = 0, z_s = 1 (n_-(A^+(-nu_s)) = 0, n_-(A^-(nu_s)) = 1)",
+   "value": [
+    0,
+    1
+   ],
+   "pass": true
+  },
+  {
+   "name": "common_eps",
+   "paper_ref": "prop:eps",
+   "statement": "all sectors use the same eps_V and varpi (from s3_eps)",
+   "value": [
+    "0.00078119176879400995"
+   ],
+   "pass": true
+  },
+  {
+   "name": "s3_checks",
+   "paper_ref": "lem:neumann, eq:varpi",
+   "statement": "all checks of s3 passed (rho < 1, varpi < 1, tau, b_j, existence verified)",
+   "value": [
+    "existence_verified",
+    "tau",
+    "b0_dominates_exact",
+    "b1_dominates_exact",
+    "b2_dominates_exact",
+    "sqrt_sigma_cert",
+    "rho_lt_1",
+    "varpi_lt_1"
+   ],
+   "pass": true
+  },
+  {
+   "name": "s2_checks",
+   "paper_ref": "eq:V0",
+   "statement": "all exact checks of s2 passed",
+   "value": [
+    "Vpoly_even_and_3_divides_a",
+    "g_symmetric",
+    "Vtrig_window"
+   ],
+   "pass": true
+  },
+  {
+   "name": "index",
+   "paper_ref": "thm:index",
+   "statement": "index(L) = 10",
+   "value": 10,
+   "pass": true
+  },
+  {
+   "name": "nullity",
+   "paper_ref": "thm:index",
+   "statement": "dim ker L = 3",
+   "value": 3,
+   "pass": true
+  }
+ ],
+ "flint_versions": {
+  "flint": "3.6.0",
+  "python_flint": "0.9.0"
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "readme": "Manifest of post/ written by shrinking_torus.verify: sha256 and size of every file of this directory (step JSONs and the logs of the steps). Each step JSON records its own inputs and code hashes. post/step7_entropy_comparison.json and post/rot_*.json are byte copies of files of rot/.",
+ "created": "2026-11-29 21:51:24 EST",
+ "files": {
+  "d3_post_quantities.json": {
+   "sha256": "3bcc4dd3691d770d9e75539ee966be3905b3b448a7d2ec00029ff0ab88803391",
+   "bytes": 5861
+  },
+  "d3_step6_postprocessing.json": {
+   "sha256": "fc64e2c71b64fc8ee4e68fedb2073d82c2533962267334aa1d30ab8178bcf3b9",
+   "bytes": 6148
+  },
+  "logs/post_d3.log": {
+   "sha256": "857a0f37b7de5fdc1c5ab849699695c49da5e373537362f799f31d74018ac7e7",
+   "bytes": 1729
+  },
+  "logs/rot_chain.log": {
+   "sha256": "748f66c41c0fe543eb43e212092f9577421e241f114ade5d90e5ee9e7604b4e5",
+   "bytes": 2619
+  },
+  "rot_post_quantities.json": {
+   "sha256": "493bc3bc7b839d03c3d006bf0e51f45e02d7a55b91aa93bc263c3e7574d2f169",
+   "bytes": 6371
+  },
+  "rot_step6_postprocessing.json": {
+   "sha256": "a17f46d61b828428695437194b673eea141c24134c2f1fe203b9768b4d6b16bb",
+   "bytes": 7528
+  },
+  "step7_entropy_comparison.json": {
+   "sha256": "673abe446b181763f2797bfba905ff60f2ff4da7f608f9b109a8255f71edd87e",
+   "bytes": 3646
+  }
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "readme": "Exact quantities for the displays of sec:post, lem:perturbation and sec:rot-computation (post/post.py). Upper bounds rounded up, lower bounds down (decimal strings, 17 digits unless stated); *_exact are exact rationals p/q. Wiener norms b0=|Xbar|_1, b1=|Xbar_x|_1, b2=|Xbar_t|_1, bxx=|Xbar_xx|_1, bxt=|Xbar_xt|_1 (sums over components). Quadrature on Nx x Nt nodes, strip half-width a: B_j = sum over components and modes of |coef of d_x^j Xbar| e^{a(p+n)}; M_E = e^{B0^2/4} B1^2 bounds |e^{-X.X/4} X_x.X_x| and M_J = B0^3 M_E bounds |(X1^3-3X1X2^2) e^{-X.X/4} X_x.X_x| when one variable lies in the strip |Im| <= a and the other is real; TW = 8 pi^2 [(e^{a Nx}-1)^-1 + (e^{a Nt}-1)^-1]; err_int_E = TW M_E, err_int_J = TW M_J bound the trapezoid errors of the integrals over T^2; err_E = err_int_E/(4 pi sigma_bar^{1/2}), err_J = err_int_J/sigma_bar^{1/2} those of E(Ubar), J3(Ubar). Perturbation (lem:perturbation): a0 = sup|Xbar|, a1 = sup|Xbar_x| bounds, delta = r0/vartheta, kappa, dE, dJ the two right-hand sides, dc = delta/(2(sigma_bar-delta)^{3/2}) >= |c_* - sigma_bar^{-1/2}|.",
+ "case": "d3",
+ "r0_used": {
+  "key": "r_min_exact",
+  "exact": [
+   "81948870190792571",
+   "10000000000000000000000000"
+  ],
+  "decimal_upper": "8.1948870190792571E-9",
+  "radii_certificate_r_min_checks": [
+   {
+    "name": "p_at_r_min",
+    "paper_ref": "eq:radii",
+    "statement": "p(r_min) < 0 at the published decimal r_min",
+    "value": "-7.4472035210294494E-13",
+    "pass": true
+   }
+  ],
+  "published_r_min": "8.1948870190792571E-9",
+  "r0_vs_published_r_min": "=",
+  "readme": "r0 equals the published decimal r_min = 8.1948870190792571E-9 of the radii certificate (read exactly from key r_min_exact); p(r_min) < 0 was verified there in exact arithmetic (see radii_certificate_r_min_checks)."
+ },
+ "wiener": {
+  "b0": "11.323986835030528",
+  "b1": "26.386846065403567",
+  "b2": "32.830007215475940",
+  "bxx": "205.60287694689499",
+  "bxt": "163.29843371900984"
+ },
+ "wiener_exact": {
+  "b0": "240834565200358407031727490398939326391/21267647932558653966460912964485513216",
+  "b1": "280593076084811802574205427024760635153/10633823966279326983230456482242756608",
+  "b2": "698217035082102553193235327509808917673/21267647932558653966460912964485513216",
+  "bxx": "546586200103467812188390502281390227395/2658455991569831745807614120560689152",
+  "bxt": "1736486798137082942544654672167011947449/10633823966279326983230456482242756608"
+ },
+ "grid": {
+  "L": [
+   4308,
+   3422
+  ],
+  "nodes": [
+   719,
+   1712
+  ],
+  "min_grid_lower": "0.40921518074233560",
+  "lip_Xx": "0.29985246436499905",
+  "max_grid_Xbar_x": "9.7655337879832630",
+  "max_grid_Xbar": "4.5844810012548478",
+  "lip_X": "0.049382340650493705"
+ },
+ "quadrature": {
+  "nodes": [
+   2304,
+   2048
+  ],
+  "fundamental_domain_nodes": [
+   385,
+   1025
+  ],
+  "a": "1/20",
+  "B0": [
+   "16.399530196788711",
+   "16.399530196788712"
+  ],
+  "B1": [
+   "81.573445790649798",
+   "81.573445790649799"
+  ],
+  "M_E": "1.05533E+33",
+  "M_J": "4.65458E+36",
+  "TW": [
+   "2.66462E-43",
+   "2.66463E-43"
+  ],
+  "err_int_E": "2.81205E-10",
+  "err_int_J": "0.00000124027",
+  "err_E": "2.08126E-11",
+  "err_J": "0.00000115354",
+  "trapezoid_integral_E_without_error": [
+   "25.030580938444868",
+   "25.030580938444869"
+  ],
+  "trapezoid_integral_J_without_error": [
+   "-22.819140744075529",
+   "-22.819140744075528"
+  ],
+  "E_Ubar": [
+   "1.8525734225301122",
+   "1.8525734225717381"
+  ],
+  "J3_Ubar": [
+   "-21.223337215086432",
+   "-21.223334907984778"
+  ]
+ },
+ "perturbation": {
+  "r0": "8.1948870190792571E-9",
+  "a0": "4.6338633419053416",
+  "a1": "10.065386252348263",
+  "delta": "1.9177956203093464E-10",
+  "kappa": "254.86375549776694",
+  "dE": "0.0000061027590152688339",
+  "dJ": "0.0095942812818184305",
+  "dc": "7.7146356318385666E-11",
+  "sigma_bar": "1.1560357696393732673 (lower, 20 digits)",
+  "sigma_bar_rsqrt": [
+   "0.93006727551938003513",
+   "0.93006727551938003514"
+  ],
+  "E_star": [
+   "1.8525673197710970",
+   "1.8525795253307534"
+  ],
+  "J3_star": [
+   "-21.232931496368250",
+   "-21.213740626702959"
+  ],
+  "c_star": [
+   "0.930067275442233",
+   "0.930067275596527"
+  ],
+  "min_Xstar_x_lower": "0.10936270818244953"
+ },
+ "checks": [
+  {
+   "name": "delta_lt_sigma_bar",
+   "paper_ref": "lem:perturbation",
+   "statement": "delta = r0/vartheta < sigma_bar (hypothesis of the lemma; then sigma_* > 0)",
+   "value": "1.9177956203093464E-10",
+   "pass": true
+  },
+  {
+   "name": "immersion",
+   "paper_ref": "tab:post",
+   "statement": "min |X*_x| >= min|Xbar_x| - r0 > 0",
+   "value": "0.10936270818244953",
+   "pass": true
+  },
+  {
+   "name": "entropy_lt_2",
+   "paper_ref": "eq:ball-enclosures",
+   "statement": "E(U*) < 2",
+   "value": [
+    "1.8525673197710970",
+    "1.8525795253307534"
+   ],
+   "pass": true
+  },
+  {
+   "name": "J3_nonzero",
+   "paper_ref": "eq:ball-enclosures",
+   "statement": "J3(U*) != 0",
+   "value": [
+    "-21.232931496368250",
+    "-21.213740626702959"
+   ],
+   "pass": true
+  }
+ ],
+ "input_files": {
+  "ubar": {
+   "path": "/u/spalasek/shrinking_torus_release2/data/existence/ubar_T250.json",
+   "sha256": "2d18bb2ec3276ef0db121a767498e854869f0b49e472d03f210860a31dce04f5",
+   "bytes": 1666990
+  },
+  "radii": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence/ex_radii.json",
+   "sha256": "e7fa3fc3dc7d0bf7f51bee10414c5ddb4b71a51d0caf6cdc2a64475f574051c8",
+   "bytes": 7381
+  }
+ },
+ "code_sha256": {
+  "post.py": "d909868d6a4285d5c43540172a819375ae8e9bf141f7cd9589c30ab64065fc3a",
+  "postlib.py": "d65e4a4a95f5e8f6baede9dbe8b967e68cd1656b5187ab838ebeadf82cd955dd",
+  "run_all.sh": "ab943652a7b0038d882544af95d47e1066d671e30b8136741a2db13d56ebf805",
+  "run_post.slurm": "7b08686e3a216f59cbbfcd358f67e8741b6aedaf3c636cf45623e3ed32adb4a6"
+ },
+ "flint_versions": {
+  "flint": "3.6.0",
+  "python_flint": "0.9.0"
+ }
+}

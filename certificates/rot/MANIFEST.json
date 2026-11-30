@@ -1,0 +1,156 @@
+{
+ "readme": "Certificate of the rotationally symmetric torus (paper sec:rot), float-free recertification (package rot, and package post for step 6). inputs: path (as given), sha256 and size of the input files; outputs: sha256 of the files copied here from the run directory; code: sha256 of the code files (*.py, *.sh, *.slurm) of the code directories, keyed by directory name; code_consistency: for every step JSON, the comparison of the code hashes it recorded at run time with these files (MATCH or MISMATCH; not_recorded lists code files the step did not hash); all_code_hashes_match: true iff every step JSON is present and MATCH. Steps 6 and 7 of this chain are also stored as post/rot_step6_postprocessing.json, post/rot_post_quantities.json and post/step7_entropy_comparison.json (byte copies).",
+ "created": "2026-11-29T21:46:57",
+ "run_dir": "/scratch/universal/spalasek/shrinking_torus/final_run2/rot",
+ "inputs": {
+  "ubar_T500.json": {
+   "path": "/u/spalasek/shrinking_torus_release2/data/rot/ubar_T500.json",
+   "sha256": "530118ccac83597594b23345a97aeff9d6314a3b495ca8853c612fb5b4144cfe",
+   "bytes": 33260
+  },
+  "s3_AK.npy": {
+   "path": "/u/spalasek/shrinking_torus_release2/data/rot/s3_AK.npy",
+   "sha256": "64ab50a2866cb11d688a0902b911050c89203caf9a8ec0a282ddd9c8336769eb",
+   "bytes": 6830336
+  },
+  "d3_step6_postprocessing.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/post/d3_step6_postprocessing.json",
+   "sha256": "fc64e2c71b64fc8ee4e68fedb2073d82c2533962267334aa1d30ab8178bcf3b9",
+   "bytes": 6148
+  }
+ },
+ "outputs": {
+  "step2_exact.json": {
+   "sha256": "62f139c08fef20df5ad4770becea1919ad7a7f534a5f12332d082c5ac46240d8",
+   "bytes": 4164
+  },
+  "step3_linear.json": {
+   "sha256": "f383f4d1a15e075fb7fd1e5efbe135e17981f945c351c4898dce86c8c9f689ba",
+   "bytes": 4707
+  },
+  "step4_z1.json": {
+   "sha256": "0907fcb6532f63f764593c749965e0889e9276b8a90781332af7fff522b88aa2",
+   "bytes": 4173
+  },
+  "step5_radii_certificate.json": {
+   "sha256": "0426be5e7f5b027b02f071cbfbff74669cb708d589259418a537954938796845",
+   "bytes": 6233
+  },
+  "step6_postprocessing.json": {
+   "sha256": "a17f46d61b828428695437194b673eea141c24134c2f1fe203b9768b4d6b16bb",
+   "bytes": 7528
+  },
+  "post_quantities.json": {
+   "sha256": "493bc3bc7b839d03c3d006bf0e51f45e02d7a55b91aa93bc263c3e7574d2f169",
+   "bytes": 6371
+  },
+  "step7_entropy_comparison.json": {
+   "sha256": "673abe446b181763f2797bfba905ff60f2ff4da7f608f9b109a8255f71edd87e",
+   "bytes": 3646
+  },
+  "s2_exact.pkl": {
+   "sha256": "e5940b8389d8a6847514bdeed0568e0219171713b93957bab6a9ec1259e4e922",
+   "bytes": 3436265
+  },
+  "s3_linear.pkl": {
+   "sha256": "919dae2cc4e46c9cee511da55eac5c1e33f4efe2e8970f06dc5f123e86686af4",
+   "bytes": 155798
+  },
+  "s4_z1.pkl": {
+   "sha256": "570ef85c80a7d372549fa1e1b373ec853102e6657f0e4dd4e89eccdece89de89",
+   "bytes": 755
+  },
+  "s5.pkl": {
+   "sha256": "fbc98b7e4d3cb2b77135097778499f55c7358f30ad6f7e12a7ed2c592c28ac43",
+   "bytes": 568
+  },
+  "log_step2.txt": {
+   "sha256": "4b0d4130389c8c43269a327deed85b695d765e10031243de2a013b5eb3086b6f",
+   "bytes": 1641
+  },
+  "log_step3.txt": {
+   "sha256": "2dffc7c3a6b738a09752563678b0236d41da671e41a3f0ae0e0cc643d1c2211a",
+   "bytes": 1884
+  },
+  "log_step4.txt": {
+   "sha256": "68d5c416995148d1bbad8a7d5b4cad48bb1a7ab43e39e84f46b2a9e193f8b98b",
+   "bytes": 1499
+  },
+  "log_step5.txt": {
+   "sha256": "67e59527678f1aed51b7ec24660c1a417b81d7ead2dae5ee71570a258553c154",
+   "bytes": 2838
+  },
+  "log_step6.txt": {
+   "sha256": "3ee9ddfebd82c350d615c4675879fd12bae654094529425bd4535c1ab8393cb6",
+   "bytes": 1036
+  },
+  "log_step7.txt": {
+   "sha256": "44e07a994818017eb75fae44223485513f1b39a342772d0abcbf839f1f87a418",
+   "bytes": 1259
+  }
+ },
+ "code": {
+  "rot/check_all.py": "b7bf98e3098261625c47b41d8492ab449b2fabbd919e04be79995a7acd354a8f",
+  "rot/columns.py": "623c4b6ffc9afa924e90def148fe60c9bcdd2d4e4e17da66d0e7a2289f74e1ba",
+  "rot/exactlib.py": "5200cf1b075395fe027103ddcae2b583b47a128c6112d1d020b1402a3b1c261c",
+  "rot/make_manifest.py": "306b4af229c8c3c2deb3aec52f802f5bc390347550acb8e5bbd0995435b8050f",
+  "rot/rotlib.py": "37630e69c7ada0435b6e4fc9fc08ec0e5c7f6ab6761d938d2792795fcc49edab",
+  "rot/run_chain.sh": "bd03b6649caa895056152bff8f159aa3f00b6cbbbfc341ba4ae70fce7a41efb5",
+  "rot/run_rot.slurm": "27e42c74313f09a1c0f56b8e7b3c61f3ffce42d4ef5c5062bccdc7f9fb8af678",
+  "rot/step2_exact.py": "f6a89ed49cf370d51b3049eff6cdeaa58a4441a633234c0ea47fce543fb36431",
+  "rot/step3_linear.py": "5faa812b2e5fa3017d4f5ed355fb178eec8b7995ecf0260323bac0eb641bcdab",
+  "rot/step4_z1.py": "0d3d4aa3a97aea4e677ddb745bc22cd66dc170af560d300e52a008ccbc0c8aec",
+  "rot/step5_radii.py": "9b120713827567510e2968aa557091f6c1deba21e924531b08aa17e94ae88aaa",
+  "rot/step7_compare.py": "3d99c920c9c4ebf187f23649db2986838dedf48efad39ff5311ffefe0d5d48ae",
+  "post/post.py": "d909868d6a4285d5c43540172a819375ae8e9bf141f7cd9589c30ab64065fc3a",
+  "post/postlib.py": "d65e4a4a95f5e8f6baede9dbe8b967e68cd1656b5187ab838ebeadf82cd955dd",
+  "post/run_all.sh": "ab943652a7b0038d882544af95d47e1066d671e30b8136741a2db13d56ebf805",
+  "post/run_post.slurm": "7b08686e3a216f59cbbfcd358f67e8741b6aedaf3c636cf45623e3ed32adb4a6"
+ },
+ "code_consistency": {
+  "step2_exact.json": {
+   "status": "MATCH",
+   "code_dir": "rot",
+   "not_recorded": [],
+   "detail": "all 12 recorded code hashes equal the files in rot"
+  },
+  "step3_linear.json": {
+   "status": "MATCH",
+   "code_dir": "rot",
+   "not_recorded": [],
+   "detail": "all 12 recorded code hashes equal the files in rot"
+  },
+  "step4_z1.json": {
+   "status": "MATCH",
+   "code_dir": "rot",
+   "not_recorded": [],
+   "detail": "all 12 recorded code hashes equal the files in rot"
+  },
+  "step5_radii_certificate.json": {
+   "status": "MATCH",
+   "code_dir": "rot",
+   "not_recorded": [],
+   "detail": "all 12 recorded code hashes equal the files in rot"
+  },
+  "step6_postprocessing.json": {
+   "status": "MATCH",
+   "code_dir": "post",
+   "not_recorded": [],
+   "detail": "all 4 recorded code hashes equal the files in post"
+  },
+  "post_quantities.json": {
+   "status": "MATCH",
+   "code_dir": "post",
+   "not_recorded": [],
+   "detail": "all 4 recorded code hashes equal the files in post"
+  },
+  "step7_entropy_comparison.json": {
+   "status": "MATCH",
+   "code_dir": "rot",
+   "not_recorded": [],
+   "detail": "all 12 recorded code hashes equal the files in rot"
+  }
+ },
+ "steps_without_code_record": [],
+ "all_code_hashes_match": true
+}

@@ -1,0 +1,178 @@
+{
+ "readme": "Exact quantities of the paper, sec:enclosure, at (Xbar, sigma_bar) and g (index/s2_exact.py). Each value is given as [lower, upper] decimal strings rounded outward from the exact rational (stored in the pickle). b0=|Xbar|_1, b1=|Xbar_x|_1, b2=|Xbar_t|_1, bxx, bxt, btt Wiener norms of second derivatives (sums over Cartesian components); nu0 = |N(Ubar)|_1; n2 = |N_2(Xbar)|_1; rho_bar = |1 - g|Xbar_x|^2|_1; gamma0 = |g|_1; gamma1, gamma_xx, gamma_xt, gamma_tt = max over components of |g Xbar_x|_1, |g Xbar_xx|_1, ...; pi1 = |g p1|_1, pi2 = |g p2|_1 (p1 = Xbar_x.Xbar_xx, p2 = Xbar_x.Xbar_xt); d_xt = |g|Xbar_xt|^2|_1, d_tt = |g|Xbar_tt|^2|_1, d2 = |g D2|_1; t_V = |V_poly - V_trig|_1; Vtrig_l1 = |V_trig|_1; V_trig = V_poly on theta <= K_V. V_poly is verified exactly to be even in x and t and supported on 3|a. Provenance: input_files gives path, sha256 and size of every file read; output_files the same for binary files written; code_sha256 the sha256 of every code file of the package index and of rigorous/exact.py, rigorous/common.py, hashed at run time; flint_versions the versions of FLINT and python-flint, required to be exactly 3.6.0 and 0.9.0.",
+ "ubar_sha256": "2d18bb2ec3276ef0db121a767498e854869f0b49e472d03f210860a31dce04f5",
+ "g_sha256": "c7d8f05774f352fc079552c5334f1545d25337c9fabadf02f094ba374734a740",
+ "K_V": 300,
+ "K_mat": 48,
+ "K_g": 200.0,
+ "Vpoly_extent": [
+  1396,
+  1300
+ ],
+ "Vtrig_extent": [
+  300,
+  280
+ ],
+ "Vtrig_nonzero": 87639,
+ "values": {
+  "b0": [
+   "11.323986835030527195",
+   "11.323986835030527196"
+  ],
+  "b1": [
+   "26.386846065403566082",
+   "26.386846065403566083"
+  ],
+  "b2": [
+   "32.830007215475939327",
+   "32.830007215475939328"
+  ],
+  "bxx": [
+   "205.60287694689498656",
+   "205.60287694689498657"
+  ],
+  "bxt": [
+   "163.29843371900983410",
+   "163.29843371900983411"
+  ],
+  "btt": [
+   "326.62451386858816018",
+   "326.62451386858816019"
+  ],
+  "nu0": [
+   "0.0000011806701297967317507",
+   "0.0000011806701297967317508"
+  ],
+  "n2": [
+   "320.41370251492043708",
+   "320.41370251492043709"
+  ],
+  "rho_bar": [
+   "1.6438787594761142858E-10",
+   "1.6438787594761142859E-10"
+  ],
+  "gamma0": [
+   "6.0585029581904363021",
+   "6.0585029581904363022"
+  ],
+  "gamma1": [
+   "2.7075825064913540274",
+   "2.7075825064913540275"
+  ],
+  "gamma_xx": [
+   "4.1543401011477921012",
+   "4.1543401011477921013"
+  ],
+  "gamma_xt": [
+   "3.1053522911834067112",
+   "3.1053522911834067113"
+  ],
+  "gamma_tt": [
+   "4.8580560549496101186",
+   "4.8580560549496101187"
+  ],
+  "pi1": [
+   "5.5123069931759123932",
+   "5.5123069931759123933"
+  ],
+  "pi2": [
+   "6.7083995687733216290",
+   "6.7083995687733216291"
+  ],
+  "d2": [
+   "261.62815504065348745",
+   "261.62815504065348746"
+  ],
+  "d_xt": [
+   "20.487715164062835232",
+   "20.487715164062835233"
+  ],
+  "d_tt": [
+   "137.31786359074631947",
+   "137.31786359074631948"
+  ],
+  "t_V": [
+   "1.3192775505970518350E-9",
+   "1.3192775505970518351E-9"
+  ],
+  "Vtrig_l1": [
+   "106.45076594066221609",
+   "106.45076594066221610"
+  ],
+  "Vpoly_l1": [
+   "106.45076594198149364",
+   "106.45076594198149365"
+  ],
+  "Vtrig_mean": [
+   "-3.4489662279041002855",
+   "-3.4489662279041002854"
+  ]
+ },
+ "checks": [
+  {
+   "name": "Vpoly_even_and_3_divides_a",
+   "paper_ref": "eq:V0",
+   "statement": "V_pol is even in x and t and its Fourier coefficients vanish unless 3 | k_1 (exact; the step aborts otherwise)",
+   "value": true,
+   "pass": true
+  },
+  {
+   "name": "g_symmetric",
+   "paper_ref": "sec:index-computation",
+   "statement": "g is even in x and t (exact)",
+   "value": true,
+   "pass": true
+  },
+  {
+   "name": "Vtrig_window",
+   "paper_ref": "eq:V0",
+   "statement": "the cropped window contains every mode with theta_k <= Theta_V (exact)",
+   "value": [
+    300,
+    280
+   ],
+   "pass": true
+  }
+ ],
+ "seconds": 220.86389207839966,
+ "output_files": {
+  "s2_exact.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/s2_exact.pkl",
+   "sha256": "c504ce60184ca3edf8fd6433b67eb2ff5b06d2ff51afe2454743b3723f9df27a",
+   "bytes": 19298459
+  }
+ },
+ "input_files": {
+  "ubar_T250.json": {
+   "path": "/u/spalasek/shrinking_torus_release2/data/existence/ubar_T250.json",
+   "sha256": "2d18bb2ec3276ef0db121a767498e854869f0b49e472d03f210860a31dce04f5",
+   "bytes": 1666990
+  },
+  "g_K200.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/index_run/g_K200.json",
+   "sha256": "c7d8f05774f352fc079552c5334f1545d25337c9fabadf02f094ba374734a740",
+   "bytes": 358601
+  }
+ },
+ "code_sha256": {
+  "common_idx.py": "ed624bd440067c4a80deb724cbf915a5d44efdf9b0c49b9690bc71b367e17788",
+  "compare_old.py": "ca9fb347ac982f037df739231061d0665d2346cb55b171e5f938fb1908a23ddc",
+  "envinfo.py": "28337d37c8e92189942d1c433f83cf8aff63ce25e71953ef13e07c0ca22e787d",
+  "existence_cert.py": "1f2ebe175e8a8dc03c62962cee8f2ae06ded9137c56e371d90236a2a866841bb",
+  "fgeom.py": "2a14f0acdd7b9411114afedb92804dfe0d0ae38caced5d39aa4e44f5d3561186",
+  "s1_g.py": "2cb9ad5371415e82e75bbaeb2ea586474c2dc83d28ed74be0b8bf30598720e88",
+  "s2_exact.py": "4acf63bde5b19851b8a58c57414c451d67d9f71afcddc25e17706f9cfb020464",
+  "s3_eps.py": "addfd56f7bbd85c2656a3668d2e7e20fda2748aaa04d3d705ddcf1b4de1972b7",
+  "s4_sectors.py": "ab061ca0dc14e786e38e3b376fb9b28c66b642a2bb1133ed0d987e93e87c7529",
+  "s5_float_checks.py": "0d8cf069d3e81099afe68fbb2d2c675b195f5ea500f0e7aead55612ed2b85eaa",
+  "s6_final.py": "62b9d5f16b81d46ab9d4d1a7a3d7b7636f7eb9f8adb01b7f9004b6ae73662527",
+  "run.slurm": "f1861f7f416ba505c260eb27d258afa94367f15284aba023616094ea9b3ba335",
+  "submit_chain.sh": "ac393489f717e108ec826138ac2421e7faeb1a123f2a76e4cc13c8f492e6726c",
+  "../rigorous/exact.py": "1710e7934bcaf4620af3a79ff76906508f0ed1b144ce9d1ae1513e3fff2e970e",
+  "../rigorous/common.py": "421ed8f3f9bf5f63ede07255024c8a1f1e1400dc4935b1459573ae2f8e569efe"
+ },
+ "flint_versions": {
+  "flint": "3.6.0",
+  "python_flint": "0.9.0"
+ }
+}

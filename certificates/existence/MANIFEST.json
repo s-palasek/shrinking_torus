@@ -1,0 +1,369 @@
+{
+ "readme": "Manifest of the float-free existence certificate (make_manifest_exact.py). run_files: path, sha256 and size of every file of the run directory (Ubar, A' = aprime_Ahat.npy with aprime_S.npy, the exact pickles, tile data, result JSONs); certificates: the same for the files of this directory, which are byte copies of the run JSONs; code_sha256: every code file of the existence code directory at manifest time. The proof uses A' only through (Ahat, S) identified by their sha256.",
+ "created": "2026-11-29 21:45:12 EST",
+ "run_dir": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run",
+ "ubar_T250_json": "2d18bb2ec3276ef0db121a767498e854869f0b49e472d03f210860a31dce04f5",
+ "run_files": {
+  "aprime_Ahat.npy": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/aprime_Ahat.npy",
+   "sha256": "840069883a0cecc92e4aa80d2e62b093aacd66d013c21863f50f0ee2d31721aa",
+   "bytes": 16790647880
+  },
+  "aprime_S.npy": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/aprime_S.npy",
+   "sha256": "2947a839ad1452766fb6c3d17ede96dc98244ad4310424bd21c35916a695dbae",
+   "bytes": 366632
+  },
+  "aprime_aprime.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/aprime_aprime.json",
+   "sha256": "c9fc00eeb46fba15f30a6834e2fe9b40c9ee4f6b952724f82cf2649be00dce8d",
+   "bytes": 3068
+  },
+  "ex_alpha.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/ex_alpha.json",
+   "sha256": "f092ba2dbf769a7af9669db78c52ddcf93ee0d82b225b8e1e377f98435888dad",
+   "bytes": 6486
+  },
+  "ex_alpha.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/ex_alpha.pkl",
+   "sha256": "3362672995a67d18837dfa50b67f4cb8d4b504ae6db85fae0426b5f7eeca829a",
+   "bytes": 4813657
+  },
+  "ex_radii.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/ex_radii.json",
+   "sha256": "e7fa3fc3dc7d0bf7f51bee10414c5ddb4b71a51d0caf6cdc2a64475f574051c8",
+   "bytes": 7381
+  },
+  "ex_radii.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/ex_radii.pkl",
+   "sha256": "4c5fd6fc5ae10e72f5c1109129189f4d884092d768216a7f06e51df3787370bb",
+   "bytes": 575
+  },
+  "ex_s2.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/ex_s2.json",
+   "sha256": "911a1143352b46bfb1dd2c2fa12c48b5b1b5eaec8c8e9ffeba651c3fc54b90a7",
+   "bytes": 4216
+  },
+  "ex_s2.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/ex_s2.pkl",
+   "sha256": "a667ef46a19a438043458dab611cc49cf9758253bfac16559fbf92fea6cb3ffe",
+   "bytes": 50688067
+  },
+  "ex_z0.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/ex_z0.json",
+   "sha256": "de6429e23011a68d6d629dc7d38c6d8fdf7a7f57964a1caa12fe47408601a065",
+   "bytes": 9315
+  },
+  "ex_z0.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/ex_z0.pkl",
+   "sha256": "53599d0e66c5380361046c2c54440125c4766c8f6ca15718fd70d746fe7d83ea",
+   "bytes": 535
+  },
+  "ubar_T250.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/ubar_T250.json",
+   "sha256": "2d18bb2ec3276ef0db121a767498e854869f0b49e472d03f210860a31dce04f5",
+   "bytes": 1666990
+  },
+  "z0tiles/z0tile_00.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_00.json",
+   "sha256": "5e608f44ddf647c35a9eac281376276a4f9aded2c5ca86ee290c830545b51abd",
+   "bytes": 7615
+  },
+  "z0tiles/z0tile_00.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_00.pkl",
+   "sha256": "6b4ee22ec51306a80eee5bbe706d88dee844657bb7797bda484d64152b201b61",
+   "bytes": 2152483
+  },
+  "z0tiles/z0tile_01.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_01.json",
+   "sha256": "555b50fe797c3353e4740dd79ca1d3f326ad7f34a1d0188944357dcea827a190",
+   "bytes": 7621
+  },
+  "z0tiles/z0tile_01.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_01.pkl",
+   "sha256": "c271602ec9173f22a2eaeb97da3e320384c3cee6d36741ea5403b282ee16ff8a",
+   "bytes": 2160285
+  },
+  "z0tiles/z0tile_02.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_02.json",
+   "sha256": "b877709c0a1c94a3caa9b2f3f5c0818fb39b7a40f92019f08a0e538a3add63e3",
+   "bytes": 7623
+  },
+  "z0tiles/z0tile_02.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_02.pkl",
+   "sha256": "16859cbfa567464846cb777bd7f567da7f2f2b8570b6f8e2fb1c3e578d037171",
+   "bytes": 2137268
+  },
+  "z0tiles/z0tile_03.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_03.json",
+   "sha256": "368a9235129469f339cb16e39b1492d87dd886c1757664a900db65b2afccd5bd",
+   "bytes": 7626
+  },
+  "z0tiles/z0tile_03.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_03.pkl",
+   "sha256": "b7ce5fd1d4fb79915295f077c04eba4fd22b9879381404e4de95e53a91195b11",
+   "bytes": 2142951
+  },
+  "z0tiles/z0tile_04.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_04.json",
+   "sha256": "53aec5e9093c75baaf54c8a90d17b01d2a7723856242117731593343a2cb9adf",
+   "bytes": 7625
+  },
+  "z0tiles/z0tile_04.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_04.pkl",
+   "sha256": "1d7327249af4aa3c1f9ffefc3b5636b2f82741667aeac3de4b8c162f17359238",
+   "bytes": 2141914
+  },
+  "z0tiles/z0tile_05.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_05.json",
+   "sha256": "1b8781429ee19e33c3d9e2c1d8fa19cf53f12afdb2c949fdc94cd0912e8ef53b",
+   "bytes": 7626
+  },
+  "z0tiles/z0tile_05.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_05.pkl",
+   "sha256": "98a009b003fd3c6e26162e2d6599fc2935fd1507077adef9680f4c7656e3d0e6",
+   "bytes": 2131980
+  },
+  "z0tiles/z0tile_06.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_06.json",
+   "sha256": "44b47ec20a7c9d905797ac9a15fe4202d53f3571742f22f5479f49b4c4262099",
+   "bytes": 7625
+  },
+  "z0tiles/z0tile_06.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_06.pkl",
+   "sha256": "2c882c6fe08e607010dfffd788609ecc17bf8a9fc61f18fef7af5fcfda54e15b",
+   "bytes": 2111625
+  },
+  "z0tiles/z0tile_07.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_07.json",
+   "sha256": "3c41b36ba2073146660351e05120eba1b23b64ccb680f62b4bee57e7909b56a7",
+   "bytes": 7626
+  },
+  "z0tiles/z0tile_07.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_07.pkl",
+   "sha256": "21392cef82a8e590c416f8d6f9449bd0cdc97b66e7619b9ca0866343dc10de26",
+   "bytes": 2186235
+  },
+  "z0tiles/z0tile_08.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_08.json",
+   "sha256": "5b78da05bbf093e7b090af1d386f3d6dd2fa1dcc0fe21a022cc8fa1517b26ada",
+   "bytes": 7626
+  },
+  "z0tiles/z0tile_08.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_08.pkl",
+   "sha256": "df9fa7429dc4c534431d9695b4eeaab26b894573a9e3516dc3a8e183c2e8156e",
+   "bytes": 2138902
+  },
+  "z0tiles/z0tile_09.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_09.json",
+   "sha256": "21021f45d1a218f052ba747d789c5ad5972d311f462af429dce13bdaef3d064e",
+   "bytes": 7626
+  },
+  "z0tiles/z0tile_09.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_09.pkl",
+   "sha256": "8accec38d35a621f65d8a713d7dbe207020dae05c5aad5e27df08f2b02dc7d0e",
+   "bytes": 2151552
+  },
+  "z0tiles/z0tile_10.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_10.json",
+   "sha256": "32ce2627282e1b5bbedad8d55f040693a866c09a23526bfce5a41ebae4558948",
+   "bytes": 7626
+  },
+  "z0tiles/z0tile_10.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_10.pkl",
+   "sha256": "89f92c2ebb4fbfecfb3c1e0fef557a8d04cd2ab490e7c9874193c3103f428e24",
+   "bytes": 2128711
+  },
+  "z0tiles/z0tile_11.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_11.json",
+   "sha256": "a019be815781220ef378a34f9f1d15d79203fa212a15c0af313669391c9c111a",
+   "bytes": 7614
+  },
+  "z0tiles/z0tile_11.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z0tiles/z0tile_11.pkl",
+   "sha256": "39cd9cf1cfd02ae4e8853f4c9ebe61a6d3882a534f51b482bd90a6b3f1b5bebb",
+   "bytes": 2130493
+  },
+  "z1_z1.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z1_z1.json",
+   "sha256": "49f735a3f589919c8a7850f2bf11c748a9150888b97ad732c2d52909050ae6f2",
+   "bytes": 8625
+  },
+  "z1_z1.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z1_z1.pkl",
+   "sha256": "3a591a2b7501186ce392d28ff1255db7a95a878811c6de386c8a6eed87786f6e",
+   "bytes": 515
+  },
+  "z1cols/cols_000.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z1cols/cols_000.json",
+   "sha256": "033d96848f77e8c441331cae1989189f094c0fffd6daceae7e44ff4a2cdf5c45",
+   "bytes": 3409
+  },
+  "z1cols/cols_000.npz": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z1cols/cols_000.npz",
+   "sha256": "6b839bbe54a04837f494542a97ad05dbd9b9420b4e915dfc58bef30c6e78c6fb",
+   "bytes": 532218
+  },
+  "z1cols/cols_001.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z1cols/cols_001.json",
+   "sha256": "87d8a3b75c1b4fdb2b8c2fbfab4ccc4fbe92d0a92f373a93fe3fb131ae901ebd",
+   "bytes": 3409
+  },
+  "z1cols/cols_001.npz": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z1cols/cols_001.npz",
+   "sha256": "3cccfe9f8b07ff28737815a5820d3f7ad700000b8ac3d58f0bd75f6a128dae77",
+   "bytes": 532218
+  },
+  "z1cols/cols_002.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z1cols/cols_002.json",
+   "sha256": "e2f8b3d2c4dc42bd16409074bd3d989aef15848d4c5884c768b708bdfa59f9e4",
+   "bytes": 3409
+  },
+  "z1cols/cols_002.npz": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z1cols/cols_002.npz",
+   "sha256": "c22e0ab92e37559dd15298d8989da1019ef836dedbee284844b6de7e63a5b70d",
+   "bytes": 532186
+  },
+  "z1cols/cols_003.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z1cols/cols_003.json",
+   "sha256": "4cd6204d5c398a2a1f9c6e32f82f3426103b6313e45776b98fcd2a6387c04de5",
+   "bytes": 3409
+  },
+  "z1cols/cols_003.npz": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z1cols/cols_003.npz",
+   "sha256": "a35f653ce80c1fb707856814606e32145c4dd6465a186a10bad7047f4a77530b",
+   "bytes": 532186
+  },
+  "z1cols/cols_004.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z1cols/cols_004.json",
+   "sha256": "08a4c83bb0edd626cd45954f0d85301a338306e0559a0357ff3844448d228f85",
+   "bytes": 3409
+  },
+  "z1cols/cols_004.npz": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z1cols/cols_004.npz",
+   "sha256": "a3eb1f3eef3f9420bef2e538e6edbdedd93e86adbd817bb9be4323671eadd38f",
+   "bytes": 532186
+  },
+  "z1cols/cols_005.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z1cols/cols_005.json",
+   "sha256": "595cb60a953f70402cc1f9155d885eded1754ccbaf90f2beecf07b4061ab3964",
+   "bytes": 3409
+  },
+  "z1cols/cols_005.npz": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z1cols/cols_005.npz",
+   "sha256": "cc39b4a9ea11775a5f43cd0c084bbe10c2e28257b2adecfc198ccb42c8f09f89",
+   "bytes": 532186
+  },
+  "z1cols/cols_006.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z1cols/cols_006.json",
+   "sha256": "b9faa1b720303742dd18105b91b86b565264a61f6cbfe202b393a69946e9aff4",
+   "bytes": 3409
+  },
+  "z1cols/cols_006.npz": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z1cols/cols_006.npz",
+   "sha256": "83a7ff38877e62760e82f82000b1e1b7aac679501ba39f0b869f89b0f76eb6a7",
+   "bytes": 532186
+  },
+  "z1cols/cols_007.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z1cols/cols_007.json",
+   "sha256": "a8ee88a252162503b1dc6aefae529b5c4f5f7d2949e31a4eafc84dd298cb1d87",
+   "bytes": 3409
+  },
+  "z1cols/cols_007.npz": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z1cols/cols_007.npz",
+   "sha256": "54d6148eee1fbb67cef4b72a211ae72125a4ed91f4f2624f337e9076c53e167b",
+   "bytes": 532186
+  },
+  "z1cols/cols_008.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z1cols/cols_008.json",
+   "sha256": "be93844d363d50b189127df826fe2261972469a441c7bf63a8c69d7c06353eb4",
+   "bytes": 3409
+  },
+  "z1cols/cols_008.npz": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z1cols/cols_008.npz",
+   "sha256": "261183b8511a463b9b83f2c7c522fa33f01d311c7966b76a87be84ff139343f0",
+   "bytes": 532186
+  },
+  "z1prep_As.npz": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z1prep_As.npz",
+   "sha256": "37bb380d5f61679049cc0c86d481d9c91da480c87be5575064224246e60d9ffa",
+   "bytes": 106937217
+  },
+  "z1prep_exact.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z1prep_exact.pkl",
+   "sha256": "6d81fd12ca9a98ea457a9907a28c460f8740f36bad2fd1f711ef7055fb8f5cee",
+   "bytes": 139181761
+  },
+  "z1prep_prep.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/z1prep_prep.json",
+   "sha256": "1c8175c8883f4a84a57c1344acd8bfbb2e14010d79d8a600b2914317b5eab4d0",
+   "bytes": 4534
+  }
+ },
+ "certificates": {
+  "ubar_T250.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence/ubar_T250.json",
+   "sha256": "2d18bb2ec3276ef0db121a767498e854869f0b49e472d03f210860a31dce04f5",
+   "bytes": 1666990
+  },
+  "aprime_aprime.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence/aprime_aprime.json",
+   "sha256": "c9fc00eeb46fba15f30a6834e2fe9b40c9ee4f6b952724f82cf2649be00dce8d",
+   "bytes": 3068
+  },
+  "ex_alpha.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence/ex_alpha.json",
+   "sha256": "f092ba2dbf769a7af9669db78c52ddcf93ee0d82b225b8e1e377f98435888dad",
+   "bytes": 6486
+  },
+  "ex_radii.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence/ex_radii.json",
+   "sha256": "e7fa3fc3dc7d0bf7f51bee10414c5ddb4b71a51d0caf6cdc2a64475f574051c8",
+   "bytes": 7381
+  },
+  "ex_s2.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence/ex_s2.json",
+   "sha256": "911a1143352b46bfb1dd2c2fa12c48b5b1b5eaec8c8e9ffeba651c3fc54b90a7",
+   "bytes": 4216
+  },
+  "ex_z0.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence/ex_z0.json",
+   "sha256": "de6429e23011a68d6d629dc7d38c6d8fdf7a7f57964a1caa12fe47408601a065",
+   "bytes": 9315
+  },
+  "z1_z1.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence/z1_z1.json",
+   "sha256": "49f735a3f589919c8a7850f2bf11c748a9150888b97ad732c2d52909050ae6f2",
+   "bytes": 8625
+  },
+  "z1prep_prep.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence/z1prep_prep.json",
+   "sha256": "1c8175c8883f4a84a57c1344acd8bfbb2e14010d79d8a600b2914317b5eab4d0",
+   "bytes": 4534
+  }
+ },
+ "code_sha256": {
+  "ex_alpha.py": "5f75cf92d6bcfce156018baaaf7a80fd4e0212fbedfa74144e9962a1c8a518d9",
+  "ex_radii.py": "e823ee9cb5f2e56453f9ee4f03169b246f924e8355816d6c66ddab708d7fb7c0",
+  "ex_step2.py": "0bae93a1b385739cc8fa398632ff1a22caa362a28590088a998ef7453a5f8cd5",
+  "ex_z0_reduce.py": "42c129459d0c77c9756b51a53649d365677e02fdf8a3fbf5eaf098a91b845242",
+  "ex_z0_tile.py": "6b845c5ec387829489b10f64d9afae5174902b42dfced89482c544c1367e083d",
+  "exdf.py": "c39754e3c6c2721e19e941dba9d4ec2708ea543ba5f7aed1cc0d4391615c5c9d",
+  "exlin.py": "41e7440c89b633abebda9e867cb453239ec909d979039ba6482913e71e4ef3a7",
+  "flintmat.py": "6d6e6ed4ebe74596e4f7a838dc69ace0ede74f419b0e9f3c6e2822705c503e7c",
+  "kernel_int.py": "8a2831280afff276c53e8df0d6de03c675d4569aee0a90c89d13786567632cb0",
+  "make_ak_float.py": "9a68769c1a20316401f89e1a64b1349e18f5cfdd35a7fdd2479c231859ff4c7b",
+  "make_aprime.py": "bb8ef264fa0700bfffa9e292cd63053b0f6e3b7b82d909feb4bc0790b53d5bd1",
+  "make_manifest_exact.py": "d62404e66da103548c7e7e9268548aae07d78d08c3b23dbac40fa4c7e4937f18",
+  "prep_as.py": "061b9b5d1b7053dc193e55f5f5e1f5d18cea727b8043cc4a0694e9031e100a90",
+  "slurm/py.slurm": "bcde6d802e2b739ca7213b19fe87cee194f0bcb5bd7a844e9092f0500c16b890",
+  "slurm/z0_tile.sh": "30b7de410208eb6deef868291f225a9a90a6d29faea10025f7bb30397c3837e5",
+  "test_kernel_cols.py": "c20d5796c5b05857d16910081f7d52eaa04486f5b0e4937da53c827d64e821cf",
+  "test_kernel_int.py": "f7134cfc9084a6b5ba93005d342142f6f6375861d5872f171f13d11331577117",
+  "z1_cols.py": "dee05616f811623a9fcfddae1fa93ef35a313881108641b126a13c8eba1174b3",
+  "z1_final.py": "9e526f18509fbbeda1ae838678ed717f80ef0d0512231089a7b31dad31488a65",
+  "z1_lib.py": "93cf9b203b7d442bb42b87d77dfb5516a02e640f805d973dbeb46500b900335b",
+  "z1_run.slurm": "020059845add31a1cb0f34984bb00e50b9948587336f32e6e31e1beada16c7f6",
+  "z1_trigexact.py": "ec18669762496b6be22bf57759d116793ae39bdbcc92ba2dcf8329f6f43cb7a4"
+ }
+}

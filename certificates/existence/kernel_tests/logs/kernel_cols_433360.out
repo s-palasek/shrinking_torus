@@ -1,0 +1,11 @@
+node polar03.math.princeton.edu.private start Mon Nov 30 07:03:23 AM EST 2026
+{'kind': 'block', 'col': [0, 1, 0], 'equal': True, 'value': '22689397923741591'} 21.0
+{'kind': 'block', 'col': [0, 1, 1], 'equal': True, 'value': '22823013888758529'} 22.3
+{'kind': 'block', 'col': [1, 249, 20], 'equal': True, 'value': '269019093894756990783890551'} 23.5
+{'kind': 'block', 'col': [0, 136, 137], 'equal': True, 'value': '4212415231821740346040853'} 24.9
+{'kind': 'shell', 'col': [0, 1, 233], 'equal': True, 'value': '1368794397253777983282671853'} 26.4
+{'kind': 'shell', 'col': [0, 41, 313], 'equal': True, 'value': '1286634970441015150893999295'} 27.9
+{'kind': 'shell', 'col': [1, 447, 48], 'equal': True, 'value': '575773127352646619546017286'} 29.2
+{'kind': 'shell', 'col': [1, 132, 328], 'equal': True, 'value': '1222713576043376391033775481'} 30.6
+all_ok True
+end Mon Nov 30 07:03:54 AM EST 2026

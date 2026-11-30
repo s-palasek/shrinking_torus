@@ -1,0 +1,49 @@
+{
+ "F_rot": [
+  "1.8512166716771601",
+  "1.8512166716872252"
+ ],
+ "F_Sigma_D3": [
+  "1.8525673197710970",
+  "1.8525795253307534"
+ ],
+ "F_rot_hi_lt_F_Sigma_lo": true,
+ "certified_gap_lower": "0.0013506480838718",
+ "certified_gap_upper": "0.0013628536535933",
+ "rot_ubar_sha256": "530118ccac83597594b23345a97aeff9d6314a3b495ca8853c612fb5b4144cfe",
+ "d3_ubar_sha256": "2d18bb2ec3276ef0db121a767498e854869f0b49e472d03f210860a31dce04f5",
+ "checks": [
+  {
+   "name": "rot_entropy_lt_D3",
+   "paper_ref": "thm:rot",
+   "statement": "E(U_rot) upper bound < E(U_*) lower bound (lambda(Sigma_rot) < lambda(Sigma))",
+   "value": "0.0013506480838718",
+   "pass": true
+  },
+  {
+   "name": "rot_entropy_lt_2",
+   "paper_ref": "lem:embedded",
+   "statement": "E(U_rot) < 2",
+   "value": "1.8512166716872252",
+   "pass": true
+  },
+  {
+   "name": "gap_lower_display",
+   "paper_ref": "sec:rot",
+   "statement": "lambda(Sigma) - lambda(Sigma_rot) > 1.35064e-3",
+   "value": "0.0013506480838718",
+   "pass": true
+  },
+  {
+   "name": "gap_upper_display",
+   "paper_ref": "sec:rot",
+   "statement": "lambda(Sigma) - lambda(Sigma_rot) <= 1.36287e-3",
+   "value": "0.0013628536535933",
+   "pass": true
+  }
+ ],
+ "flint_versions": {
+  "flint": "3.6.0",
+  "python_flint": "0.9.0"
+ }
+}

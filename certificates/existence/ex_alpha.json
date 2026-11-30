@@ -1,0 +1,179 @@
+{
+ "readme": "alpha constants (eq:constants) and Y0 (eq:Y0-def), exact upper bounds rounded up to decimals, for A' = diag(2^-S) Ahat (ex_alpha.py, see docstring). alpha_argmax = (p, n) of the maximizing alpha_i. vnorm = ||v||_1 = sum of all column norms of A' (used in the Z0 error term). Provenance: input_files gives path, sha256 and size of every file read; output_files the same for the files written; code_sha256 the sha256 of every code file of the existence code directory, taken when the step started; flint_versions the versions of FLINT and python-flint (required exactly: 3.6.0, 0.9.0).",
+ "g": 40,
+ "Smax": 75,
+ "vartheta_hex": "0x1.55d89a498cbc4p+5",
+ "alpha_eta": "86.927559215249963",
+ "alpha_max_K": "1010.2807485900955",
+ "alpha_argmax": [
+  1,
+  0
+ ],
+ "inv_Theta_plus": "0.0039999797906275907",
+ "Theta_plus_lower": "250.00126309215715",
+ "alpha_max": "1010.2807485900955",
+ "alpha_tt_K": "696.15905495289899",
+ "alpha_tt": "696.15905495289899",
+ "Y0": "4.5426689898930351E-9",
+ "Y0_block": "4.8137675146297301E-13",
+ "Y0_tail": "4.5421876131415721E-9",
+ "vnorm": "6119.1426333150296",
+ "Ahat_sha256": "840069883a0cecc92e4aa80d2e62b093aacd66d013c21863f50f0ee2d31721aa",
+ "checks": [
+  {
+   "name": "alpha_eta",
+   "paper_ref": "eq:constants",
+   "statement": "alpha_eta <= value",
+   "value": "86.927559215249963",
+   "pass": true
+  },
+  {
+   "name": "alpha_max",
+   "paper_ref": "eq:constants",
+   "statement": "alpha_max = max(max_K alpha_i, 1/Theta_+) <= value",
+   "value": "1010.2807485900955",
+   "pass": true
+  },
+  {
+   "name": "alpha_tt",
+   "paper_ref": "eq:constants",
+   "statement": "alpha_tt <= value",
+   "value": "696.15905495289899",
+   "pass": true
+  },
+  {
+   "name": "Theta_plus",
+   "paper_ref": "eq:constants",
+   "statement": "Theta_+ >= value",
+   "value": "250.00126309215715",
+   "pass": true
+  },
+  {
+   "name": "Y0",
+   "paper_ref": "eq:Y0-def",
+   "statement": "Y0 <= value",
+   "value": "4.5426689898930351E-9",
+   "pass": true
+  }
+ ],
+ "seconds": 170.2,
+ "input_files": {
+  "aprime_S.npy": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/aprime_S.npy",
+   "sha256": "2947a839ad1452766fb6c3d17ede96dc98244ad4310424bd21c35916a695dbae",
+   "bytes": 366632
+  },
+  "ex_s2.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/ex_s2.pkl",
+   "sha256": "a667ef46a19a438043458dab611cc49cf9758253bfac16559fbf92fea6cb3ffe",
+   "bytes": 50688067
+  },
+  "ubar_T250.json": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/ubar_T250.json",
+   "sha256": "2d18bb2ec3276ef0db121a767498e854869f0b49e472d03f210860a31dce04f5",
+   "bytes": 1666990
+  },
+  "Ahat": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/aprime_Ahat.npy",
+   "sha256": "840069883a0cecc92e4aa80d2e62b093aacd66d013c21863f50f0ee2d31721aa",
+   "bytes": 16790647880,
+   "block_sha256": [
+    [
+     0,
+     4096,
+     "31b944f2a658fc55a600528e59437e3dba47bd80693522476b2e5f4383c0bcfe"
+    ],
+    [
+     4096,
+     8192,
+     "141a5a2ee872e105bb94dc97c71abf65040b45ede7a59026f9be931043cc5918"
+    ],
+    [
+     8192,
+     12288,
+     "623f957fab574b424a7fd67fa984f4a088548fa0044ea05a0db0f68516ff2171"
+    ],
+    [
+     12288,
+     16384,
+     "3cb3efbf8a5777e4055fc577ba0c020f67886e528444f622414ab9ed1990ce40"
+    ],
+    [
+     16384,
+     20480,
+     "c0f7b25ffa252108bbbc60a2a3a9f8ef6b2d10ab976cd89727924c97cc45c5b8"
+    ],
+    [
+     20480,
+     24576,
+     "ced4865bdd42dcbda0290ae310b458a018325ace3f23a96d206dd05b6bfa3485"
+    ],
+    [
+     24576,
+     28672,
+     "48b40dd555ed6b8e0d001c83af0a5055ad1cebaed8a7f13b0a0d796295dc98c9"
+    ],
+    [
+     28672,
+     32768,
+     "7ad3287582a641b44b6eb104996ff578d4191208cd0c94c787676e4e9296d26f"
+    ],
+    [
+     32768,
+     36864,
+     "91c0333eea2b3d222ddf8ea8dbc93aac55236a525ff847fd8b3bedcb893a2e66"
+    ],
+    [
+     36864,
+     40960,
+     "8dea9c5a06e9a5cfc19d887cc65591867df5e38dcd183006f48f4be6871fa329"
+    ],
+    [
+     40960,
+     45056,
+     "c111baf642167840bb8a6331a1288a0c8baad968a3fbebc8f9bfb327b7113460"
+    ],
+    [
+     45056,
+     45813,
+     "8d6ba3c41e23823ffc0ae4fdb825d1ef2ad9213c5d07b139a0a0c8374c3f71f3"
+    ]
+   ]
+  }
+ },
+ "output_files": {
+  "ex_alpha.pkl": {
+   "path": "/scratch/universal/spalasek/shrinking_torus/final_run2/existence_run/ex_alpha.pkl",
+   "sha256": "3362672995a67d18837dfa50b67f4cb8d4b504ae6db85fae0426b5f7eeca829a",
+   "bytes": 4813657
+  }
+ },
+ "code_sha256": {
+  "ex_alpha.py": "5f75cf92d6bcfce156018baaaf7a80fd4e0212fbedfa74144e9962a1c8a518d9",
+  "ex_radii.py": "e823ee9cb5f2e56453f9ee4f03169b246f924e8355816d6c66ddab708d7fb7c0",
+  "ex_step2.py": "0bae93a1b385739cc8fa398632ff1a22caa362a28590088a998ef7453a5f8cd5",
+  "ex_z0_reduce.py": "42c129459d0c77c9756b51a53649d365677e02fdf8a3fbf5eaf098a91b845242",
+  "ex_z0_tile.py": "6b845c5ec387829489b10f64d9afae5174902b42dfced89482c544c1367e083d",
+  "exdf.py": "c39754e3c6c2721e19e941dba9d4ec2708ea543ba5f7aed1cc0d4391615c5c9d",
+  "exlin.py": "41e7440c89b633abebda9e867cb453239ec909d979039ba6482913e71e4ef3a7",
+  "flintmat.py": "6d6e6ed4ebe74596e4f7a838dc69ace0ede74f419b0e9f3c6e2822705c503e7c",
+  "kernel_int.py": "8a2831280afff276c53e8df0d6de03c675d4569aee0a90c89d13786567632cb0",
+  "make_ak_float.py": "9a68769c1a20316401f89e1a64b1349e18f5cfdd35a7fdd2479c231859ff4c7b",
+  "make_aprime.py": "bb8ef264fa0700bfffa9e292cd63053b0f6e3b7b82d909feb4bc0790b53d5bd1",
+  "make_manifest_exact.py": "d62404e66da103548c7e7e9268548aae07d78d08c3b23dbac40fa4c7e4937f18",
+  "prep_as.py": "061b9b5d1b7053dc193e55f5f5e1f5d18cea727b8043cc4a0694e9031e100a90",
+  "slurm/py.slurm": "bcde6d802e2b739ca7213b19fe87cee194f0bcb5bd7a844e9092f0500c16b890",
+  "slurm/z0_tile.sh": "30b7de410208eb6deef868291f225a9a90a6d29faea10025f7bb30397c3837e5",
+  "test_kernel_cols.py": "c20d5796c5b05857d16910081f7d52eaa04486f5b0e4937da53c827d64e821cf",
+  "test_kernel_int.py": "f7134cfc9084a6b5ba93005d342142f6f6375861d5872f171f13d11331577117",
+  "z1_cols.py": "dee05616f811623a9fcfddae1fa93ef35a313881108641b126a13c8eba1174b3",
+  "z1_final.py": "9e526f18509fbbeda1ae838678ed717f80ef0d0512231089a7b31dad31488a65",
+  "z1_lib.py": "93cf9b203b7d442bb42b87d77dfb5516a02e640f805d973dbeb46500b900335b",
+  "z1_run.slurm": "020059845add31a1cb0f34984bb00e50b9948587336f32e6e31e1beada16c7f6",
+  "z1_trigexact.py": "ec18669762496b6be22bf57759d116793ae39bdbcc92ba2dcf8329f6f43cb7a4"
+ },
+ "flint_versions": {
+  "flint": "3.6.0",
+  "python_flint": "0.9.0"
+ }
+}

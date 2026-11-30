@@ -1,0 +1,43 @@
+# cwd /u/spalasek/shrinking_torus_release2/src/shrinking_torus/post
+# /scratch/universal/spalasek/shrinking_torus/env/bin/python -u post.py --case d3 --ubar /u/spalasek/shrinking_torus_release2/data/existence/ubar_T250.json --radii /scratch/universal/spalasek/shrinking_torus/final_run2/existence/ex_radii.json --out /scratch/universal/spalasek/shrinking_torus/final_run2/post/d3_step6_postprocessing.json --quantities /scratch/universal/spalasek/shrinking_torus/final_run2/post/d3_post_quantities.json --threads 16
+[    0.3 s] read Ubar (P=250, N=232, 30516 z-, 15296 w-modes), case d3, r0 = 8.19489E-9
+[   14.1 s] immersion: grid [719, 1712], min|Xbar_x| >= 0.10936271, sup|Xbar| <= 4.6338634, sup|Xbar_x| <= 10.065387
+[   18.5 s] quadrature: E(Ubar) in ['1.8525734225301122', '1.8525734225717381'], J3(Ubar) in ['-21.223337215086432', '-21.223334907984778']
+[   18.5 s] perturbation: kappa <= 254.86376, dE <= 0.00000610276, dJ <= 0.00959429
+[   18.6 s] done; all checks pass: True
+[
+ {
+  "name": "delta_lt_sigma_bar",
+  "paper_ref": "lem:perturbation",
+  "statement": "delta = r0/vartheta < sigma_bar (hypothesis of the lemma; then sigma_* > 0)",
+  "value": "1.9177956203093464E-10",
+  "pass": true
+ },
+ {
+  "name": "immersion",
+  "paper_ref": "tab:post",
+  "statement": "min |X*_x| >= min|Xbar_x| - r0 > 0",
+  "value": "0.10936270818244953",
+  "pass": true
+ },
+ {
+  "name": "entropy_lt_2",
+  "paper_ref": "eq:ball-enclosures",
+  "statement": "E(U*) < 2",
+  "value": [
+   "1.8525673197710970",
+   "1.8525795253307534"
+  ],
+  "pass": true
+ },
+ {
+  "name": "J3_nonzero",
+  "paper_ref": "eq:ball-enclosures",
+  "statement": "J3(U*) != 0",
+  "value": [
+   "-21.232931496368250",
+   "-21.213740626702959"
+  ],
+  "pass": true
+ }
+]

@@ -1,0 +1,31 @@
+[    0.0 s] read Ubar (P=1, N=461, 462 z-, 461 w-modes), case rot, r0 = 5.57983E-14
+[    0.1 s] immersion: grid [25, 83], min|Xbar_x| >= 0.14348691, sup|Xbar| <= 3.6669422, sup|Xbar_x| <= 3.6083454
+[    2.0 s] quadrature: E(Ubar) in ['1.8512166716821926', '1.8512166716821927'], J3(Ubar) in ['-7.6417863832602628E-30', '7.6417303004247850E-30']
+[    2.0 s] perturbation: kappa <= 31.088771, dE <= 5.03251E-12, dJ <= 4.18386E-9
+[    2.1 s] done; all checks pass: True
+[
+ {
+  "name": "delta_lt_sigma_bar",
+  "paper_ref": "lem:perturbation",
+  "statement": "delta = r0/vartheta < sigma_bar (hypothesis of the lemma; then sigma_* > 0)",
+  "value": "4.2186272488920478E-15",
+  "pass": true
+ },
+ {
+  "name": "immersion",
+  "paper_ref": "sec:rot-computation",
+  "statement": "min |X*_x| >= min|Xbar_x| - r0 > 0",
+  "value": "0.14348691689872138",
+  "pass": true
+ },
+ {
+  "name": "entropy_lt_2",
+  "paper_ref": "eq:rot-entropy",
+  "statement": "E(U*) < 2",
+  "value": [
+   "1.8512166716771601",
+   "1.8512166716872252"
+  ],
+  "pass": true
+ }
+]

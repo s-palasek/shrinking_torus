@@ -1,0 +1,36 @@
+# cwd /u/spalasek/shrinking_torus_release2/src/shrinking_torus/rot
+# bash run_chain.sh /u/spalasek/shrinking_torus_release2/data/rot/ubar_T500.json /u/spalasek/shrinking_torus_release2/data/rot/s3_AK.npy /scratch/universal/spalasek/shrinking_torus/final_run2/post/d3_step6_postprocessing.json /scratch/universal/spalasek/shrinking_torus/final_run2/rot /u/spalasek/shrinking_torus_release2/src/shrinking_torus/post/post.py
+[21:46:33] step2
+[21:46:34] step3
+[21:46:52] step4
+[21:46:54] step5
+[21:46:55] step6 post
+[21:46:57] step7
+[21:46:57] checks
+PASS  step2_exact.json               sigma_bar_ge_1           1.1742314783959917
+PASS  step2_exact.json               residual_in_C_rot        exact
+PASS  step2_exact.json               residual_support         2767 nonzero coefficients
+PASS  step2_exact.json               eta_enclosure            [2.1823478756125799970E-16, 2.1823478756125799971E-16]
+PASS  step3_linear.json              Z0_lt_1                  6.3888173943321908E-14
+PASS  step3_linear.json              sigma_bar_ge_1           1.1742314783959917
+PASS  step3_linear.json              Theta_plus               500.63226391709320
+PASS  step3_linear.json              unknowns                 924
+PASS  step4_z1.json                  rows                     3507
+PASS  step4_z1.json                  shell_columns            738
+PASS  step4_z1.json                  block_columns            923
+PASS  step4_z1.json                  columns_in_C_rot         exact
+PASS  step4_z1.json                  Z1_lt_1                  0.046126373477524396
+PASS  step5_radii_certificate.json   Z0_plus_Z1_lt_1          0.046126373477588284
+PASS  step5_radii_certificate.json   p_r_min                  -2.5975804405961506E-17
+PASS  step5_radii_certificate.json   p_r_max                  -3.6461090094630705E-8
+PASS  step5_radii_certificate.json   p_r_min_decimal          -2.5975804405961836E-17
+PASS  step5_radii_certificate.json   p_r_max_decimal          -3.6461090094637234E-8
+PASS  step6_postprocessing.json      delta_lt_sigma_bar       4.2186272488920478E-15
+PASS  step6_postprocessing.json      immersion                0.14348691689872138
+PASS  step6_postprocessing.json      entropy_lt_2             ['1.8512166716771601', '1.8512166716872252']
+PASS  step7_entropy_comparison.json  rot_entropy_lt_D3        0.0013506480838718
+PASS  step7_entropy_comparison.json  rot_entropy_lt_2         1.8512166716872252
+PASS  step7_entropy_comparison.json  gap_lower_display        0.0013506480838718
+PASS  step7_entropy_comparison.json  gap_upper_display        0.0013628536535933
+ALL CHECKS PASS
+[21:46:57] done
